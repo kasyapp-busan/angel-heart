@@ -1,7 +1,7 @@
 /* Offline cache for «Сердце ангела». Bump VERSION when files change. */
-const VERSION = 'angel-v7-3';
+const VERSION = 'angel-v8-2';
 const FILES = [
-  './', './index.html', './styles.css', './data.js', './chars.js', './sets.js', './episodes.js', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './data.js', './chars.js', './sets.js', './episodes.js', './ui-art.js', './comments.js', './app.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-180.png',
   './assets/igor-angel-judge.jpg', './assets/igor-besties.jpg', './assets/igor-blue-birkin.jpg',
   './assets/igor-couture-lusya.jpg', './assets/igor-glam-critic.jpg', './assets/igor-hermes-box.jpg',

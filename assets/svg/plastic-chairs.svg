@@ -1,148 +1,114 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#BFD9EE"/>
-      <stop offset="52%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="pc-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9FC8E6"/>
+      <stop offset="60%" stop-color="#D4E6EE"/>
+      <stop offset="100%" stop-color="#F6E5C4"/>
     </linearGradient>
-    <linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#BFD9EE"/>
-      <stop offset="68%" stop-color="#FFFDF9"/>
-      <stop offset="100%" stop-color="#BFD9EE"/>
+    <linearGradient id="pc-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B8E82"/>
+      <stop offset="45%" stop-color="#8EB4BC"/>
+      <stop offset="100%" stop-color="#B0CFD6"/>
     </linearGradient>
-    <linearGradient id="plasticShade" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="100%" stop-color="#FAF5EE"/>
+    <linearGradient id="pc-shore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4D7C0"/>
+      <stop offset="100%" stop-color="#CEBE9F"/>
+    </linearGradient>
+    <linearGradient id="pc-birkin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6B8C8"/>
+      <stop offset="100%" stop-color="#DC7E9A"/>
     </linearGradient>
   </defs>
 
-  <!-- Soft Bois de Boulogne park sky -->
-  <rect width="400" height="300" fill="url(#skyBg)"/>
-  <circle cx="96" cy="58" r="38" fill="#FFFDF9" fill-opacity="0.52"/>
+  <!-- Golden-hour Bois de Boulogne sky -->
+  <rect width="400" height="300" fill="url(#pc-sky)"/>
+  <circle cx="104" cy="96" r="46" fill="#FFF6D6" fill-opacity="0.45"/>
 
-  <!-- Soft layered park trees on the far lake bank -->
-  <g>
-    <circle cx="54" cy="108" r="52" fill="#1F2A44" fill-opacity="0.14"/>
-    <circle cx="122" cy="102" r="46" fill="#1F2A44" fill-opacity="0.11"/>
-    <circle cx="204" cy="112" r="42" fill="#C9A24A" fill-opacity="0.14"/>
-    <circle cx="278" cy="100" r="50" fill="#1F2A44" fill-opacity="0.13"/>
-    <circle cx="352" cy="106" r="56" fill="#1F2A44" fill-opacity="0.17"/>
-    <path d="M0,148 C34,116 84,112 126,128 C164,114 214,118 252,134 C294,114 352,116 400,136 L400,160 L0,160 Z" fill="#1F2A44" fill-opacity="0.24"/>
-    <path d="M0,152 C48,132 104,132 156,144 C208,130 274,134 334,146 C364,138 386,140 400,148 L400,160 L0,160 Z" fill="#C9A24A" fill-opacity="0.18"/>
+  <!-- Opposite lakeside pine & willow forest skyline -->
+  <path d="M0,126 Q56,94 114,108 T236,92 T348,104 L400,98 V144 H0 Z" fill="#466B44"/>
+  <g fill="#5F8D4E">
+    <ellipse cx="44" cy="112" rx="46" ry="26"/><ellipse cx="122" cy="102" rx="52" ry="30"/>
+    <ellipse cx="218" cy="104" rx="56" ry="32"/><ellipse cx="316" cy="98" rx="58" ry="32"/>
+    <ellipse cx="384" cy="112" rx="40" ry="26"/>
+  </g>
+  <g fill="#95BC68" fill-opacity="0.72">
+    <ellipse cx="38" cy="100" rx="30" ry="14"/><ellipse cx="116" cy="88" rx="34" ry="16"/>
+    <ellipse cx="212" cy="90" rx="38" ry="16"/><ellipse cx="308" cy="84" rx="36" ry="16"/>
+  </g>
+  <rect x="0" y="138" width="400" height="6" fill="#C8BC84"/>
+
+  <!-- Mirror-calm lake with forest reflections -->
+  <rect x="0" y="144" width="400" height="68" fill="url(#pc-water)"/>
+  <path d="M0,144 H400 V172 Q300,178 200,170 T0,174 Z" fill="#4E7052" fill-opacity="0.28"/>
+  <ellipse cx="104" cy="176" rx="68" ry="12" fill="#FFF4D0" fill-opacity="0.32"/>
+  <g stroke="#E6F4F6" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.62">
+    <path d="M22,162 Q68,159 114,162 M176,174 Q236,171 296,174 M296,158 Q340,155 384,158 M64,192 Q132,189 200,192 M242,198 Q304,195 366,198"/>
   </g>
 
-  <!-- Tranquil park lake & ripples -->
-  <rect x="0" y="154" width="400" height="68" fill="url(#lakeGrad)"/>
-  <ellipse cx="78" cy="168" rx="46" ry="5" fill="#1F2A44" fill-opacity="0.09"/>
-  <ellipse cx="322" cy="168" rx="54" ry="5" fill="#1F2A44" fill-opacity="0.09"/>
-  <path d="M56,176 H114 M168,172 H218 M242,184 H282 M120,194 H164" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round"/>
-
-  <!-- Little park duck swimming peacefully on the lake -->
-  <g transform="translate(316 184)">
-    <ellipse cx="0" cy="8" rx="22" ry="4" fill="none" stroke="#FFFDF9" stroke-opacity="0.82" stroke-width="1.3"/>
-    <path d="M-16,4 C-18,-3 -10,-7 2,-6 C11,-5 16,-1 19,-4 C18,3 14,7 4,8 C-8,9 -15,7 -16,4 Z" fill="#FAF5EE" stroke="#8C8279" stroke-width="1.2"/>
-    <path d="M-8,1 C-2,-2 6,-1 10,2 C4,5 -4,5 -8,1 Z" fill="#8C8279" fill-opacity="0.45"/>
-    <path d="M-11,0 C-13,-6 -13,-13 -8,-14 C-4,-15 -1,-11 -3,-6 C-4,-3 -5,-1 -6,0 Z" fill="#1F2A44"/>
-    <circle cx="-8.5" cy="-11" r="1" fill="#FFFDF9"/>
-    <path d="M-13,-11 L-20,-9.5 L-13,-8 Z" fill="#E2661F"/>
+  <!-- Sandy lakeside shore & swaying reeds -->
+  <rect x="0" y="208" width="400" height="92" fill="url(#pc-shore)"/>
+  <line x1="0" y1="208" x2="400" y2="208" stroke="#A69880" stroke-width="1.5"/>
+  <g stroke="#567644" stroke-width="2.2" stroke-linecap="round">
+    <path d="M18,242 Q12,202 8,176 M28,244 Q26,198 34,172 M38,244 Q42,208 50,188"/>
+    <path d="M364,244 Q358,204 352,182 M376,244 Q378,198 386,174 M388,242 Q392,210 398,192"/>
   </g>
-
-  <!-- Lakeside grass & gravel bank foreground -->
-  <path d="M0,214 Q112,202 220,212 T400,208 L400,300 L0,300 Z" fill="#FAF5EE"/>
-  <path d="M0,214 Q112,202 220,212 T400,208 L400,224 Q280,228 190,224 T0,226 Z" fill="#C9A24A" fill-opacity="0.18"/>
-
-  <!-- Lakeside reeds & cattails framing both edges -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M16,232 Q20,192 14,158 M26,230 Q34,196 38,162 M372,226 Q364,194 358,164 M384,228 Q388,192 394,156" stroke="#1F2A44" stroke-opacity="0.62" stroke-width="1.9"/>
-    <path d="M36,228 Q48,200 56,178 M22,232 Q10,206 4,186 M362,228 Q352,204 344,184" stroke="#C9A24A" stroke-opacity="0.68" stroke-width="1.6"/>
-  </g>
-  <rect x="11.5" y="158" width="5" height="16" rx="2.5" fill="#7A2140" transform="rotate(-6 14 166)"/>
-  <rect x="35" y="164" width="4.6" height="14" rx="2.3" fill="#241C1A" fill-opacity="0.75" transform="rotate(8 37 171)"/>
-  <rect x="356" y="166" width="4.5" height="14" rx="2.2" fill="#7A2140" transform="rotate(-8 358 173)"/>
+  <ellipse cx="8" cy="176" rx="2.6" ry="7" fill="#6E4A2E"/>
+  <ellipse cx="386" cy="174" rx="2.6" ry="7" fill="#6E4A2E"/>
 
   <!-- Ground shadows -->
-  <ellipse cx="106" cy="272" rx="46" ry="8" fill="#8C8279" fill-opacity="0.22"/>
-  <ellipse cx="206" cy="264" rx="44" ry="7" fill="#8C8279" fill-opacity="0.2"/>
-  <ellipse cx="302" cy="272" rx="46" ry="8" fill="#8C8279" fill-opacity="0.22"/>
+  <ellipse cx="200" cy="264" rx="146" ry="15" fill="#3A2A26" fill-opacity="0.16"/>
 
-  <!-- Small white plastic garden table (center) -->
-  <g transform="translate(206 218)">
-    <path d="M-32,-2 L-38,44 M32,-2 L38,44 M-22,2 L-25,40 M22,2 L25,40" stroke="#8C8279" stroke-width="4.4" stroke-linecap="round"/>
-    <path d="M-32,-2 L-38,44 M32,-2 L38,44 M-22,2 L-25,40 M22,2 L25,40" stroke="#FFFDF9" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M-46,-6 L46,-6 L44,4 C20,8 -20,8 -44,4 Z" fill="#BFD9EE" fill-opacity="0.48" stroke="#8C8279" stroke-width="1.3" stroke-linejoin="round"/>
-    <ellipse cx="0" cy="-6" rx="48" ry="11" fill="url(#plasticShade)" stroke="#8C8279" stroke-width="1.4"/>
-    <ellipse cx="0" cy="-7" rx="40" ry="7" fill="none" stroke="#BFD9EE" stroke-opacity="0.55" stroke-width="1"/>
-
-    <!-- Paper takeaway coffee cup -->
-    <g transform="translate(-17 -19)">
-      <ellipse cx="0" cy="11" rx="9" ry="2.6" fill="#8C8279" fill-opacity="0.22"/>
-      <polygon points="-8,-12 8,-12 6,10 -6,10" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.2" stroke-linejoin="round"/>
-      <polygon points="-7.4,-5 7.4,-5 6.6,4 -6.6,4" fill="#C9A24A" fill-opacity="0.72" stroke="#8C8279" stroke-opacity="0.6" stroke-width="0.9"/>
-      <rect x="-9.5" y="-15" width="19" height="4" rx="1.8" fill="#FAF5EE" stroke="#8C8279" stroke-width="1.2"/>
-      <path d="M-7,-15 L-5.5,-18 L5.5,-18 L7,-15 Z" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.1"/>
-      <path d="M1,-21 C-1,-25 3,-27 1,-31" fill="none" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Left white molded plastic chair holding the iconic pink Birkin! -->
+  <g transform="translate(104 206)">
+    <path d="M-32,-26 C-34,-42 28,-42 26,-26 L20,16 H-26 Z" fill="#F4EFE6" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <g stroke="#B8B0A4" stroke-width="1.5" stroke-linecap="round">
+      <line x1="-18" y1="-28" x2="-15" y2="10"/><line x1="-6" y1="-30" x2="-5" y2="10"/>
+      <line x1="6" y1="-30" x2="5" y2="10"/><line x1="16" y1="-28" x2="14" y2="10"/>
     </g>
-
-    <!-- Single golden croissant on paper napkin -->
-    <g transform="translate(17 -10)">
-      <polygon points="-18,2 0,-4 18,2 0,8" fill="#FFFDF9" stroke="#E8A3B5" stroke-opacity="0.65" stroke-width="1"/>
-      <path d="M-12,2 C-12,-6 -4,-10 2,-9 C9,-8 14,-2 13,3 C10,5 6,2 1,2 C-4,2 -8,5 -12,2 Z" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.1" stroke-linejoin="round"/>
-      <path d="M-6,-6 C-3,-2 -3,1 -4,3 M2,-8 C4,-3 4,0 3,2 M7,-5 C8,-2 9,0 8,3" fill="none" stroke="#E2661F" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M-4,-6 C-1,-7 2,-7 4,-6" fill="none" stroke="#FFFDF9" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M-34,14 H30 L34,24 H-30 Z" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-26,24 L-30,58 M24,24 L28,58 M-12,24 L-14,52 M12,24 L14,52" stroke="#3A2A26" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-26,24 L-30,58 M24,24 L28,58" stroke="#F4EFE6" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Plush pink Birkin perched regally on the plastic chair -->
+    <g transform="translate(0 -12)">
+      <path d="M-12,-14 C-12,-28 12,-28 12,-14" fill="none" stroke="#C25E7C" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M-22,-14 H22 L26,26 H-26 Z" fill="url(#pc-birkin)" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M-22,-2 H22" stroke="#B6506E" stroke-width="2.2"/>
+      <rect x="-5" y="-6" width="10" height="9" rx="1.5" fill="#E8C258" stroke="#3A2A26" stroke-width="1.2"/>
+      <circle cx="0" cy="-1.5" r="1.4" fill="#3A2A26"/>
     </g>
   </g>
 
-  <!-- Right cheap white plastic monobloc chair (empty) -->
-  <g transform="translate(302 216)">
-    <path d="M22,6 L28,52 M-18,6 L-24,48" stroke="#8C8279" stroke-width="5" stroke-linecap="round"/>
-    <path d="M22,6 L28,52 M-18,6 L-24,48" stroke="#FAF5EE" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M-10,-52 C8,-56 26,-52 32,-42 L26,4 L-16,4 Z" fill="url(#plasticShade)" stroke="#8C8279" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M-1,-44 L-4,-10 M8,-45 L5,-10 M17,-44 L14,-10" stroke="#BFD9EE" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M-30,12 L-36,56 M14,14 L18,56" stroke="#8C8279" stroke-width="5.2" stroke-linecap="round"/>
-    <path d="M-30,12 L-36,56 M14,14 L18,56" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"/>
-    <path d="M-32,8 C-14,4 8,4 26,8 L18,18 C2,21 -18,20 -34,15 Z" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M-32,14 C-16,19 4,20 18,17" fill="none" stroke="#BFD9EE" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M-14,-22 C-24,-18 -30,-8 -30,8 M27,-18 C20,-14 15,-4 15,12" fill="none" stroke="#8C8279" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-14,-22 C-24,-18 -30,-8 -30,8 M27,-18 C20,-14 15,-4 15,12" fill="none" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
-  </g>
-
-  <!-- Left cheap white plastic monobloc chair holding the luxury pink handbag -->
-  <g transform="translate(106 216)">
-    <path d="M-22,6 L-28,52 M18,6 L24,48" stroke="#8C8279" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-22,6 L-28,52 M18,6 L24,48" stroke="#FAF5EE" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M10,-52 C-8,-56 -26,-52 -32,-42 L-26,4 L16,4 Z" fill="url(#plasticShade)" stroke="#8C8279" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M1,-44 L4,-10 M-8,-45 L-5,-10 M-17,-44 L-14,-10" stroke="#BFD9EE" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M30,12 L36,56 M-14,14 L-18,56" stroke="#8C8279" stroke-width="5.2" stroke-linecap="round"/>
-    <path d="M30,12 L36,56 M-14,14 L-18,56" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round"/>
-    <path d="M32,8 C14,4 -8,4 -26,8 L-18,18 C-2,21 18,20 34,15 Z" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M32,14 C16,19 -4,20 -18,17" fill="none" stroke="#BFD9EE" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M14,-22 C24,-18 30,-8 30,8" fill="none" stroke="#8C8279" stroke-width="5" stroke-linecap="round"/>
-    <path d="M14,-22 C24,-18 30,-8 30,8" fill="none" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
-
-    <!-- Elegant pink structured luxury handbag sitting alone on the plastic seat (NO logo) -->
-    <g transform="translate(2 -16)">
-      <ellipse cx="0" cy="27" rx="26" ry="5" fill="#7A2140" fill-opacity="0.16"/>
-      <path d="M-11,-18 C-11,-33 11,-33 11,-18" fill="none" stroke="#7A2140" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M-11,-18 C-11,-33 11,-33 11,-18" fill="none" stroke="#E8A3B5" stroke-width="2.6" stroke-linecap="round"/>
-      <polygon points="20,-16 28,-12 30,22 22,25" fill="#7A2140" fill-opacity="0.58"/>
-      <path d="M-21,-16 L21,-16 L25,23 C25,25 23,26 20,26 L-20,26 C-23,26 -25,25 -25,23 Z" fill="#E8A3B5" stroke="#7A2140" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M-21,-16 L21,-16 L18,-4 L-18,-4 Z" fill="#F6D9E1" stroke="#7A2140" stroke-opacity="0.55" stroke-width="1.1"/>
-      <rect x="-22" y="-7" width="44" height="5" rx="2" fill="#E8A3B5" stroke="#7A2140" stroke-width="1.1"/>
-      <rect x="-10" y="-7.5" width="7" height="6" rx="1" fill="#C9A24A"/>
-      <rect x="3" y="-7.5" width="7" height="6" rx="1" fill="#C9A24A"/>
-      <rect x="-3.5" y="-8.5" width="7" height="8" rx="1.5" fill="#C9A24A" stroke="#7A2140" stroke-width="0.9"/>
-      <path d="M0,-1 L0,6" stroke="#C9A24A" stroke-width="1.4"/>
-      <rect x="-3.5" y="5" width="7" height="7" rx="1.5" fill="#C9A24A" stroke="#7A2140" stroke-width="0.9"/>
-      <line x1="-17" y1="-12" x2="-19" y2="20" stroke="#FFFDF9" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
-      <circle cx="-16" cy="27" r="1.8" fill="#C9A24A"/>
-      <circle cx="16" cy="27" r="1.8" fill="#C9A24A"/>
+  <!-- Right white molded plastic patio chair -->
+  <g transform="translate(298 206)">
+    <path d="M-26,-26 C-28,-42 34,-42 32,-26 L26,16 H-20 Z" fill="#F4EFE6" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <g stroke="#B8B0A4" stroke-width="1.5" stroke-linecap="round">
+      <line x1="-16" y1="-28" x2="-14" y2="10"/><line x1="-6" y1="-30" x2="-5" y2="10"/>
+      <line x1="6" y1="-30" x2="5" y2="10"/><line x1="18" y1="-28" x2="15" y2="10"/>
     </g>
-
-    <path d="M-27,-18 C-20,-14 -15,-4 -15,12" fill="none" stroke="#8C8279" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-27,-18 C-20,-14 -15,-4 -15,12" fill="none" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M-30,14 H34 L30,24 H-34 Z" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-24,24 L-28,58 M26,24 L30,58 M-12,24 L-14,52 M12,24 L14,52" stroke="#3A2A26" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-24,24 L-28,58 M26,24 L30,58" stroke="#F4EFE6" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 
-  <!-- Subtle sparkles on the out-of-place handbag -->
-  <path d="M84,154 L85.5,158.5 L90,160 L85.5,161.5 L84,166 L82.5,161.5 L78,160 L82.5,158.5 Z" fill="#C9A24A"/>
-  <path d="M138,164 L139.2,167.2 L142.5,168.5 L139.2,169.8 L138,173 L136.8,169.8 L133.5,168.5 L136.8,167.2 Z" fill="#FFFDF9"/>
+  <!-- White plastic patio table with red/yellow taper candles, croissant, coffee & pineapple -->
+  <g transform="translate(200 218)">
+    <path d="M-42,6 L-46,48 H-38 L-34,6 Z M42,6 L46,48 H38 L34,6 Z" fill="#DCD4C8" stroke="#3A2A26" stroke-width="1.5"/>
+    <ellipse cx="0" cy="4" rx="64" ry="14" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.8"/>
+    <!-- Two red-and-yellow taper candles -->
+    <rect x="-12" y="-34" width="5.5" height="34" rx="1" fill="#D42A36" stroke="#3A2A26" stroke-width="1.2"/>
+    <rect x="-12" y="-12" width="5.5" height="12" fill="#F4D35E"/>
+    <rect x="4" y="-34" width="5.5" height="34" rx="1" fill="#D42A36" stroke="#3A2A26" stroke-width="1.2"/>
+    <rect x="4" y="-12" width="5.5" height="12" fill="#F4D35E"/>
+    <circle cx="-9.2" cy="-40" r="10" fill="#FFE696" fill-opacity="0.45"/>
+    <circle cx="6.8" cy="-40" r="10" fill="#FFE696" fill-opacity="0.45"/>
+    <path d="M-9.2,-44 Q-6,-39 -9.2,-35 Q-12.4,-39 -9.2,-44 Z M6.8,-44 Q10,-39 6.8,-35 Q3.6,-39 6.8,-44 Z" fill="#F9C94E"/>
+    <!-- Croissant & coffee cup left -->
+    <path d="M-44,0 C-40,-10 -24,-10 -20,0 C-26,4 -38,4 -44,0 Z" fill="#DDA054" stroke="#3A2A26" stroke-width="1.4"/>
+    <!-- Mini pineapple right -->
+    <g transform="translate(32 -6)">
+      <ellipse cx="0" cy="2" rx="8.5" ry="11" fill="#D9943A" stroke="#3A2A26" stroke-width="1.4"/>
+      <path d="M-5,-2 L5,4 M-5,4 L5,-2" stroke="#8C5418" stroke-width="1"/>
+      <path d="M0,-9 L-6,-18 L-1,-14 L0,-21 L2,-14 L7,-18 L1,-9 Z" fill="#467A42" stroke="#284A26" stroke-width="1"/>
+    </g>
+  </g>
 </svg>

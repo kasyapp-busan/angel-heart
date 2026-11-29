@@ -1,112 +1,160 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <radialGradient id="stageDark" cx="50%" cy="48%" r="65%">
-      <stop offset="0%" stop-color="#7A2140" stop-opacity="0.55"/>
-      <stop offset="55%" stop-color="#1F2A44"/>
-      <stop offset="100%" stop-color="#241C1A"/>
+    <radialGradient id="rf-bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#6A1E3D"/>
+      <stop offset="48%" stop-color="#2E1A30"/>
+      <stop offset="100%" stop-color="#170E18"/>
     </radialGradient>
-    <radialGradient id="spotlight" cx="50%" cy="54%" r="48%">
-      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.56"/>
-      <stop offset="48%" stop-color="#C9A24A" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#1F2A44" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="spotBeam" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.34"/>
-      <stop offset="75%" stop-color="#C9A24A" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#C9A24A" stop-opacity="0"/>
+    <linearGradient id="rf-beam" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF5D6" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#E8B872" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#E8B872" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="silverTray" x1="0" y1="0" x2="1" y2="1">
+    <radialGradient id="rf-pool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF8E2" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#C9A24A" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1F1420" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rf-curtainL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B0B1E"/>
+      <stop offset="45%" stop-color="#6E1736"/>
+      <stop offset="85%" stop-color="#4B0E24"/>
+      <stop offset="100%" stop-color="#2C0815"/>
+    </linearGradient>
+    <linearGradient id="rf-curtainR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#3B0B1E"/>
+      <stop offset="45%" stop-color="#6E1736"/>
+      <stop offset="85%" stop-color="#4B0E24"/>
+      <stop offset="100%" stop-color="#2C0815"/>
+    </linearGradient>
+    <linearGradient id="rf-table" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3B232C"/>
+      <stop offset="100%" stop-color="#1C1016"/>
+    </linearGradient>
+    <linearGradient id="rf-silver" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="45%" stop-color="#BFD9EE"/>
-      <stop offset="100%" stop-color="#8C8279"/>
+      <stop offset="32%" stop-color="#DCE4EC"/>
+      <stop offset="68%" stop-color="#A8B0BA"/>
+      <stop offset="100%" stop-color="#FFFDF9"/>
     </linearGradient>
+    <radialGradient id="rf-rose" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D63A5C"/>
+      <stop offset="55%" stop-color="#8A1C3B"/>
+      <stop offset="100%" stop-color="#4A0D20"/>
+    </radialGradient>
+    <radialGradient id="rf-bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF3C8" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#E6BA62" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E6BA62" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Dramatic romantic finale backdrop -->
-  <rect width="400" height="300" fill="#241C1A"/>
-  <rect width="400" height="300" fill="url(#stageDark)"/>
+  <!-- Deep Parisian gala backdrop -->
+  <rect width="400" height="300" fill="url(#rf-bg)"/>
 
-  <!-- Overhead spotlight beam & warm pool -->
-  <polygon points="154,0 246,0 356,260 44,260" fill="url(#spotBeam)"/>
-  <ellipse cx="200" cy="186" rx="168" ry="86" fill="url(#spotlight)"/>
-
-  <!-- Table surface subtle shadow under silver tray -->
-  <ellipse cx="200" cy="218" rx="154" ry="38" fill="#241C1A" fill-opacity="0.6"/>
-
-  <!-- Elongated oval silver tray in perspective -->
-  <g transform="translate(200 198)">
-    <!-- Ornate tray handles left & right -->
-    <path d="M-142,-4 C-162,-12 -166,10 -142,10" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-142,-4 C-162,-12 -166,10 -142,10" fill="none" stroke="#8C8279" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M142,-4 C162,-12 166,10 142,10" fill="none" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
-    <path d="M142,-4 C162,-12 166,10 142,10" fill="none" stroke="#8C8279" stroke-width="1.6" stroke-linecap="round"/>
-
-    <!-- Tray lower rim depth -->
-    <ellipse cx="0" cy="6" rx="146" ry="44" fill="#8C8279"/>
-    <!-- Main polished silver tray surface -->
-    <ellipse cx="0" cy="0" rx="146" ry="42" fill="url(#silverTray)" stroke="#FFFDF9" stroke-width="2"/>
-    <!-- Engraved inner rim & metallic reflection -->
-    <ellipse cx="0" cy="0" rx="126" ry="32" fill="#FAF5EE" fill-opacity="0.45" stroke="#8C8279" stroke-opacity="0.55" stroke-width="1.4"/>
-    <ellipse cx="0" cy="0" rx="118" ry="27" fill="none" stroke="#C9A24A" stroke-opacity="0.38" stroke-width="1" stroke-dasharray="4 3"/>
-    <!-- Bright diagonal silver gleam -->
-    <path d="M-86,-16 L-44,-22 L-64,22 L-104,16 Z" fill="#FFFDF9" fill-opacity="0.4"/>
-    <path d="M46,-22 L72,-18 L52,22 L28,24 Z" fill="#FFFDF9" fill-opacity="0.28"/>
-  </g>
-
-  <!-- Soft shadow of rose lying on the silver tray -->
-  <path d="M108,204 C156,214 236,196 296,192" fill="none" stroke="#241C1A" stroke-opacity="0.22" stroke-width="10" stroke-linecap="round"/>
-
-  <!-- Single long-stemmed red-wine rose lying diagonally across tray -->
+  <!-- Subtle Haussmann arch molding & chandelier bokeh lights in background -->
+  <path d="M92,220 V96 A108,74 0 0,1 308,96 V220" fill="none" stroke="#C9A24A" stroke-opacity="0.24" stroke-width="2"/>
+  <path d="M102,220 V102 A98,66 0 0,1 298,102 V220" fill="none" stroke="#C9A24A" stroke-opacity="0.14" stroke-width="1"/>
   <g>
-    <!-- Slender arching dark stem & thorns -->
-    <path d="M138,164 C186,184 242,186 306,184" fill="none" stroke="#1F2A44" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M144,166 C188,184 242,185 304,183" fill="none" stroke="#BFD9EE" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
-    <!-- Tiny thorns -->
-    <polygon points="184,179 189,173 192,181" fill="#1F2A44"/>
-    <polygon points="244,186 249,192 252,186" fill="#1F2A44"/>
-
-    <!-- Stylized botanical leaves along stem -->
-    <g fill="#1F2A44" stroke="#BFD9EE" stroke-opacity="0.35" stroke-width="1">
-      <path d="M214,182 C208,162 224,148 242,154 C236,170 226,180 214,182 Z"/>
-      <path d="M214,182 C226,198 248,204 260,192 C246,182 230,180 214,182 Z"/>
-      <path d="M174,174 C168,190 182,202 198,196 C192,184 184,176 174,174 Z"/>
-    </g>
-    <!-- Leaf veins -->
-    <path d="M216,180 L234,158 M216,183 L252,192" stroke="#BFD9EE" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round"/>
-
-    <!-- Calyx sepals cradling the rose bloom -->
-    <path d="M146,164 C138,154 134,144 138,136 C144,146 150,154 156,162 Z" fill="#1F2A44"/>
-    <path d="M146,166 C136,174 128,180 122,178 C130,170 138,164 146,162 Z" fill="#1F2A44"/>
-
-    <!-- Lush velvety red-wine rose bloom (left-center hero) -->
-    <g transform="translate(124 156) rotate(-18)">
-      <!-- Outer velvety petals -->
-      <path d="M-28,6 C-34,-12 -18,-30 2,-26 C22,-22 30,-2 22,16 C12,30 -20,26 -28,6 Z" fill="#7A2140" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.3"/>
-      <path d="M-24,-10 C-14,-28 12,-28 24,-12 C16,-4 -14,-2 -24,-10 Z" fill="#E8A3B5" fill-opacity="0.32"/>
-      <!-- Mid layered cupped petals -->
-      <path d="M-22,4 C-24,-12 -8,-22 8,-16 C22,-10 22,10 6,18 C-10,24 -20,16 -22,4 Z" fill="#7A2140"/>
-      <path d="M-16,-4 C-10,-18 10,-16 14,-2 C16,10 -2,16 -12,8" fill="none" stroke="#E8A3B5" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
-      <!-- Deep wine inner spiral heart -->
-      <path d="M-12,0 C-12,-10 2,-14 10,-6 C14,2 6,12 -4,10 C-12,8 -10,-4 -2,-6 C4,-8 8,-2 4,3 C0,6 -4,4 -3,0" fill="none" stroke="#241C1A" stroke-opacity="0.68" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M-8,-6 C-2,-11 6,-9 8,-3" fill="none" stroke="#F6D9E1" stroke-opacity="0.75" stroke-width="1.6" stroke-linecap="round"/>
-    </g>
+    <circle cx="134" cy="64" r="22" fill="url(#rf-bokeh)"/>
+    <circle cx="268" cy="58" r="26" fill="url(#rf-bokeh)"/>
+    <circle cx="200" cy="40" r="30" fill="url(#rf-bokeh)"/>
+    <circle cx="108" cy="118" r="14" fill="url(#rf-bokeh)"/>
+    <circle cx="294" cy="112" r="16" fill="url(#rf-bokeh)"/>
+    <circle cx="164" cy="92" r="12" fill="url(#rf-bokeh)"/>
+    <circle cx="240" cy="96" r="11" fill="url(#rf-bokeh)"/>
   </g>
 
-  <!-- A few fallen rose petals on the tray and drifting softly -->
+  <!-- Rich velvet theater curtains framing left and right -->
+  <path d="M0,0 H84 Q66,96 74,196 Q54,234 42,270 H0 Z" fill="url(#rf-curtainL)"/>
+  <path d="M18,0 Q12,110 22,265 M42,0 Q34,110 46,248 M64,0 Q54,96 62,212" fill="none" stroke="#9A2A52" stroke-opacity="0.34" stroke-width="3"/>
+  <path d="M74,168 Q46,178 14,166" fill="none" stroke="#D9B45A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="72" cy="172" r="4.5" fill="#E8C66B" stroke="#5A3C12" stroke-width="1"/>
+
+  <path d="M400,0 H316 Q334,96 326,196 Q346,234 358,270 H400 Z" fill="url(#rf-curtainR)"/>
+  <path d="M382,0 Q388,110 378,265 M358,0 Q366,110 354,248 M336,0 Q346,96 338,212" fill="none" stroke="#9A2A52" stroke-opacity="0.34" stroke-width="3"/>
+  <path d="M326,168 Q354,178 386,166" fill="none" stroke="#D9B45A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="328" cy="172" r="4.5" fill="#E8C66B" stroke="#5A3C12" stroke-width="1"/>
+
+  <!-- Dramatic champagne spotlight cone -->
+  <polygon points="146,0 254,0 372,266 28,266" fill="url(#rf-beam)"/>
+
+  <!-- Velvet table surface -->
+  <rect x="0" y="210" width="400" height="90" fill="url(#rf-table)"/>
+  <line x1="0" y1="210" x2="400" y2="210" stroke="#C9A24A" stroke-opacity="0.35" stroke-width="1.5"/>
+  <ellipse cx="200" cy="214" rx="176" ry="52" fill="url(#rf-pool)"/>
+
+  <!-- Engraved sterling-silver pedestal salver tray -->
+  <ellipse cx="200" cy="238" rx="142" ry="30" fill="#12080D" fill-opacity="0.62"/>
+  <g transform="translate(200 206)">
+    <!-- Ornate silver handles -->
+    <path d="M-136,-4 C-160,-14 -162,12 -136,12" fill="none" stroke="#E8EDF2" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M-136,-4 C-160,-14 -162,12 -136,12" fill="none" stroke="#5E646E" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M136,-4 C160,-14 162,12 136,12" fill="none" stroke="#E8EDF2" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M136,-4 C160,-14 162,12 136,12" fill="none" stroke="#5E646E" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Pedestal foot peek & bevel rim -->
+    <path d="M-56,28 L-42,40 H42 L56,28 Z" fill="#7D848E" stroke="#3A2A26" stroke-width="1.4"/>
+    <ellipse cx="0" cy="7" rx="144" ry="40" fill="#7C838D" stroke="#3A2A26" stroke-width="1.6"/>
+    <ellipse cx="0" cy="0" rx="144" ry="38" fill="url(#rf-silver)" stroke="#3A2A26" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="126" ry="30" fill="#F8F5F0" fill-opacity="0.48" stroke="#8C929C" stroke-width="1.2"/>
+    <ellipse cx="0" cy="0" rx="116" ry="25" fill="none" stroke="#C9A24A" stroke-opacity="0.58" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <!-- Silver specular gleams -->
+    <path d="M-92,-16 L-46,-22 L-68,20 L-110,14 Z" fill="#FFFFFF" fill-opacity="0.45"/>
+    <path d="M44,-22 L76,-17 L54,22 L24,24 Z" fill="#FFFFFF" fill-opacity="0.32"/>
+  </g>
+
+  <!-- Soft rose shadow on tray -->
+  <path d="M114,212 C164,224 238,206 302,202" fill="none" stroke="#24161A" stroke-opacity="0.26" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Hero long-stemmed velvet crimson rose -->
   <g>
-    <!-- On tray -->
-    <path d="M162,216 C170,210 182,212 184,220 C176,225 164,223 162,216 Z" fill="#7A2140"/>
-    <path d="M166,216 C172,213 178,214 180,218" fill="none" stroke="#E8A3B5" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M272,208 C280,204 290,208 288,215 C280,218 272,215 272,208 Z" fill="#E8A3B5" fill-opacity="0.85"/>
-    <path d="M108,208 C114,203 124,206 122,212 C116,216 108,213 108,208 Z" fill="#7A2140"/>
-    <!-- Drifting in spotlight air -->
-    <path d="M156,102 C164,96 174,100 170,108 C164,112 156,109 156,102 Z" fill="#E8A3B5" fill-opacity="0.85"/>
-    <path d="M242,118 C250,114 258,120 254,126 C248,129 240,124 242,118 Z" fill="#7A2140"/>
+    <path d="M142,168 C190,192 246,196 312,190" fill="none" stroke="#2C4E3A" stroke-width="5.2" stroke-linecap="round"/>
+    <path d="M144,167 C190,190 246,194 310,189" fill="none" stroke="#5E8C68" stroke-width="1.6" stroke-linecap="round"/>
+    <polygon points="186,186 192,179 195,188" fill="#2A4A36"/>
+    <polygon points="248,194 254,201 257,194" fill="#2A4A36"/>
+
+    <!-- Botanical serrated leaves -->
+    <g fill="#2E563E" stroke="#1B3424" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M214,190 C206,166 226,150 248,158 C240,176 228,188 214,190 Z"/>
+      <path d="M216,192 C230,210 256,216 270,202 C254,190 234,188 216,192 Z"/>
+      <path d="M174,180 C166,198 182,212 200,204 C194,190 184,182 174,180 Z"/>
+    </g>
+    <path d="M216,188 L240,162 M218,193 L260,202 M176,182 L194,200" stroke="#7EB088" stroke-opacity="0.58" stroke-width="1.2" stroke-linecap="round"/>
+
+    <!-- Calyx sepals -->
+    <path d="M148,168 C138,156 134,144 140,136 C146,148 152,156 158,165 Z" fill="#2E563E" stroke="#1B3424" stroke-width="1.2"/>
+    <path d="M148,170 C136,178 128,184 120,182 C128,172 138,166 148,164 Z" fill="#2E563E" stroke="#1B3424" stroke-width="1.2"/>
+
+    <!-- Lush layered velvet crimson rose bloom -->
+    <g transform="translate(122 158) rotate(-18)">
+      <!-- Outer ruffled petals -->
+      <path d="M-32,8 C-38,-14 -20,-34 4,-30 C26,-26 36,-2 26,18 C14,36 -22,30 -32,8 Z" fill="url(#rf-rose)" stroke="#3A141E" stroke-width="1.8"/>
+      <path d="M-28,-12 C-16,-32 14,-32 28,-14 C18,-4 -14,-2 -28,-12 Z" fill="#F09CB2" fill-opacity="0.34"/>
+      <path d="M-26,4 C-28,-14 -8,-26 10,-18 C26,-10 24,14 6,22 C-12,28 -24,18 -26,4 Z" fill="#9E2244" stroke="#4A0E22" stroke-width="1.4"/>
+      <path d="M-18,-6 C-12,-20 12,-18 16,-2 C18,12 -2,18 -14,10" fill="none" stroke="#F4B2C2" stroke-opacity="0.78" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Deep spiral heart -->
+      <path d="M-12,0 C-12,-12 4,-16 12,-6 C16,4 6,14 -4,12 C-12,10 -10,-4 -2,-6 C4,-8 8,-2 4,3 C0,6 -4,4 -3,0" fill="none" stroke="#3A0B18" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M-9,-7 C-2,-12 7,-10 9,-3" fill="none" stroke="#FFE2EA" stroke-opacity="0.82" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- Tiny crystal dewdrop -->
+      <ellipse cx="14" cy="-14" rx="2.6" ry="2" fill="#FFFDF9" fill-opacity="0.72"/>
+    </g>
   </g>
 
-  <!-- Floating golden spotlight motes -->
-  <path d="M198,86 L200,92 L206,94 L200,96 L198,102 L196,96 L190,94 L196,92 Z" fill="#C9A24A"/>
-  <path d="M286,136 L287.5,140.5 L292,142 L287.5,143.5 L286,148 L284.5,143.5 L280,142 L284.5,140.5 Z" fill="#FFFDF9" fill-opacity="0.85"/>
-  <circle cx="122" cy="112" r="2.2" fill="#C9A24A"/>
-  <circle cx="234" cy="82" r="1.8" fill="#FFFDF9" fill-opacity="0.75"/>
+  <!-- Fallen velvet rose petals on tray & drifting in the spotlight -->
+  <g>
+    <path d="M158,224 C168,217 182,219 184,228 C174,234 160,231 158,224 Z" fill="#8C1D3B" stroke="#3A141E" stroke-width="1"/>
+    <path d="M162,224 C169,220 176,221 179,225" fill="none" stroke="#F4B2C2" stroke-opacity="0.65" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M276,214 C286,209 298,214 295,222 C286,226 276,222 276,214 Z" fill="#E89CB0" stroke="#6E1B32" stroke-width="1"/>
+    <path d="M104,214 C112,208 124,212 121,219 C114,224 104,220 104,214 Z" fill="#8C1D3B" stroke="#3A141E" stroke-width="1"/>
+    <path d="M148,96 C158,89 170,94 165,103 C158,108 148,104 148,96 Z" fill="#F0A8BA" fill-opacity="0.9"/>
+    <path d="M250,114 C260,109 270,116 264,123 C257,127 248,121 250,114 Z" fill="#A6284A" fill-opacity="0.9"/>
+    <path d="M214,68 C222,63 230,68 226,74 C220,78 213,74 214,68 Z" fill="#F6C6D2" fill-opacity="0.82"/>
+  </g>
+
+  <!-- Floating golden sparkles -->
+  <path d="M196,82 L198.5,89 L205.5,91.5 L198.5,94 L196,101 L193.5,94 L186.5,91.5 L193.5,89 Z" fill="#F2D06B"/>
+  <path d="M294,132 L295.8,137.2 L301,139 L295.8,140.8 L294,146 L292.2,140.8 L287,139 L292.2,137.2 Z" fill="#FFFDF9" fill-opacity="0.9"/>
+  <path d="M116,120 L117.5,124.5 L122,126 L117.5,127.5 L116,132 L114.5,127.5 L110,126 L114.5,124.5 Z" fill="#E8B858"/>
+  <circle cx="242" cy="78" r="2.2" fill="#FFFDF9" fill-opacity="0.82"/>
+  <circle cx="138" cy="148" r="1.8" fill="#F2D06B"/>
 </svg>

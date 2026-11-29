@@ -1,132 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1F2A44"/>
-      <stop offset="52%" stop-color="#E8A3B5"/>
-      <stop offset="86%" stop-color="#E2661F" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#C9A24A"/>
+    <linearGradient id="cp-dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E2546"/>
+      <stop offset="48%" stop-color="#6B3458"/>
+      <stop offset="82%" stop-color="#D87E78"/>
+      <stop offset="100%" stop-color="#F6CA92"/>
     </linearGradient>
-    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="cp-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6ECE2"/>
+      <stop offset="100%" stop-color="#E4D2C2"/>
     </linearGradient>
-    <linearGradient id="goldClock" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="30%" stop-color="#C9A24A"/>
-      <stop offset="100%" stop-color="#E2661F"/>
+    <linearGradient id="cp-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5CE"/>
+      <stop offset="42%" stop-color="#E4B852"/>
+      <stop offset="100%" stop-color="#B07428"/>
     </linearGradient>
-    <clipPath id="archWin">
-      <path d="M56,222 L56,104 A144,86 0 0,1 344,104 L344,222 Z"/>
-    </clipPath>
+    <radialGradient id="cp-eiffel" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFEBB0" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFEBB0" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Soft Parisian interior wall -->
-  <rect width="400" height="300" fill="url(#wall)"/>
-
-  <!-- Large arched Parisian window behind mantel -->
+  <!-- Warm Parisian apartment salon wall around arched window -->
+  <rect width="400" height="300" fill="url(#cp-wall)"/>
+  <!-- Arched Parisian window overlooking starry twilight Paris & Eiffel Tower -->
   <g>
-    <!-- Dusk evening sky inside window -->
-    <path d="M56,222 L56,104 A144,86 0 0,1 344,104 L344,222 Z" fill="url(#duskSky)"/>
-
-    <!-- Window contents clipped to arch -->
-    <g clip-path="url(#archWin)">
-      <!-- Soft sunset clouds & twinkling dusk stars -->
-      <path d="M68,144 Q98,132 132,142 Q154,136 174,146 L68,146 Z" fill="#F6D9E1" fill-opacity="0.45"/>
-      <path d="M242,126 Q268,116 296,124 Q316,118 336,128 L242,128 Z" fill="#F6D9E1" fill-opacity="0.38"/>
-      <circle cx="96" cy="74" r="2" fill="#FFFDF9"/>
-      <circle cx="132" cy="54" r="1.6" fill="#C9A24A"/>
-      <circle cx="294" cy="64" r="2" fill="#FFFDF9"/>
-      <circle cx="256" cy="48" r="1.5" fill="#FFFDF9"/>
-      <path d="M108,92 L109.5,96.5 L114,98 L109.5,99.5 L108,104 L106.5,99.5 L102,98 L106.5,96.5 Z" fill="#FFFDF9" fill-opacity="0.9"/>
-
-      <!-- Eiffel Tower silhouette through window (right-center) -->
-      <g transform="translate(268 218)" fill="#1F2A44">
-        <!-- Spire -->
-        <rect x="-1.5" y="-154" width="3" height="20"/>
-        <!-- Upper deck & tapered shaft -->
-        <polygon points="-5,-134 5,-134 11,-74 -11,-74"/>
-        <rect x="-8" y="-128" width="16" height="4" rx="1"/>
-        <!-- Middle deck -->
-        <rect x="-15" y="-76" width="30" height="5" rx="1"/>
-        <!-- Lower sweeping legs -->
-        <path d="M-13,-71 C-18,-42 -26,-16 -38,4 L-22,4 C-15,-14 -8,-24 0,-24 C8,-24 15,-14 22,4 L38,4 C26,-16 18,-42 13,-71 Z"/>
-        <!-- First deck bar -->
-        <rect x="-23" y="-44" width="46" height="5" rx="1"/>
-        <!-- Subtle lattice cutout windows -->
-        <polygon points="-4,-118 4,-118 6,-82 -6,-82" fill="#E8A3B5" fill-opacity="0.45"/>
-        <polygon points="-9,-66 9,-66 13,-48 -13,-48" fill="#E8A3B5" fill-opacity="0.35"/>
-      </g>
-
-      <!-- Distant Parisian mansard rooftops -->
-      <path d="M50,222 L50,192 L82,192 L88,184 L122,184 L128,194 L166,194 L166,200 L226,200 L232,188 L314,188 L322,196 L350,196 L350,222 Z" fill="#1F2A44" fill-opacity="0.82"/>
+    <path d="M62,226 V102 A138,84 0 0,1 338,102 V226 Z" fill="url(#cp-dusk)" stroke="#3A2A26" stroke-width="2.2"/>
+    <!-- Twinkling twilight stars & crescent moon -->
+    <g fill="#FFFDF9">
+      <circle cx="106" cy="84" r="1.8"/><circle cx="144" cy="60" r="2.2"/><circle cx="212" cy="54" r="1.8"/>
+      <circle cx="288" cy="72" r="2"/><circle cx="314" cy="108" r="1.6"/><circle cx="96" cy="124" r="1.4"/>
     </g>
+    <path d="M126,78 A11,11 0 1,0 134,94 A8.5,8.5 0 1,1 126,78 Z" fill="#FFF3C8"/>
 
-    <!-- French window frame & mullions -->
-    <path d="M56,222 L56,104 A144,86 0 0,1 344,104 L344,222" fill="none" stroke="#FFFDF9" stroke-width="8"/>
-    <path d="M56,222 L56,104 A144,86 0 0,1 344,104 L344,222" fill="none" stroke="#8C8279" stroke-opacity="0.35" stroke-width="1.5"/>
-    <line x1="200" y1="18" x2="200" y2="222" stroke="#FFFDF9" stroke-width="5"/>
-    <line x1="56" y1="138" x2="344" y2="138" stroke="#FFFDF9" stroke-width="5"/>
+    <!-- Glowing Eiffel Tower silhouette (right of window) -->
+    <circle cx="268" cy="148" r="54" fill="url(#cp-eiffel)"/>
+    <g fill="#261A2C">
+      <path d="M268,66 L264,116 L246,184 H258 C261,170 275,170 278,184 H290 L272,116 Z"/>
+      <rect x="257" y="114" width="22" height="4.5" rx="1"/>
+      <rect x="251" y="144" width="34" height="5" rx="1"/>
+      <line x1="268" y1="54" x2="268" y2="68" stroke="#261A2C" stroke-width="2"/>
+    </g>
+    <!-- Haussmann Paris rooftops & lit yellow attic windows -->
+    <path d="M62,226 V176 L88,166 H124 L134,178 H164 L176,164 H222 L232,180 H338 V226 Z" fill="#2A1C2E"/>
+    <g fill="#FFE498" fill-opacity="0.85">
+      <rect x="94" y="182" width="7" height="10"/><rect x="110" y="182" width="7" height="10"/>
+      <rect x="184" y="178" width="7" height="10"/><rect x="200" y="178" width="7" height="10"/>
+      <rect x="298" y="190" width="7" height="10"/><rect x="314" y="190" width="7" height="10"/>
+    </g>
+    <!-- Crisp cream French window muntins -->
+    <line x1="200" y1="18" x2="200" y2="226" stroke="#FAF5EE" stroke-width="5"/>
+    <line x1="62" y1="138" x2="338" y2="138" stroke="#FAF5EE" stroke-width="4.5"/>
+    <path d="M62,226 V102 A138,84 0 0,1 338,102 V226" fill="none" stroke="#FAF5EE" stroke-width="6"/>
+    <path d="M62,226 V102 A138,84 0 0,1 338,102 V226" fill="none" stroke="#3A2A26" stroke-width="2"/>
   </g>
 
-  <!-- Cream marble fireplace mantel shelf -->
-  <g>
-    <rect x="0" y="222" width="400" height="78" fill="#FAF5EE"/>
-    <rect x="0" y="222" width="400" height="16" fill="#FFFDF9"/>
-    <line x1="0" y1="222" x2="400" y2="222" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.5"/>
-    <line x1="0" y1="238" x2="400" y2="238" stroke="#C9A24A" stroke-opacity="0.4" stroke-width="1.5"/>
-    <!-- Subtle marble veining -->
-    <path d="M36,262 Q78,256 112,268 M288,258 Q332,264 368,254" fill="none" stroke="#8C8279" stroke-opacity="0.2" stroke-width="1.4" stroke-linecap="round"/>
-  </g>
+  <!-- Soft wine-velvet curtain swags framing edges -->
+  <path d="M0,0 H76 Q56,112 66,226 H0 Z" fill="#7A2140" fill-opacity="0.88" stroke="#3A2A26" stroke-width="1.6"/>
+  <path d="M400,0 H324 Q344,112 334,226 H400 Z" fill="#7A2140" fill-opacity="0.88" stroke="#3A2A26" stroke-width="1.6"/>
+  <path d="M24,0 Q18,110 28,224 M376,0 Q382,110 372,224" stroke="#A6385C" stroke-opacity="0.4" stroke-width="3" fill="none"/>
 
-  <!-- Shadow under mantel clock -->
-  <ellipse cx="164" cy="248" rx="80" ry="11" fill="#241C1A" fill-opacity="0.18"/>
+  <!-- White marble fireplace mantelpiece -->
+  <rect x="0" y="224" width="400" height="76" fill="#FAF6F0"/>
+  <rect x="0" y="224" width="400" height="12" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.8"/>
+  <path d="M40,254 Q112,244 188,258 M248,262 Q314,250 376,260" stroke="#E2D8CE" stroke-width="1.5" fill="none"/>
 
-  <!-- Ornate gold mantel clock showing 5:00 (left-center hero) -->
-  <g transform="translate(164 184)">
-    <!-- Ornate footed base -->
-    <path d="M-74,60 C-74,50 -62,46 -50,46 L50,46 C62,46 74,50 74,60 C74,65 62,65 56,60 L-56,60 C-62,65 -74,65 -74,60 Z" fill="url(#goldClock)" stroke="#241C1A" stroke-opacity="0.5" stroke-width="1.5"/>
-    <!-- Side Rococo scrolls -->
-    <path d="M-46,48 C-70,42 -78,20 -66,4 C-58,-6 -48,2 -46,12" fill="url(#goldClock)" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.4"/>
-    <path d="M46,48 C70,42 78,20 66,4 C58,-6 48,2 46,12" fill="url(#goldClock)" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.4"/>
-    <!-- Main arched clock body -->
-    <path d="M-54,48 L-50,-2 C-50,-38 -28,-62 0,-62 C28,-62 50,-38 50,-2 L54,48 Z" fill="url(#goldClock)" stroke="#241C1A" stroke-opacity="0.5" stroke-width="1.6"/>
-    <!-- Top finial urn ornament -->
-    <path d="M-12,-60 C-10,-74 -4,-80 0,-84 C4,-80 10,-74 12,-60 Z" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.3"/>
-    <circle cx="0" cy="-86" r="4.5" fill="#FFFDF9" stroke="#C9A24A" stroke-width="1.6"/>
-
-    <!-- Ornate inner bezel -->
-    <circle cx="0" cy="-4" r="39" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.4"/>
-    <!-- Ivory porcelain clock face -->
-    <circle cx="0" cy="-4" r="34" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.2"/>
-    <circle cx="0" cy="-4" r="29" fill="none" stroke="#C9A24A" stroke-opacity="0.55" stroke-width="1"/>
-
-    <!-- 12 crisp hour tick marks (no numbers/text) -->
-    <g stroke="#241C1A" stroke-linecap="round">
-      <!-- 12, 3, 6, 9 bold ticks -->
-      <line x1="0" y1="-32" x2="0" y2="-26" stroke-width="2.4"/>
-      <line x1="28" y1="-4" x2="22" y2="-4" stroke-width="2.4"/>
-      <line x1="0" y1="24" x2="0" y2="18" stroke-width="2.4"/>
-      <line x1="-28" y1="-4" x2="-22" y2="-4" stroke-width="2.4"/>
-      <!-- Remaining hour dots -->
-      <circle cx="14" cy="-28.2" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="24.2" cy="-18" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="24.2" cy="10" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="14" cy="20.2" r="2.1" fill="#7A2140" stroke="none"/>
-      <circle cx="-14" cy="20.2" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="-24.2" cy="10" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="-24.2" cy="-18" r="1.4" fill="#241C1A" stroke="none"/>
-      <circle cx="-14" cy="-28.2" r="1.4" fill="#241C1A" stroke="none"/>
+  <!-- Hero ornate gilded French mantelpiece clock set to 17:00 ("в 17:00 по Парижу") -->
+  <g transform="translate(154 198)">
+    <ellipse cx="0" cy="40" rx="64" ry="10" fill="#3A2A26" fill-opacity="0.18"/>
+    <!-- Sculpted baroque clock case -->
+    <path d="M-54,32 C-58,-22 -36,-54 0,-56 C36,-54 58,-22 54,32 Z" fill="url(#cp-gold)" stroke="#3A2A26" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Top finial crown -->
+    <circle cx="0" cy="-62" r="9" fill="url(#cp-gold)" stroke="#3A2A26" stroke-width="1.8"/>
+    <circle cx="0" cy="-73" r="4" fill="#FFF5CE" stroke="#3A2A26" stroke-width="1.4"/>
+    <!-- Stepped brass base & claw feet -->
+    <rect x="-62" y="26" width="124" height="12" rx="4" fill="url(#cp-gold)" stroke="#3A2A26" stroke-width="2"/>
+    <circle cx="-48" cy="40" r="5" fill="#B07428" stroke="#3A2A26" stroke-width="1.5"/>
+    <circle cx="48" cy="40" r="5" fill="#B07428" stroke="#3A2A26" stroke-width="1.5"/>
+    <!-- Enamel ivory clock dial -->
+    <circle cx="0" cy="-10" r="34" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2"/>
+    <circle cx="0" cy="-10" r="29" fill="none" stroke="#C9A24A" stroke-width="1.2"/>
+    <!-- Hour ticks -->
+    <g stroke="#3A2A26" stroke-width="1.8" stroke-linecap="round">
+      <line x1="0" y1="-36" x2="0" y2="-31"/><line x1="0" y1="11" x2="0" y2="16"/>
+      <line x1="-26" y1="-10" x2="-21" y2="-10"/><line x1="21" y1="-10" x2="26" y2="-10"/>
+      <line x1="13" y1="-32" x2="11" y2="-28"/><line x1="22" y1="-22" x2="18" y2="-20"/>
+      <line x1="22" y1="2" x2="18" y2="0"/><line x1="13" y1="12" x2="11" y2="8"/>
+      <line x1="-13" y1="12" x2="-11" y2="8"/><line x1="-22" y1="2" x2="-18" y2="0"/>
+      <line x1="-22" y1="-22" x2="-18" y2="-20"/><line x1="-13" y1="-32" x2="-11" y2="-28"/>
     </g>
-
-    <!-- Clock hands showing EXACTLY 5:00 (minute hand straight up at 12, hour hand at 5 = 150 deg) -->
-    <!-- Minute hand pointing to 12: (0, -4) -> (0, -25) -->
-    <line x1="0" y1="-4" x2="0" y2="-25" stroke="#241C1A" stroke-width="2.4" stroke-linecap="round"/>
-    <!-- Hour hand pointing to 5: (0, -4) -> (+9, +11.6) -->
-    <line x1="0" y1="-4" x2="9.5" y2="12.5" stroke="#7A2140" stroke-width="3.2" stroke-linecap="round"/>
-    <!-- Center brass pin -->
-    <circle cx="0" cy="-4" r="3.4" fill="#C9A24A" stroke="#241C1A" stroke-width="1"/>
-
-    <!-- Subtle scrollwork plaque below face -->
-    <path d="M-24,42 Q0,34 24,42" fill="none" stroke="#FFFDF9" stroke-opacity="0.7" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Hands pointing squarely to 5:00 (17:00 Paris time!) -->
+    <line x1="0" y1="-10" x2="0" y2="-30" stroke="#3A2A26" stroke-width="2.4" stroke-linecap="round"/>
+    <line x1="0" y1="-10" x2="11" y2="8" stroke="#7A2140" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="0" cy="-10" r="3.4" fill="#C9A24A" stroke="#3A2A26" stroke-width="1.3"/>
   </g>
 </svg>

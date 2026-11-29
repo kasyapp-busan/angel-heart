@@ -1,114 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
-    </linearGradient>
-    <radialGradient id="flashGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="1"/>
-      <stop offset="48%" stop-color="#C9A24A" stop-opacity="0.34"/>
-      <stop offset="100%" stop-color="#C9A24A" stop-opacity="0"/>
+    <radialGradient id="ps-bg" cx="48%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#3E1D2B"/>
+      <stop offset="56%" stop-color="#221726"/>
+      <stop offset="100%" stop-color="#140D16"/>
     </radialGradient>
+    <radialGradient id="ps-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6EE" stop-opacity="0.46"/>
+      <stop offset="52%" stop-color="#E85A7A" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#221726" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ps-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#EFE7E0"/>
+    </linearGradient>
   </defs>
 
-  <!-- Soft full-bleed background -->
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <circle cx="176" cy="148" r="126" fill="url(#flashGlow)"/>
+  <!-- Dramatic late-night scandal salon backdrop -->
+  <rect width="400" height="300" fill="url(#ps-bg)"/>
+  <circle cx="188" cy="148" r="138" fill="url(#ps-glow)"/>
+  <!-- Subtle burgundy Hermès-style checkered shadow hint on table -->
+  <rect x="0" y="230" width="400" height="70" fill="#2A1620"/>
+  <line x1="0" y1="230" x2="400" y2="230" stroke="#7A2140" stroke-opacity="0.45" stroke-width="1.5"/>
 
-  <!-- Camera-flash burst rays (screenshot taken!) -->
-  <g stroke="#FFFDF9" stroke-linecap="round">
-    <line x1="176" y1="18" x2="176" y2="42" stroke-width="4"/>
-    <line x1="176" y1="258" x2="176" y2="278" stroke-width="3.5"/>
-    <line x1="56" y1="148" x2="84" y2="148" stroke-width="4"/>
-    <line x1="268" y1="148" x2="294" y2="148" stroke-width="3.5"/>
-    <line x1="88" y1="58" x2="108" y2="78" stroke-width="3.5"/>
-    <line x1="244" y1="78" x2="264" y2="58" stroke-width="3.5"/>
-    <line x1="88" y1="234" x2="108" y2="214" stroke-width="3"/>
-    <line x1="244" y1="214" x2="264" y2="234" stroke-width="3"/>
+  <!-- Dramatic red scandal viewfinder frame corners -->
+  <g fill="none" stroke="#E8384F" stroke-width="2.6" stroke-linecap="round">
+    <path d="M96,38 H114 M96,38 V56"/><path d="M276,38 H258 M276,38 V56"/>
+    <path d="M96,256 H114 M96,256 V238"/><path d="M276,256 H258 M276,256 V238"/>
   </g>
-  <g stroke="#C9A24A" stroke-width="2.2" stroke-linecap="round">
-    <line x1="126" y1="34" x2="136" y2="54"/>
-    <line x1="226" y1="34" x2="216" y2="54"/>
-    <line x1="68" y1="104" x2="90" y2="114"/>
-    <line x1="280" y1="104" x2="258" y2="114"/>
-    <line x1="68" y1="194" x2="90" y2="184"/>
-  </g>
+  <circle cx="114" cy="48" r="4" fill="#E8384F"/>
 
-  <!-- Ground shadow -->
-  <ellipse cx="176" cy="256" rx="68" ry="12" fill="#8C8279" fill-opacity="0.22"/>
-  <ellipse cx="308" cy="252" rx="34" ry="8" fill="#8C8279" fill-opacity="0.22"/>
-
-  <!-- Smartphone with chat bubbles on screen -->
-  <g transform="translate(176 148) rotate(-4)">
-    <!-- Screenshot corner brackets around phone -->
-    <g fill="none" stroke="#1F2A44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M-76,-96 L-76,-110 L-62,-110"/>
-      <path d="M62,-110 L76,-110 L76,-96"/>
-      <path d="M-76,96 L-76,110 L-62,110"/>
-      <path d="M62,110 L76,110 L76,96"/>
-    </g>
-
-    <!-- Phone outer body -->
-    <rect x="-58" y="-98" width="116" height="196" rx="18" fill="#1F2A44" stroke="#241C1A" stroke-width="2"/>
-    <!-- Screen -->
-    <rect x="-50" y="-88" width="100" height="176" rx="12" fill="#FFFDF9"/>
-    <!-- Dynamic notch / top bar -->
-    <rect x="-18" y="-82" width="36" height="7" rx="3.5" fill="#1F2A44"/>
-
-    <!-- Chat bubbles (abstract bars, zero text) -->
-    <!-- Incoming bubble 1 (left) -->
-    <rect x="-42" y="-64" width="60" height="24" rx="10" fill="#BFD9EE"/>
-    <line x1="-32" y1="-55" x2="4" y2="-55" stroke="#1F2A44" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="-32" y1="-47" x2="-6" y2="-47" stroke="#1F2A44" stroke-opacity="0.32" stroke-width="2.4" stroke-linecap="round"/>
-
-    <!-- Outgoing bubble 1 (right, rose/wine) -->
-    <rect x="-14" y="-32" width="56" height="24" rx="10" fill="#E8A3B5"/>
-    <line x1="-4" y1="-23" x2="30" y2="-23" stroke="#7A2140" stroke-opacity="0.65" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="4" y1="-15" x2="30" y2="-15" stroke="#7A2140" stroke-opacity="0.45" stroke-width="2.4" stroke-linecap="round"/>
-
-    <!-- Incoming bubble 2 (left, taller drama message) -->
-    <rect x="-42" y="0" width="66" height="32" rx="10" fill="#BFD9EE"/>
-    <line x1="-32" y1="10" x2="12" y2="10" stroke="#1F2A44" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
-    <line x1="-32" y1="18" x2="4" y2="18" stroke="#1F2A44" stroke-opacity="0.38" stroke-width="2.4" stroke-linecap="round"/>
-    <line x1="-32" y1="25" x2="-10" y2="25" stroke="#1F2A44" stroke-opacity="0.32" stroke-width="2.4" stroke-linecap="round"/>
-
-    <!-- Outgoing bubble 2 (right, wine alert) -->
-    <rect x="-6" y="40" width="48" height="22" rx="10" fill="#7A2140"/>
-    <line x1="4" y1="51" x2="32" y2="51" stroke="#FAF5EE" stroke-opacity="0.88" stroke-width="2.8" stroke-linecap="round"/>
-
-    <!-- Bottom home indicator -->
-    <rect x="-18" y="76" width="36" height="3.5" rx="1.75" fill="#8C8279" fill-opacity="0.5"/>
-
-    <!-- Diagonal bright flash sheen across screen -->
-    <polygon points="-50,-32 14,-88 38,-88 -50,-10" fill="#FFFDF9" fill-opacity="0.45"/>
+  <!-- Sleek glowing smartphone displaying screenshot chat bubbles -->
+  <g transform="translate(186 146) rotate(-5)">
+    <rect x="-56" y="-94" width="112" height="188" rx="20" fill="#0E0A10" fill-opacity="0.55" transform="translate(8 10)"/>
+    <rect x="-56" y="-94" width="112" height="188" rx="19" fill="#242028" stroke="#D9AE47" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="-48" y="-82" width="96" height="164" rx="12" fill="url(#ps-screen)" stroke="#3A2A26" stroke-width="1.2"/>
+    <!-- Speaker notch -->
+    <rect x="-14" y="-76" width="28" height="4.5" rx="2.2" fill="#2A262E"/>
+    <!-- Chat header -->
+    <circle cx="-30" cy="-60" r="8" fill="#E89CB0" stroke="#3A2A26" stroke-width="1.2"/>
+    <rect x="-18" y="-65" width="42" height="5" rx="2.5" fill="#3A2A26" fill-opacity="0.7"/>
+    <rect x="-18" y="-57" width="24" height="3.5" rx="1.7" fill="#9E8E84"/>
+    <line x1="-44" y1="-46" x2="44" y2="-46" stroke="#E2D8CE" stroke-width="1"/>
+    <!-- Incoming & outgoing chat messages -->
+    <rect x="-40" y="-36" width="56" height="22" rx="9" fill="#E6EEF6" stroke="#B6C6D6" stroke-width="1"/>
+    <rect x="-32" y="-29" width="38" height="4" rx="2" fill="#68788A"/><rect x="-32" y="-22" width="24" height="3.5" rx="1.7" fill="#98A6B4"/>
+    <rect x="-18" y="-6" width="58" height="24" rx="9" fill="#F8D2DC" stroke="#D88DA2" stroke-width="1"/>
+    <rect x="-10" y="1" width="42" height="4" rx="2" fill="#8C2442"/><rect x="-10" y="9" width="28" height="3.5" rx="1.7" fill="#B85672"/>
+    <!-- Blurred 18+ scandal thumbnail message -->
+    <rect x="-40" y="26" width="52" height="30" rx="8" fill="#D8CECE" stroke="#A69898" stroke-width="1"/>
+    <line x1="-32" y1="34" x2="4" y2="48" stroke="#9A8888" stroke-width="2" opacity="0.5"/>
+    <line x1="-32" y1="48" x2="4" y2="34" stroke="#9A8888" stroke-width="2" opacity="0.5"/>
+    <circle cx="-14" cy="41" r="7" fill="#E8384F"/>
+    <text x="-14" y="45" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="9" fill="#FFFDF9">!</text>
+    <rect x="-10" y="62" width="50" height="14" rx="7" fill="#8C2442"/>
+    <rect x="-2" y="67.5" width="34" height="3" rx="1.5" fill="#FFFDF9" fill-opacity="0.8"/>
+    <!-- Screen diagonal gloss -->
+    <polygon points="-44,-78 -14,-78 -44,24" fill="#FFFFFF" fill-opacity="0.28"/>
   </g>
 
-  <!-- Small cracked heart floating upper-right -->
-  <g transform="translate(296 92) rotate(10)">
-    <!-- Left half of heart -->
-    <path d="M-2,24 C-22,12 -30,-6 -18,-18 C-10,-25 0,-18 2,-10 L-4,-2 L4,6 L-3,15 Z" fill="#7A2140"/>
-    <!-- Right half slightly separated -->
-    <path d="M4,24 L3,14 L10,5 L2,-3 L8,-11 C10,-19 20,-24 27,-16 C37,-5 28,12 4,24 Z" fill="#E8A3B5" stroke="#7A2140" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- Small flash sparkle near crack -->
-    <path d="M2,-30 L4,-24 L10,-22 L4,-20 L2,-14 L0,-20 L-6,-22 L0,-24 Z" fill="#C9A24A"/>
+  <!-- Floating cracked heart notification badge upper-right -->
+  <g transform="translate(292 86) rotate(12)">
+    <circle cx="0" cy="0" r="24" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2"/>
+    <path d="M0,12 C-12,3 -16,-3 -16,-9 C-16,-14 -12,-18 -7,-18 C-4,-18 -1,-16 0,-13 C1,-16 4,-18 7,-18 C12,-18 16,-14 16,-9 C16,-3 12,3 0,12 Z" fill="#D2283C" stroke="#3A2A26" stroke-width="1.5"/>
+    <path d="M0,-12 L-4,-3 L3,1 L-2,10" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
 
-  <!-- Tiny guilty toy-terrier silhouette sitting next to the phone -->
-  <g transform="translate(306 218)">
-    <!-- Little awkward sweat drop above head -->
-    <path d="M-24,-46 C-24,-46 -19,-37 -24,-34 C-29,-37 -24,-46 -24,-46 Z" fill="#BFD9EE" stroke="#1F2A44" stroke-width="1.1"/>
-    <!-- Terrier silhouette body (hunched slightly guilty) -->
-    <path d="M-8,32 L-10,6 C-14,-2 -12,-14 -4,-20 C-10,-28 -14,-44 -8,-48 C-4,-50 0,-38 2,-30 C6,-32 12,-32 15,-29 C18,-38 24,-48 28,-44 C32,-40 26,-24 20,-18 C24,-14 25,-6 22,2 C26,10 26,22 22,32 L14,32 L15,16 C10,18 4,18 0,16 L0,32 Z" fill="#241C1A"/>
-    <!-- Slender front paw tucked in shyly -->
-    <path d="M-10,20 C-16,24 -18,30 -12,32 L-4,32" fill="#241C1A"/>
-    <!-- Tiny curled tail tucked low -->
-    <path d="M23,20 C31,20 35,28 28,31" fill="none" stroke="#241C1A" stroke-width="3.2" stroke-linecap="round"/>
-    <!-- Tiny cute nose tip & sideways glancing eye dot (guilty look) -->
-    <circle cx="-12" cy="-12" r="2.2" fill="#241C1A"/>
-    <circle cx="2" cy="-18" r="2.4" fill="#FFFDF9"/>
-    <circle cx="0.8" cy="-18" r="1.2" fill="#241C1A"/>
-    <!-- Cute tiny blush collar -->
-    <path d="M-2,-4 Q8,0 18,-5" fill="none" stroke="#E8A3B5" stroke-width="3.2" stroke-linecap="round"/>
-    <circle cx="6" cy="0" r="2.6" fill="#C9A24A"/>
+  <!-- Hilarious silhouetted toy terrier barking at the phone (bottom right!) -->
+  <g transform="translate(314 218)">
+    <ellipse cx="0" cy="36" rx="34" ry="8" fill="#0E080C" fill-opacity="0.45"/>
+    <!-- Big pointed toy-terrier ears & head -->
+    <path d="M-14,-24 L-26,-52 L-4,-32 Z M8,-24 L20,-52 L-2,-32 Z" fill="#2C2224" stroke="#F4D8CE" stroke-opacity="0.5" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="-3" cy="-22" r="14" fill="#2C2224" stroke="#F4D8CE" stroke-opacity="0.45" stroke-width="1.4"/>
+    <circle cx="-8" cy="-24" r="2.2" fill="#FFE6A4"/><circle cx="2" cy="-24" r="2.2" fill="#FFE6A4"/>
+    <!-- Tiny slim body & legs -->
+    <path d="M-12,-10 C-18,4 -16,22 -14,34 H-6 L-5,14 H6 L8,34 H16 C18,16 14,-2 4,-10 Z" fill="#2C2224" stroke="#F4D8CE" stroke-opacity="0.45" stroke-width="1.4"/>
+    <!-- Little exclamation bark lines -->
+    <path d="M-28,-16 L-40,-22 M-30,-8 L-42,-8 M-28,0 L-38,6" stroke="#F6B8C8" stroke-width="2" stroke-linecap="round"/>
   </g>
+
+  <!-- Subtle notification sparks -->
+  <path d="M74,118 L76,124 L82,126 L76,128 L74,134 L72,128 L66,126 L72,124 Z" fill="#F2D06B"/>
+  <path d="M336,142 L337.5,146.5 L342,148 L337.5,149.5 L336,154 L334.5,149.5 L330,148 L334.5,146.5 Z" fill="#F6B8C8"/>
 </svg>

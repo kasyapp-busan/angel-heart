@@ -1,146 +1,88 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <radialGradient id="vp-bg" cx="48%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="54%" stop-color="#F6E2E8"/>
+      <stop offset="100%" stop-color="#DFC4CC"/>
+    </radialGradient>
+    <linearGradient id="vp-velvet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A2446"/>
+      <stop offset="58%" stop-color="#6B1430"/>
+      <stop offset="100%" stop-color="#3E0A1C"/>
     </linearGradient>
-    <linearGradient id="velvet" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#7A2140"/>
-      <stop offset="100%" stop-color="#241C1A"/>
+    <linearGradient id="vp-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7D6"/>
+      <stop offset="40%" stop-color="#E6BF54"/>
+      <stop offset="78%" stop-color="#B08024"/>
+      <stop offset="100%" stop-color="#F6D87A"/>
     </linearGradient>
-    <linearGradient id="goldBezel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9"/>
-      <stop offset="32%" stop-color="#C9A24A"/>
-      <stop offset="72%" stop-color="#E2661F"/>
-      <stop offset="100%" stop-color="#C9A24A"/>
+    <linearGradient id="vp-screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C3E66"/>
+      <stop offset="52%" stop-color="#19233C"/>
+      <stop offset="100%" stop-color="#0E1424"/>
     </linearGradient>
-    <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1F2A44"/>
-      <stop offset="48%" stop-color="#BFD9EE"/>
-      <stop offset="100%" stop-color="#1F2A44"/>
-    </linearGradient>
-    <clipPath id="leatherBackClip">
-      <path d="M28,-96 L48,-88 C55,-84 58,-76 58,-66 L58,72 C58,84 48,94 34,98 L16,102 L16,-96 Z"/>
-    </clipPath>
-    <clipPath id="screenClip">
-      <rect x="-27" y="-66" width="54" height="62" rx="5"/>
-    </clipPath>
   </defs>
 
-  <!-- Soft regal editorial backdrop -->
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <path d="M42,180 C30,96 100,32 204,34 C310,36 370,100 356,184 C342,256 266,274 186,270 C100,266 52,240 42,180 Z" fill="#FFFDF9" fill-opacity="0.58"/>
-  <circle cx="96" cy="76" r="28" fill="#BFD9EE" fill-opacity="0.32"/>
-  <circle cx="316" cy="218" r="22" fill="#C9A24A" fill-opacity="0.22"/>
+  <!-- Opulent Parisian boutique spotlight backdrop -->
+  <rect width="400" height="300" fill="url(#vp-bg)"/>
+  <path d="M78,236 V96 A122,74 0 0,1 322,96 V236" fill="none" stroke="#C9A24A" stroke-opacity="0.38" stroke-width="1.6"/>
+  <rect x="0" y="226" width="400" height="74" fill="#E8D8CC"/>
+  <line x1="0" y1="226" x2="400" y2="226" stroke="#C9A24A" stroke-opacity="0.55" stroke-width="1.6"/>
 
-  <!-- Ground shadow under velvet cushion -->
-  <ellipse cx="192" cy="252" rx="126" ry="18" fill="#241C1A" fill-opacity="0.18"/>
-
-  <!-- Plump wine-red velvet presentation cushion with gold piping & tassels -->
-  <g transform="translate(192 204)">
-    <!-- Gold corner tassels -->
-    <g fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.35" stroke-width="1">
-      <circle cx="-112" cy="24" r="7"/>
-      <path d="M-116,28 L-125,44 L-107,44 Z"/>
-      <circle cx="112" cy="24" r="7"/>
-      <path d="M116,28 L125,44 L107,44 Z"/>
+  <!-- Plump wine-velvet presentation cushion with gold piping & tassels -->
+  <ellipse cx="176" cy="244" rx="116" ry="18" fill="#3A2A26" fill-opacity="0.22"/>
+  <g transform="translate(176 218)">
+    <g fill="url(#vp-gold)" stroke="#3A2A26" stroke-width="1.3">
+      <circle cx="-106" cy="8" r="6"/><path d="M-110,12 L-117,26 L-101,26 Z"/>
+      <circle cx="106" cy="8" r="6"/><path d="M110,12 L117,26 L101,26 Z"/>
     </g>
-    <!-- Velvet cushion body -->
-    <path d="M-112,20 C-116,-16 -84,-40 0,-40 C84,-40 116,-16 112,20 C108,46 68,54 0,54 C-68,54 -108,46 -112,20 Z" fill="url(#velvet)" stroke="#241C1A" stroke-width="1.6"/>
-    <!-- Velvet sheen & indentation under phone -->
-    <ellipse cx="0" cy="-6" rx="88" ry="22" fill="#E8A3B5" fill-opacity="0.16"/>
-    <ellipse cx="-6" cy="14" rx="64" ry="18" fill="#241C1A" fill-opacity="0.4"/>
-    <!-- Gold braided piping -->
-    <path d="M-102,22 C-66,44 -32,48 0,48 C32,48 66,44 102,22" fill="none" stroke="#C9A24A" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 3"/>
+    <path d="M-104,4 C-108,-22 -74,-36 0,-36 C74,-36 108,-22 104,4 C100,26 62,32 0,32 C-62,32 -100,26 -104,4 Z" fill="url(#vp-velvet)" stroke="#3A2A26" stroke-width="2"/>
+    <path d="M-94,6 C-60,24 -28,27 0,27 C28,27 60,24 94,6" fill="none" stroke="#E6C25A" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 3"/>
   </g>
 
-  <!-- Absurdly luxurious old-style candybar phone (gold bezel, leather-textured back, sapphire screen) -->
-  <g transform="translate(174 152) rotate(-18)">
-    <!-- Curved leather-textured back casing visible in 3/4 profile -->
-    <path d="M22,-96 L48,-88 C55,-84 58,-76 58,-66 L58,72 C58,84 48,94 34,98 L16,102 L16,-96 Z" fill="#241C1A" stroke="#241C1A" stroke-width="1.5"/>
-    <!-- Subtle warm wine leather sheen -->
-    <path d="M26,-92 L46,-86 C52,-82 54,-76 54,-66 L54,70 C54,80 46,89 34,93 L22,96 Z" fill="#7A2140" fill-opacity="0.45"/>
-    <!-- Quilted / pebbled leather grain diamond texture on back shell -->
-    <g clip-path="url(#leatherBackClip)" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1">
-      <path d="M18,-90 L64,-44 M18,-66 L64,-20 M18,-42 L64,4 M18,-18 L64,28 M18,6 L64,52 M18,30 L64,76 M18,54 L64,100"/>
-      <path d="M64,-90 L18,-44 M64,-66 L18,-20 M64,-42 L18,4 M64,-18 L18,28 M64,6 L18,52 M64,30 L18,76 M64,54 L18,100"/>
+  <!-- Iconic luxury metallic-gold & stitched-leather Vertu phone angled boldly -->
+  <g transform="translate(172 152) rotate(-14)">
+    <!-- Cast shadow onto velvet -->
+    <ellipse cx="6" cy="84" rx="46" ry="14" fill="#1C0810" fill-opacity="0.45"/>
+    <!-- Angular sculpted Vertu metal chassis -->
+    <polygon points="-38,-96 38,-96 46,-76 46,72 30,96 -30,96 -46,72 -46,-76" fill="url(#vp-gold)" stroke="#3A2A26" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Stitched dark espresso alligator-leather inner plate -->
+    <polygon points="-32,-88 32,-88 39,-72 39,68 25,88 -25,88 -39,68 -39,-72" fill="#2A2022" stroke="#5A4634" stroke-width="1.2"/>
+    <!-- Signature Vertu V-chevron ceramic ear pillow top -->
+    <polygon points="-30,-84 30,-84 0,-64" fill="url(#vp-gold)" stroke="#3A2A26" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="-10" y1="-77" x2="10" y2="-77" stroke="#3A2A26" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Ruby concierge side button -->
+    <rect x="44" y="-34" width="6" height="16" rx="3" fill="#D2283C" stroke="#3A2A26" stroke-width="1.3"/>
+    <!-- Sapphire crystal display screen -->
+    <rect x="-28" y="-56" width="56" height="66" rx="5" fill="url(#vp-screen)" stroke="url(#vp-gold)" stroke-width="2"/>
+    <polygon points="-24,-52 6,-52 -24,6" fill="#FFFFFF" fill-opacity="0.18"/>
+    <circle cx="0" cy="-24" r="11" fill="none" stroke="#E6C25A" stroke-width="1.5"/>
+    <path d="M-5,-26 L0,-18 L5,-26" fill="none" stroke="#FFF7D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Signature V-angled gold metallic Vertu keypad -->
+    <g fill="url(#vp-gold)" stroke="#3A2A26" stroke-width="1.1">
+      <polygon points="-26,20 -4,26 -4,35 -26,29"/><polygon points="26,20 4,26 4,35 26,29"/>
+      <polygon points="-26,35 -4,41 -4,50 -26,44"/><polygon points="26,35 4,41 4,50 26,44"/>
+      <polygon points="-26,50 -4,56 -4,65 -26,59"/><polygon points="26,50 4,56 4,65 26,59"/>
+      <polygon points="-22,66 -4,71 -4,79 -22,74"/><polygon points="22,66 4,71 4,79 22,74"/>
     </g>
-    <!-- Gold concierge jewel button & leather stitching rivets on side -->
-    <rect x="40" y="-26" width="6" height="18" rx="3" fill="#7A2140" stroke="#C9A24A" stroke-width="1.4"/>
-    <circle cx="43" cy="-58" r="2.2" fill="#C9A24A"/>
-    <circle cx="43" cy="54" r="2.2" fill="#C9A24A"/>
-
-    <!-- Heavy faceted gold bezel chassis -->
-    <path d="M-38,-84 C-38,-96 -28,-102 0,-102 C28,-102 38,-96 38,-84 L38,82 C38,94 26,104 0,104 C-26,104 -38,94 -38,82 Z" fill="url(#goldBezel)" stroke="#241C1A" stroke-opacity="0.65" stroke-width="1.6"/>
-    <!-- Inner dark obsidian faceplate -->
-    <path d="M-32,-78 C-32,-88 -22,-94 0,-94 C22,-94 32,-88 32,-78 L32,76 C32,86 22,94 0,94 C-22,94 -32,86 -32,76 Z" fill="#241C1A" stroke="#C9A24A" stroke-width="1.2"/>
-
-    <!-- Ornate gold V-chevron top earpiece detail -->
-    <path d="M-26,-84 L0,-72 L26,-84 L26,-78 L0,-66 L-26,-78 Z" fill="url(#goldBezel)"/>
-    <line x1="-10" y1="-82" x2="10" y2="-82" stroke="#FAF5EE" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
-
-    <!-- Sapphire-like crystal screen -->
-    <rect x="-27" y="-66" width="54" height="62" rx="5" fill="url(#sapphire)" stroke="#C9A24A" stroke-width="1.8"/>
-    <!-- Faceted crystal light reflections -->
-    <g clip-path="url(#screenClip)">
-      <polygon points="-30,-42 18,-72 30,-72 -30,-22" fill="#FFFDF9" fill-opacity="0.42"/>
-      <polygon points="-30,-10 34,-54 34,-42 -30,2" fill="#FFFDF9" fill-opacity="0.24"/>
-      <polygon points="-28,0 28,-22 28,2 -28,2" fill="#1F2A44" fill-opacity="0.38"/>
-    </g>
-
-    <!-- Luxury V-angled metallic jewel keypad (NO digits, NO letters) -->
-    <!-- Center ruby/gold navigation jewel -->
-    <polygon points="0,4 12,11 0,18 -12,11" fill="#C9A24A" stroke="#FFFDF9" stroke-width="0.9"/>
-    <circle cx="0" cy="11" r="3.4" fill="#7A2140"/>
-    <!-- Side soft-key accents -->
-    <path d="M-26,7 L-14,12 L-14,16 L-26,11 Z" fill="#C9A24A"/>
-    <path d="M26,7 L14,12 L14,16 L26,11 Z" fill="#C9A24A"/>
-
-    <!-- Four rows of sculpted V-angled gold & ivory keys (pure shapes, zero text) -->
-    <g stroke="#241C1A" stroke-width="0.8">
-      <!-- Row 1 -->
-      <path d="M-26,22 L-11,28 L-11,34 L-26,28 Z" fill="#FAF5EE"/>
-      <path d="M-8,28 L8,28 L8,34 L-8,34 Z" fill="#C9A24A"/>
-      <path d="M26,22 L11,28 L11,34 L26,28 Z" fill="#FAF5EE"/>
-      <!-- Row 2 -->
-      <path d="M-26,37 L-11,43 L-11,49 L-26,43 Z" fill="#FAF5EE"/>
-      <path d="M-8,43 L8,43 L8,49 L-8,49 Z" fill="#C9A24A"/>
-      <path d="M26,37 L11,43 L11,49 L26,43 Z" fill="#FAF5EE"/>
-      <!-- Row 3 -->
-      <path d="M-26,52 L-11,58 L-11,64 L-26,58 Z" fill="#FAF5EE"/>
-      <path d="M-8,58 L8,58 L8,64 L-8,64 Z" fill="#C9A24A"/>
-      <path d="M26,52 L11,58 L11,64 L26,58 Z" fill="#FAF5EE"/>
-      <!-- Row 4 -->
-      <path d="M-26,67 L-11,73 L-11,79 L-26,73 Z" fill="#FAF5EE"/>
-      <path d="M-8,73 L8,73 L8,79 L-8,79 Z" fill="#C9A24A"/>
-      <path d="M26,67 L11,73 L11,79 L26,73 Z" fill="#FAF5EE"/>
-    </g>
-
-    <!-- Bottom stitched leather chin insert -->
-    <path d="M-24,84 C-12,92 12,92 24,84 L18,92 C8,96 -8,96 -18,92 Z" fill="#7A2140" stroke="#C9A24A" stroke-width="1"/>
-    <!-- Left bezel metallic highlight -->
-    <line x1="-35" y1="-74" x2="-35" y2="70" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="2" stroke-linecap="round"/>
+    <!-- Center golden joystick jewel -->
+    <polygon points="0,12 8,18 0,24 -8,18" fill="#FFF7D6" stroke="#3A2A26" stroke-width="1.3"/>
   </g>
 
-  <!-- Tiny speech bubble containing three dots floating beside the sapphire screen -->
-  <g transform="translate(284 86)">
-    <!-- Soft shadow -->
-    <ellipse cx="2" cy="30" rx="34" ry="7" fill="#8C8279" fill-opacity="0.16"/>
-    <!-- Speech bubble -->
-    <path d="M-34,-22 L34,-22 C42,-22 48,-16 48,-8 L48,10 C48,18 42,24 34,24 L-12,24 L-28,36 L-24,24 L-34,24 C-42,24 -48,18 -48,10 L-48,-8 C-48,-16 -42,-22 -34,-22 Z" fill="#FFFDF9" stroke="#C9A24A" stroke-width="2" stroke-linejoin="round"/>
-    <!-- Three typing/waiting dots -->
-    <circle cx="-18" cy="1" r="4.5" fill="#7A2140"/>
-    <circle cx="0" cy="1" r="4.5" fill="#E8A3B5"/>
-    <circle cx="18" cy="1" r="4.5" fill="#C9A24A"/>
+  <!-- Sleek cream message bubble floating upper-right ("Отправлено с VERTU") -->
+  <g transform="translate(298 112)">
+    <rect x="-54" y="-30" width="108" height="58" rx="16" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2"/>
+    <polygon points="-32,26 -46,40 -14,26" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="-46" y="18" width="44" height="10" fill="#FFFDF9"/>
+    <!-- Three luxury status dots -->
+    <circle cx="-22" cy="-2" r="5.5" fill="#7A2140"/>
+    <circle cx="0" cy="-2" r="5.5" fill="#E6C25A"/>
+    <circle cx="22" cy="-2" r="5.5" fill="#E89CB0"/>
+    <line x1="-32" y1="14" x2="32" y2="14" stroke="#C9A24A" stroke-width="1.6" stroke-linecap="round"/>
   </g>
 
-  <!-- Luxurious crisp sparkles around the gold bezel & sapphire screen -->
-  <g>
-    <path d="M104,74 L106.5,81.5 L114,84 L106.5,86.5 L104,94 L101.5,86.5 L94,84 L101.5,81.5 Z" fill="#C9A24A"/>
-    <path d="M212,50 L213.8,55.2 L219,57 L213.8,58.8 L212,64 L210.2,58.8 L205,57 L210.2,55.2 Z" fill="#FFFDF9"/>
-    <path d="M256,158 L258,164 L264,166 L258,168 L256,174 L254,168 L248,166 L254,164 Z" fill="#C9A24A"/>
-    <path d="M84,158 L85.5,162.5 L90,164 L85.5,165.5 L84,170 L82.5,165.5 L78,164 L82.5,162.5 Z" fill="#FFFDF9"/>
-    <circle cx="122" cy="60" r="2.4" fill="#C9A24A"/>
-    <circle cx="242" cy="142" r="2.2" fill="#BFD9EE"/>
-  </g>
+  <!-- Gleaming luxury gold sparkles -->
+  <path d="M96,76 L98.5,83 L105.5,85.5 L98.5,88 L96,95 L93.5,88 L86.5,85.5 L93.5,83 Z" fill="#E6C25A"/>
+  <path d="M242,50 L244,55.5 L249.5,57.5 L244,59.5 L242,65 L240,59.5 L234.5,57.5 L240,55.5 Z" fill="#FFFDF9"/>
+  <path d="M312,188 L314,193.5 L319.5,195.5 L314,197.5 L312,203 L310,197.5 L304.5,195.5 L310,193.5 Z" fill="#E6C25A"/>
 </svg>

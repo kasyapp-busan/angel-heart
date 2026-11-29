@@ -1,122 +1,115 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="wallBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="pp-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF6F0"/>
+      <stop offset="100%" stop-color="#ECE4D8"/>
     </linearGradient>
-    <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#BFD9EE"/>
-      <stop offset="72%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="pp-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BBD8EC"/>
+      <stop offset="100%" stop-color="#EEF4F8"/>
     </linearGradient>
-    <linearGradient id="perfumeLiq" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#C9A24A"/>
-      <stop offset="100%" stop-color="#E2661F"/>
+    <linearGradient id="pp-amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6CE74"/>
+      <stop offset="100%" stop-color="#D4842E"/>
+    </linearGradient>
+    <linearGradient id="pp-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF5CE"/>
+      <stop offset="50%" stop-color="#DFB854"/>
+      <stop offset="100%" stop-color="#A67C28"/>
     </linearGradient>
   </defs>
 
-  <!-- Studio wall full-bleed background -->
-  <rect width="400" height="300" fill="url(#wallBg)"/>
+  <!-- Sunlit Berlin-Kreuzberg perfumer's studio -->
+  <rect width="400" height="300" fill="url(#pp-wall)"/>
 
-  <!-- Background window with distant Berlin TV Tower (Fernsehturm) silhouette -->
-  <g transform="translate(36 22)">
-    <rect x="0" y="0" width="144" height="168" rx="8" fill="url(#winSky)" stroke="#FFFDF9" stroke-width="6"/>
-    <!-- Distant Berlin skyline & TV Tower -->
-    <g fill="#1F2A44" fill-opacity="0.58">
-      <!-- TV Tower shaft & spire -->
-      <rect x="92" y="22" width="2.4" height="24"/>
-      <polygon points="89,68 97,68 99,142 87,142"/>
-      <!-- Iconic sphere -->
-      <circle cx="93" cy="58" r="10.5"/>
-      <ellipse cx="93" cy="58" rx="10.5" ry="2.6" fill="#FAF5EE" fill-opacity="0.38"/>
-      <!-- Low distant rooftops -->
-      <path d="M4,162 L4,132 L26,132 L26,124 L48,124 L48,136 L74,136 L74,128 L112,128 L112,138 L140,138 L140,162 Z"/>
+  <!-- Industrial black steel-grid loft window showing Berlin Fernsehturm TV Tower -->
+  <g transform="translate(26 22)">
+    <rect width="166" height="170" fill="url(#pp-sky)"/>
+    <!-- Berlin skyline & iconic Fernsehturm -->
+    <g fill="#9BB2C2">
+      <rect x="6" y="128" width="38" height="42"/><rect x="48" y="138" width="30" height="32"/>
+      <rect x="112" y="132" width="48" height="38"/>
     </g>
-    <!-- Soft clouds -->
-    <path d="M18,46 Q30,36 44,44 Q54,40 60,48 L16,48 Z" fill="#FFFDF9" fill-opacity="0.72"/>
-    <!-- Window muntins -->
-    <line x1="72" y1="0" x2="72" y2="168" stroke="#FFFDF9" stroke-width="4"/>
-    <line x1="0" y1="88" x2="144" y2="88" stroke="#FFFDF9" stroke-width="4"/>
-    <rect x="0" y="0" width="144" height="168" rx="8" fill="none" stroke="#8C8279" stroke-opacity="0.3" stroke-width="1.4"/>
+    <g fill="#7A94A8">
+      <rect x="92" y="24" width="3.5" height="144"/>
+      <path d="M88,168 L91,72 H96 L99,168 Z"/>
+      <circle cx="93.7" cy="64" r="11" fill="#8EA6B8" stroke="#688296" stroke-width="1"/>
+      <line x1="93.7" y1="10" x2="93.7" y2="52" stroke="#688296" stroke-width="2"/>
+    </g>
+    <!-- Soft sunlit clouds -->
+    <ellipse cx="44" cy="48" rx="28" ry="9" fill="#FFFDF9" fill-opacity="0.72"/>
+    <ellipse cx="136" cy="62" rx="24" ry="8" fill="#FFFDF9" fill-opacity="0.62"/>
+    <!-- Black steel loft mullions -->
+    <rect width="166" height="170" fill="none" stroke="#242226" stroke-width="4.5"/>
+    <line x1="55" y1="0" x2="55" y2="170" stroke="#242226" stroke-width="2.8"/>
+    <line x1="110" y1="0" x2="110" y2="170" stroke="#242226" stroke-width="2.8"/>
+    <line x1="0" y1="56" x2="166" y2="56" stroke="#242226" stroke-width="2.8"/>
+    <line x1="0" y1="112" x2="166" y2="112" stroke="#242226" stroke-width="2.8"/>
+    <polygon points="4,4 58,4 16,164 4,164" fill="#FFFFFF" fill-opacity="0.22"/>
+  </g>
+  <polygon points="30,36 188,68 256,268 18,268" fill="#FFFDF4" fill-opacity="0.24"/>
+
+  <!-- Warm Scandinavian apothecary workbench -->
+  <rect x="0" y="214" width="400" height="86" fill="#E6D8C5"/>
+  <rect x="0" y="214" width="400" height="10" fill="#F3EAE0" stroke="#3A2A26" stroke-width="1.6"/>
+
+  <!-- Hand-drawn framed portrait leaning right (Nikita's gift!) -->
+  <g transform="translate(298 144) rotate(4)">
+    <rect x="-56" y="-76" width="112" height="144" rx="4" fill="#3A2A26" fill-opacity="0.16" transform="translate(5 6)"/>
+    <rect x="-56" y="-76" width="112" height="144" rx="3" fill="url(#pp-gold)" stroke="#3A2A26" stroke-width="2"/>
+    <rect x="-46" y="-66" width="92" height="124" fill="#FFFDF9" stroke="#C8BCAC" stroke-width="1"/>
+    <!-- Expressive minimalist continuous-line artistic portrait -->
+    <g fill="none" stroke="#3A2A26" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-24,42 C-24,18 -14,6 0,6 C14,6 24,18 24,42"/>
+      <path d="M-16,-16 C-18,-42 18,-44 18,-16 C18,2 8,10 0,10 C-10,10 -16,0 -16,-16 Z"/>
+      <path d="M-22,-18 C-26,-48 24,-52 24,-14 C24,2 28,16 24,26" stroke="#7A2140" stroke-width="1.8"/>
+      <path d="M-8,-18 Q-5,-21 -2,-18 M4,-18 Q7,-21 10,-18"/>
+      <path d="M-5,-5 Q1,-1 7,-6" stroke="#C9466A" stroke-width="2.4"/>
+    </g>
+    <circle cx="-18" cy="-4" r="3" fill="none" stroke="#C9A24A" stroke-width="1.6"/>
+    <circle cx="18" cy="-4" r="3" fill="none" stroke="#C9A24A" stroke-width="1.6"/>
   </g>
 
-  <!-- Workbench surface -->
-  <rect x="0" y="212" width="400" height="88" fill="#FFFDF9"/>
-  <line x1="0" y1="212" x2="400" y2="212" stroke="#8C8279" stroke-opacity="0.4" stroke-width="1.6"/>
-  <rect x="0" y="213" width="400" height="12" fill="#8C8279" fill-opacity="0.08"/>
-
-  <!-- Framed black-ink abstract graphic sketch leaning against wall (right side) -->
-  <g transform="translate(298 142) rotate(5)">
-    <!-- Soft wall shadow -->
-    <rect x="-54" y="-76" width="114" height="150" rx="4" fill="#8C8279" fill-opacity="0.18"/>
-    <!-- Gold outer frame -->
-    <rect x="-60" y="-82" width="114" height="150" rx="4" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.4" stroke-width="1.3"/>
-    <!-- Cream mat & ivory art paper -->
-    <rect x="-51" y="-73" width="96" height="132" rx="2" fill="#FAF5EE"/>
-    <rect x="-43" y="-65" width="80" height="116" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.3" stroke-width="1"/>
-    <!-- Abstract swirling black-ink continuous line graphic (NOT a face) -->
-    <path d="M-26,34 C-32,8 -10,-6 6,-12 C26,-20 28,-44 8,-48 C-14,-52 -24,-26 -6,-14 C14,0 30,12 16,32 C4,48 -24,38 -16,18 C-10,4 10,-2 24,-28" fill="none" stroke="#241C1A" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M-28,-38 C-18,-26 -8,-30 -2,-42" fill="none" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round"/>
-    <circle cx="20" cy="40" r="3" fill="#7A2140"/>
-    <circle cx="-22" cy="-48" r="2.2" fill="#C9A24A"/>
+  <!-- Faceted crystal perfume flacon glowing amber-gold (left-center hero) -->
+  <g transform="translate(106 190)">
+    <ellipse cx="0" cy="42" rx="42" ry="8" fill="#3A2A26" fill-opacity="0.16"/>
+    <!-- Bottle glass body -->
+    <rect x="-32" y="-20" width="64" height="60" rx="8" fill="#EEF6FA" stroke="#3A2A26" stroke-width="2"/>
+    <!-- Warm amber-gold fragrance liquid -->
+    <rect x="-26" y="0" width="52" height="34" rx="4" fill="url(#pp-amber)"/>
+    <path d="M-26,2 Q0,-3 26,2" fill="none" stroke="#FFF4C8" stroke-width="1.6"/>
+    <!-- Crisp cream perfume label -->
+    <rect x="-20" y="6" width="40" height="22" rx="2" fill="#FFFDF9" stroke="#C9A24A" stroke-width="1.3"/>
+    <line x1="-13" y1="14" x2="13" y2="14" stroke="#3A2A26" stroke-width="1.6"/>
+    <line x1="-9" y1="20" x2="9" y2="20" stroke="#C9A24A" stroke-width="1.2"/>
+    <!-- Faceted glass specular sheen -->
+    <rect x="-26" y="-14" width="8" height="46" rx="3" fill="#FFFFFF" fill-opacity="0.52"/>
+    <!-- Collar & gold atomizer cap -->
+    <rect x="-12" y="-32" width="24" height="12" rx="2" fill="url(#pp-gold)" stroke="#3A2A26" stroke-width="1.6"/>
+    <rect x="-15" y="-48" width="30" height="18" rx="4" fill="url(#pp-gold)" stroke="#3A2A26" stroke-width="1.8"/>
+    <line x1="-9" y1="-44" x2="-9" y2="-34" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
   </g>
 
-  <!-- Shadows on workbench -->
-  <ellipse cx="118" cy="242" rx="46" ry="10" fill="#8C8279" fill-opacity="0.22"/>
-  <ellipse cx="206" cy="244" rx="34" ry="8" fill="#8C8279" fill-opacity="0.18"/>
-  <ellipse cx="292" cy="222" rx="54" ry="8" fill="#8C8279" fill-opacity="0.16"/>
-
-  <!-- Faceted glass perfume flask (hero left-center) -->
-  <g transform="translate(116 196)">
-    <!-- Faceted crystal stopper -->
-    <polygon points="-11,-74 11,-74 16,-58 -16,-58" fill="#BFD9EE" fill-opacity="0.65" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>
-    <polygon points="-11,-74 0,-74 4,-58 -16,-58" fill="#FFFDF9" fill-opacity="0.6"/>
-    <!-- Gold collar & bottle neck -->
-    <rect x="-11" y="-58" width="22" height="12" rx="2" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.2"/>
-    <!-- Faceted glass body -->
-    <polygon points="-24,-46 24,-46 40,-18 36,36 22,46 -22,46 -36,36 -40,-18" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- Warm amber perfume liquid inside -->
-    <polygon points="-34,-12 34,-12 31,34 19,42 -19,42 -31,34" fill="url(#perfumeLiq)" fill-opacity="0.72"/>
-    <ellipse cx="0" cy="-12" rx="34" ry="4.5" fill="#FAF5EE" fill-opacity="0.55"/>
-    <!-- Glass facet lines & crisp ivory highlights -->
-    <path d="M-24,-46 L-18,-18 L-18,44 M24,-46 L18,-18 L18,44" fill="none" stroke="#FFFDF9" stroke-opacity="0.7" stroke-width="1.5"/>
-    <polygon points="-22,-44 -14,-44 -12,-18 -34,-18" fill="#FFFDF9" fill-opacity="0.38"/>
-    <!-- Blank vintage perfume label (no text) -->
-    <rect x="-19" y="-4" width="38" height="32" rx="3" fill="#FFFDF9" stroke="#C9A24A" stroke-width="1.4"/>
-    <rect x="-15" y="0" width="30" height="24" rx="1.5" fill="none" stroke="#8C8279" stroke-opacity="0.4" stroke-width="1"/>
-    <path d="M-8,12 Q0,6 8,12 Q0,18 -8,12 Z" fill="#7A2140" fill-opacity="0.7"/>
+  <!-- Perfumer's wooden essence-vial rack & scent blotter strips -->
+  <g transform="translate(192 204)">
+    <ellipse cx="0" cy="28" rx="34" ry="6" fill="#3A2A26" fill-opacity="0.14"/>
+    <g stroke="#3A2A26" stroke-width="1.4">
+      <rect x="-24" y="-34" width="10" height="44" rx="4" fill="#EEF6FA"/><rect x="-22" y="-12" width="6" height="20" fill="#E89CB0" stroke="none"/>
+      <rect x="-6" y="-40" width="10" height="50" rx="4" fill="#EEF6FA"/><rect x="-4" y="-16" width="6" height="24" fill="#F2C849" stroke="none"/>
+      <rect x="12" y="-30" width="10" height="40" rx="4" fill="#EEF6FA"/><rect x="14" y="-8" width="6" height="16" fill="#88B8C8" stroke="none"/>
+    </g>
+    <!-- Blotter strips fanning -->
+    <path d="M-19,-34 L-26,-52 M-1,-40 L0,-60 M17,-30 L24,-48" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-19,-34 L-26,-52 M-1,-40 L0,-60 M17,-30 L24,-48" stroke="#C8BCAC" stroke-width="1"/>
+    <rect x="-32" y="2" width="64" height="24" rx="4" fill="#C9A270" stroke="#3A2A26" stroke-width="1.6"/>
+    <line x1="-26" y1="10" x2="26" y2="10" stroke="#9B7548" stroke-width="1.5"/>
   </g>
 
-  <!-- Small glass test vials in wooden stand -->
-  <g transform="translate(204 220)">
-    <!-- Vial 1 (rose essence) -->
-    <rect x="-24" y="-48" width="12" height="66" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
-    <rect x="-22" y="-12" width="8" height="28" rx="4" fill="#E8A3B5" fill-opacity="0.85"/>
-    <rect x="-23" y="-54" width="10" height="7" rx="2" fill="#C9A24A"/>
-    <!-- Vial 2 (gold essence) -->
-    <rect x="-6" y="-56" width="12" height="74" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
-    <rect x="-4" y="-22" width="8" height="38" rx="4" fill="#C9A24A" fill-opacity="0.85"/>
-    <rect x="-5" y="-62" width="10" height="7" rx="2" fill="#241C1A"/>
-    <!-- Vial 3 (wine essence) -->
-    <rect x="12" y="-44" width="12" height="62" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
-    <rect x="14" y="-6" width="8" height="22" rx="4" fill="#7A2140" fill-opacity="0.78"/>
-    <rect x="13" y="-50" width="10" height="7" rx="2" fill="#C9A24A"/>
-    <!-- Neat rack base -->
-    <rect x="-32" y="8" width="64" height="14" rx="4" fill="#8C8279" stroke="#241C1A" stroke-opacity="0.35" stroke-width="1.2"/>
-    <rect x="-32" y="-14" width="64" height="6" rx="2" fill="#8C8279" fill-opacity="0.72"/>
+  <!-- Artist's brush & palette accent in foreground -->
+  <g transform="translate(216 264) rotate(-6)">
+    <path d="M-56,0 L34,-2 L42,2 L-56,4 Z" fill="#5A3524" stroke="#3A2A26" stroke-width="1.4"/>
+    <rect x="34" y="-3" width="12" height="6" fill="#D4D8DE" stroke="#3A2A26" stroke-width="1.2"/>
+    <path d="M46,-3 C56,-4 64,0 64,0 C64,0 56,4 46,3 Z" fill="#7A2140" stroke="#3A2A26" stroke-width="1.2"/>
   </g>
-
-  <!-- Glass pipette resting in foreground with golden essence drop -->
-  <g transform="translate(236 266) rotate(-11)">
-    <!-- Rubber bulb -->
-    <path d="M-56,0 C-56,-9 -38,-9 -32,-4 L-32,4 C-38,9 -56,9 -56,0 Z" fill="#241C1A"/>
-    <rect x="-34" y="-5" width="7" height="10" rx="2" fill="#8C8279"/>
-    <!-- Glass tube -->
-    <path d="M-27,-4 L34,-3 L48,0 L34,3 L-27,4 Z" fill="#BFD9EE" fill-opacity="0.52" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.2"/>
-    <line x1="-22" y1="-1.5" x2="28" y2="-1" stroke="#FFFDF9" stroke-width="1.4" stroke-linecap="round"/>
-    <!-- Liquid inside tip -->
-    <path d="M16,-2 L34,-2 L46,0 L34,2 L16,2 Z" fill="#C9A24A"/>
-    <!-- Falling golden drop -->
-    <path d="M55,2 C55,2 60,10 55,13 C50,10 55,2 55,2 Z" fill="#E2661F"/>
-  </g>
+  <path d="M142,130 L144,135 L149,137 L144,139 L142,144 L140,139 L135,137 L140,135 Z" fill="#E6C25A"/>
 </svg>

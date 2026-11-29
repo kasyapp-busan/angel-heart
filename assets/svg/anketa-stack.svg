@@ -1,114 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#BFD9EE" stop-opacity="0.45"/>
+    <linearGradient id="as-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF4EC"/>
+      <stop offset="65%" stop-color="#F2E7DC"/>
+      <stop offset="100%" stop-color="#E5D4C2"/>
+    </linearGradient>
+    <radialGradient id="as-sun" cx="48%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.9"/>
+      <stop offset="58%" stop-color="#F8DCE4" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#E5D4C2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="as-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFC298"/>
+      <stop offset="100%" stop-color="#C8A272"/>
     </linearGradient>
   </defs>
 
-  <!-- Soft full-bleed background -->
-  <rect width="400" height="300" fill="#FAF5EE"/>
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <path d="M52,188 C36,112 98,38 206,36 C312,34 366,104 352,184 C338,258 258,274 176,268 C100,262 64,242 52,188 Z" fill="#F6D9E1" fill-opacity="0.42"/>
-  <circle cx="330" cy="64" r="24" fill="#FFFDF9" fill-opacity="0.7"/>
+  <!-- Sunlit casting table in bright Parisian villa -->
+  <rect width="400" height="300" fill="url(#as-wall)"/>
+  <polygon points="48,0 248,0 356,280 0,280" fill="#FFFDF4" fill-opacity="0.32"/>
+  <circle cx="196" cy="146" r="144" fill="url(#as-sun)"/>
 
-  <!-- Ground shadow under stack -->
-  <ellipse cx="198" cy="260" rx="112" ry="16" fill="#8C8279" fill-opacity="0.22"/>
-
-  <!-- Tall messy stack of paper application forms -->
-  <!-- Lower messy sheets (angled slightly left/right for lively bulk) -->
-  <g stroke="#8C8279" stroke-width="1.2">
-    <rect x="108" y="182" width="174" height="72" rx="4" transform="rotate(-6 195 218)" fill="#FAF5EE"/>
-    <rect x="114" y="168" width="174" height="72" rx="4" transform="rotate(5 201 204)" fill="#FFFDF9"/>
-    <rect x="104" y="152" width="174" height="72" rx="4" transform="rotate(-3 191 188)" fill="#FAF5EE"/>
-    <rect x="116" y="138" width="174" height="72" rx="4" transform="rotate(7 203 174)" fill="#FFFDF9"/>
-    <rect x="108" y="122" width="174" height="74" rx="4" transform="rotate(-8 195 159)" fill="#FAF5EE"/>
-    <rect x="116" y="108" width="174" height="74" rx="4" transform="rotate(4 203 145)" fill="#FFFDF9"/>
+  <!-- Honey-oak casting desk across lower half -->
+  <rect x="0" y="182" width="400" height="118" fill="url(#as-wood)"/>
+  <line x1="0" y1="182" x2="400" y2="182" stroke="#9B7548" stroke-width="1.8"/>
+  <g stroke="#B08858" stroke-opacity="0.32" stroke-width="1.2">
+    <line x1="0" y1="216" x2="400" y2="216"/><line x1="0" y1="252" x2="400" y2="252"/><line x1="0" y1="282" x2="400" y2="282"/>
   </g>
 
-  <!-- Peeking form on right side with tiny photo square -->
-  <g transform="translate(232 152) rotate(13)">
-    <rect x="-56" y="-44" width="112" height="88" rx="4" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.3"/>
-    <rect x="20" y="-34" width="26" height="30" rx="2" fill="#BFD9EE"/>
-    <circle cx="33" cy="-23" r="5" fill="#1F2A44" fill-opacity="0.65"/>
-    <path d="M24,-6 C24,-14 42,-14 42,-6 Z" fill="#1F2A44" fill-opacity="0.65"/>
-    <line x1="-44" y1="-26" x2="10" y2="-26" stroke="#8C8279" stroke-width="2" stroke-linecap="round"/>
-    <line x1="-44" y1="-14" x2="6" y2="-14" stroke="#8C8279" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="-44" y1="6" x2="36" y2="6" stroke="#8C8279" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Dotted flight paths for incoming paper airplanes ("1000+ анкет!") -->
+  <g fill="none" stroke="#9A7E74" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65">
+    <path d="M18,52 Q68,38 112,68"/><path d="M384,64 Q334,46 286,78"/><path d="M36,158 Q74,142 108,154"/>
   </g>
+  <polygon points="102,60 124,68 106,74 110,67" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="296,68 274,78 294,82 288,75" fill="#FCE4EC" stroke="#3A2A26" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="94,146 116,154 96,159 102,153" fill="#DDEEF8" stroke="#3A2A26" stroke-width="1.3" stroke-linejoin="round"/>
 
-  <!-- Peeking form on left side with tiny photo square -->
-  <g transform="translate(154 134) rotate(-14)">
-    <rect x="-58" y="-46" width="116" height="92" rx="4" fill="#FAF5EE" stroke="#8C8279" stroke-width="1.3"/>
-    <rect x="-46" y="-36" width="26" height="30" rx="2" fill="#F6D9E1"/>
-    <circle cx="-33" cy="-25" r="5" fill="#7A2140" fill-opacity="0.65"/>
-    <path d="M-42,-8 C-42,-16 -24,-16 -24,-8 Z" fill="#7A2140" fill-opacity="0.65"/>
-    <line x1="-10" y1="-28" x2="42" y2="-28" stroke="#8C8279" stroke-width="2" stroke-linecap="round"/>
-    <line x1="-10" y1="-16" x2="34" y2="-16" stroke="#8C8279" stroke-opacity="0.6" stroke-width="1.6" stroke-linecap="round"/>
-  </g>
+  <!-- Stacked cream & blush folder pile shadow -->
+  <ellipse cx="196" cy="248" rx="124" ry="18" fill="#5A3E24" fill-opacity="0.22"/>
 
-  <!-- Hero top application form sheet -->
-  <g transform="translate(194 136) rotate(-4)">
-    <rect x="-74" y="-82" width="148" height="166" rx="6" fill="#FFFDF9" stroke="#241C1A" stroke-opacity="0.32" stroke-width="1.5"/>
-    <!-- Subtle top header bar -->
-    <rect x="-60" y="-68" width="66" height="8" rx="4" fill="#C9A24A" fill-opacity="0.55"/>
-    <rect x="-60" y="-54" width="46" height="5" rx="2.5" fill="#8C8279" fill-opacity="0.4"/>
-
-    <!-- Tiny photo square in top-right -->
-    <rect x="20" y="-68" width="40" height="46" rx="3" fill="#BFD9EE" stroke="#8C8279" stroke-width="1.2"/>
-    <circle cx="40" cy="-51" r="8" fill="#1F2A44"/>
-    <path d="M26,-23 C26,-36 54,-36 54,-23 Z" fill="#1F2A44"/>
-
-    <!-- Abstract form lines & checkboxes -->
-    <g stroke="#8C8279" stroke-linecap="round">
-      <line x1="-60" y1="-32" x2="8" y2="-32" stroke-width="2.2" stroke-opacity="0.7"/>
-      <line x1="-60" y1="-18" x2="6" y2="-18" stroke-width="1.8" stroke-opacity="0.55"/>
-      <line x1="-60" y1="-2" x2="58" y2="-2" stroke-width="1.8" stroke-opacity="0.5"/>
-      <line x1="-60" y1="12" x2="46" y2="12" stroke-width="1.8" stroke-opacity="0.5"/>
-      <line x1="-60" y1="26" x2="54" y2="26" stroke-width="1.8" stroke-opacity="0.5"/>
+  <!-- Back fanned candidate dossiers in the stack -->
+  <g transform="translate(196 146)">
+    <!-- Bottom dossier tilted right -->
+    <g transform="rotate(9) translate(16 12)">
+      <rect x="-68" y="-86" width="136" height="172" rx="7" fill="#F8E4EC" stroke="#3A2A26" stroke-width="1.8"/>
+      <rect x="-54" y="-70" width="44" height="52" rx="3" fill="#B8D4E8" stroke="#3A2A26" stroke-width="1.3"/>
     </g>
-    <!-- Checkboxes row -->
-    <rect x="-60" y="42" width="11" height="11" rx="2" fill="none" stroke="#8C8279" stroke-width="1.4"/>
-    <path d="M-58,47 L-55,50 L-50,44" fill="none" stroke="#7A2140" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="-42" y1="48" x2="-10" y2="48" stroke="#8C8279" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-
-    <rect x="-60" y="60" width="11" height="11" rx="2" fill="none" stroke="#8C8279" stroke-width="1.4"/>
-    <line x1="-42" y1="66" x2="-4" y2="66" stroke="#8C8279" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
-
-    <!-- Wine-red heart stamp on top form -->
-    <g transform="translate(26 42) rotate(-14)">
-      <circle cx="0" cy="0" r="26" fill="#7A2140" fill-opacity="0.1" stroke="#7A2140" stroke-width="2.4" stroke-dasharray="6 3"/>
-      <circle cx="0" cy="0" r="20" fill="none" stroke="#7A2140" stroke-width="1.2"/>
-      <path d="M0,11 C-13,2 -15,-9 -7,-13 C-2,-15 0,-10 0,-7 C0,-10 2,-15 7,-13 C15,-9 13,2 0,11 Z" fill="#7A2140" fill-opacity="0.88"/>
-      <path d="M-5,-8 C-7,-7 -8,-4 -6,-1" fill="none" stroke="#F6D9E1" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Middle dossier tilted left -->
+    <g transform="rotate(-10) translate(-18 6)">
+      <rect x="-68" y="-86" width="136" height="172" rx="7" fill="#EEF4F8" stroke="#3A2A26" stroke-width="1.8"/>
+      <rect x="12" y="-70" width="44" height="52" rx="3" fill="#E8C6B4" stroke="#3A2A26" stroke-width="1.3"/>
+      <circle cx="34" cy="-50" r="9" fill="#F8D7C4"/><path d="M20,-18 Q34,-36 48,-18 Z" fill="#2A2834"/>
+    </g>
+    <!-- Hero top candidate application sheet -->
+    <g transform="rotate(-2)">
+      <rect x="-68" y="-86" width="136" height="172" rx="7" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2.2"/>
+      <!-- Header bar & attached candidate photo -->
+      <rect x="-54" y="-72" width="58" height="7" rx="3" fill="#7A2140"/>
+      <rect x="-54" y="-58" width="42" height="5" rx="2.5" fill="#C9B8AE"/>
+      <rect x="14" y="-74" width="44" height="54" rx="3" fill="#CFE2F0" stroke="#3A2A26" stroke-width="1.6"/>
+      <circle cx="36" cy="-54" r="10" fill="#F8D7C4" stroke="#3A2A26" stroke-width="1.3"/>
+      <path d="M27,-58 C27,-68 45,-68 45,-58 C41,-62 31,-62 27,-58 Z" fill="#3A2620"/>
+      <path d="M22,-20 Q36,-38 50,-20 Z" fill="#23324C" stroke="#3A2A26" stroke-width="1.3"/>
+      <!-- Paperclip holding photo -->
+      <path d="M46,-79 V-62 C46,-58 52,-58 52,-62 V-76" fill="none" stroke="#C9A24A" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Neat form lines & checkboxes -->
+      <g stroke="#B8A99E" stroke-width="2" stroke-linecap="round">
+        <line x1="-54" y1="-34" x2="2" y2="-34"/><line x1="-54" y1="-22" x2="-4" y2="-22"/>
+        <line x1="-54" y1="-6" x2="52" y2="-6"/><line x1="-54" y1="8" x2="46" y2="8"/>
+        <line x1="-54" y1="22" x2="20" y2="22"/>
+      </g>
+      <!-- Checkboxes bottom left -->
+      <rect x="-54" y="38" width="13" height="13" rx="2.5" fill="#FAF4EC" stroke="#3A2A26" stroke-width="1.4"/>
+      <path d="M-51,44 L-47,48 L-41,40" fill="none" stroke="#2E7D4F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-54" y="58" width="13" height="13" rx="2.5" fill="#FAF4EC" stroke="#3A2A26" stroke-width="1.4"/>
+      <line x1="-34" y1="45" x2="-4" y2="45" stroke="#B8A99E" stroke-width="2" stroke-linecap="round"/>
+      <line x1="-34" y1="65" x2="-8" y2="65" stroke="#B8A99E" stroke-width="2" stroke-linecap="round"/>
+      <!-- Deep burgundy wax heart seal stamp bottom right -->
+      <g transform="translate(32 48) rotate(8)">
+        <circle cx="0" cy="0" r="22" fill="#8C1D3B" stroke="#3A2A26" stroke-width="1.6"/>
+        <circle cx="0" cy="0" r="17" fill="none" stroke="#F4C2CE" stroke-width="1.2" stroke-dasharray="3 2"/>
+        <path d="M0,9 C-8,3 -11,-1 -11,-5.5 C-11,-9 -8,-11.5 -4.5,-11.5 C-2,-11.5 -0.5,-10 0,-8 C0.5,-10 2,-11.5 4.5,-11.5 C8,-11.5 11,-9 11,-5.5 C11,-1 8,3 0,9 Z" fill="#F8D2DC"/>
+      </g>
     </g>
   </g>
 
-  <!-- Paper airplanes flying in with dashed trails -->
-  <!-- Trail & plane 1 (top-left swooping in) -->
-  <path d="M18,74 C44,54 74,50 100,66" fill="none" stroke="#C9A24A" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
-  <g transform="translate(106 68) rotate(22)">
-    <polygon points="-24,-10 24,0 -20,12 -12,1" fill="#FFFDF9" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2" stroke-linejoin="round"/>
-    <polygon points="-20,12 24,0 -12,1" fill="#BFD9EE"/>
-    <line x1="-12" y1="1" x2="24" y2="0" stroke="#8C8279" stroke-width="1"/>
+  <!-- Gold fountain pen resting diagonally on oak table -->
+  <g transform="translate(320 244) rotate(-28)">
+    <rect x="-42" y="-4" width="66" height="8" rx="4" fill="#232D46" stroke="#3A2A26" stroke-width="1.5"/>
+    <rect x="6" y="-4" width="8" height="8" fill="#E6C25A" stroke="#3A2A26" stroke-width="1.2"/>
+    <polygon points="24,-4 38,0 24,4" fill="#E6C25A" stroke="#3A2A26" stroke-width="1.3"/>
   </g>
-
-  <!-- Trail & plane 2 (right swooping in) -->
-  <path d="M386,118 C360,96 334,94 312,108" fill="none" stroke="#7A2140" stroke-opacity="0.55" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round"/>
-  <g transform="translate(308 110) rotate(154)">
-    <polygon points="-22,-9 22,0 -18,11 -10,1" fill="#FFFDF9" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2" stroke-linejoin="round"/>
-    <polygon points="-18,11 22,0 -10,1" fill="#F6D9E1"/>
-  </g>
-
-  <!-- Trail & plane 3 (lower-left small plane) -->
-  <path d="M24,226 C46,214 66,200 84,186" fill="none" stroke="#8C8279" stroke-opacity="0.6" stroke-width="1.4" stroke-dasharray="3.5 4" stroke-linecap="round"/>
-  <g transform="translate(88 182) rotate(-32)">
-    <polygon points="-17,-7 18,0 -14,8 -8,1" fill="#FFFDF9" stroke="#1F2A44" stroke-opacity="0.45" stroke-width="1.1" stroke-linejoin="round"/>
-    <polygon points="-14,8 18,0 -8,1" fill="#BFD9EE"/>
-  </g>
-
-  <!-- Tiny decorative paper hearts/confetti -->
-  <circle cx="332" cy="186" r="3" fill="#E8A3B5"/>
-  <circle cx="66" cy="124" r="2.5" fill="#C9A24A"/>
-  <path d="M346,154 L348,159 L353,161 L348,163 L346,168 L344,163 L339,161 L344,159 Z" fill="#C9A24A" fill-opacity="0.8"/>
 </svg>

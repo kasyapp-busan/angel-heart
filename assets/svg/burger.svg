@@ -1,119 +1,92 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="bg-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF4EC"/>
+      <stop offset="100%" stop-color="#EFE2D6"/>
     </linearGradient>
-    <linearGradient id="pastryDome" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0%" stop-color="#C9A24A"/>
-      <stop offset="68%" stop-color="#E2661F"/>
-      <stop offset="100%" stop-color="#7A2140"/>
-    </linearGradient>
-    <radialGradient id="burntPatch" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#241C1A" stop-opacity="0.96"/>
-      <stop offset="62%" stop-color="#241C1A" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#7A2140" stop-opacity="0"/>
+    <radialGradient id="bg-crust" cx="42%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F6C874"/>
+      <stop offset="52%" stop-color="#D98B38"/>
+      <stop offset="88%" stop-color="#9A4E1C"/>
+      <stop offset="100%" stop-color="#6B3010"/>
     </radialGradient>
+    <linearGradient id="bg-counter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6D8C8"/>
+      <stop offset="100%" stop-color="#CEBEA9"/>
+    </linearGradient>
   </defs>
 
-  <!-- Soft editorial background -->
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <path d="M40,180 C28,96 98,34 204,34 C310,34 370,100 356,184 C342,256 266,274 186,270 C100,266 50,242 40,180 Z" fill="#FFFDF9" fill-opacity="0.58"/>
-  <circle cx="98" cy="76" r="30" fill="#BFD9EE" fill-opacity="0.32"/>
-  <circle cx="316" cy="236" r="24" fill="#E8A3B5" fill-opacity="0.26"/>
+  <!-- Cozy Parisian home kitchen backdrop (Kesha's kitchen!) -->
+  <rect width="400" height="300" fill="url(#bg-wall)"/>
+  <!-- Subtle ceramic subway-tile backsplash -->
+  <g stroke="#E2D4C6" stroke-width="1.2" opacity="0.72">
+    <line x1="0" y1="42" x2="400" y2="42"/><line x1="0" y1="84" x2="400" y2="84"/>
+    <line x1="0" y1="126" x2="400" y2="126"/><line x1="0" y1="168" x2="400" y2="168"/>
+    <line x1="66" y1="0" x2="66" y2="42"/><line x1="166" y1="0" x2="166" y2="42"/><line x1="266" y1="0" x2="266" y2="42"/><line x1="366" y1="0" x2="366" y2="42"/>
+    <line x1="116" y1="42" x2="116" y2="84"/><line x1="216" y1="42" x2="216" y2="84"/><line x1="316" y1="42" x2="316" y2="84"/>
+    <line x1="66" y1="84" x2="66" y2="126"/><line x1="166" y1="84" x2="166" y2="126"/><line x1="266" y1="84" x2="266" y2="126"/>
+  </g>
+  <!-- Warm sunlight beam from kitchen window left -->
+  <polygon points="0,0 132,0 248,250 0,250" fill="#FFFDF6" fill-opacity="0.34"/>
 
-  <!-- Ground shadows -->
-  <ellipse cx="174" cy="244" rx="112" ry="16" fill="#8C8279" fill-opacity="0.22"/>
-  <ellipse cx="322" cy="248" rx="22" ry="6" fill="#8C8279" fill-opacity="0.18"/>
+  <!-- Kitchen counter surface -->
+  <rect x="0" y="204" width="400" height="96" fill="url(#bg-counter)"/>
+  <line x1="0" y1="204" x2="400" y2="204" stroke="#B6A492" stroke-width="1.8"/>
+  <ellipse cx="166" cy="240" rx="116" ry="22" fill="#3A2A26" fill-opacity="0.16"/>
 
-  <!-- Porcelain plate -->
-  <g transform="translate(174 220)">
-    <ellipse cx="0" cy="4" rx="114" ry="34" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.6"/>
-    <ellipse cx="0" cy="4" rx="90" ry="24" fill="#FAF5EE" stroke="#BFD9EE" stroke-width="1.4"/>
-    <ellipse cx="0" cy="5" rx="76" ry="18" fill="#8C8279" fill-opacity="0.1"/>
+  <!-- White porcelain plate -->
+  <g transform="translate(166 226)">
+    <ellipse cx="0" cy="4" rx="112" ry="28" fill="#EFE7DC" stroke="#3A2A26" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="108" ry="25" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="84" ry="18" fill="none" stroke="#D9AE47" stroke-opacity="0.65" stroke-width="1.4"/>
   </g>
 
-  <!-- Puffy pastry-baked burger with burnt patch & cut-out slice revealing patty inside -->
-  <g transform="translate(170 198)">
-    <!-- Crimped pastry skirt around base -->
-    <path d="M-82,12 C-86,24 -44,34 0,34 C44,34 86,24 82,12 C76,2 44,-4 0,-4 C-44,-4 -76,2 -82,12 Z" fill="#C9A24A" stroke="#7A2140" stroke-opacity="0.55" stroke-width="1.4"/>
-
-    <!-- Main round puffy pastry dome (with front-right cutaway notch) -->
-    <path d="M-78,10 C-82,-42 -42,-74 4,-74 C44,-74 74,-48 76,-8 L18,-4 L14,24 C-26,28 -70,22 -78,10 Z" fill="url(#pastryDome)" stroke="#241C1A" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
-    <!-- Puff pastry fold lines & warm highlight -->
-    <path d="M-64,-8 C-56,-34 -34,-54 -6,-60" fill="none" stroke="#FFFDF9" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-    <path d="M-72,14 C-48,22 -14,24 12,22" fill="none" stroke="#7A2140" stroke-opacity="0.38" stroke-width="1.6" stroke-linecap="round"/>
-
-    <!-- Distinct burnt charred patch on top-left crown of the dome -->
-    <ellipse cx="-20" cy="-50" rx="34" ry="18" transform="rotate(-12 -20 -50)" fill="url(#burntPatch)"/>
-    <path d="M-38,-50 C-30,-60 -8,-62 2,-52 C-4,-42 -26,-40 -38,-50 Z" fill="#241C1A" fill-opacity="0.82"/>
-    <g fill="#241C1A">
-      <circle cx="-44" cy="-38" r="2.2"/>
-      <circle cx="8" cy="-46" r="2"/>
-      <circle cx="-8" cy="-36" r="1.8"/>
-      <circle cx="-30" cy="-34" r="1.6"/>
+  <!-- Hero baked brioche burger-in-dough with slightly charred top & cut-open wedge -->
+  <g transform="translate(166 198)">
+    <!-- Soft steam wisps rising -->
+    <g fill="none" stroke="#B6A498" stroke-width="2" stroke-linecap="round" opacity="0.62">
+      <path d="M-46,-82 Q-54,-104 -42,-124"/><path d="M-12,-92 Q-2,-116 -14,-136"/><path d="M26,-84 Q34,-106 22,-124"/>
+    </g>
+    <!-- Baked golden pastry dome -->
+    <path d="M-82,16 C-84,-56 -44,-84 4,-84 C52,-84 82,-54 84,12 C84,22 44,28 0,28 C-46,28 -82,24 -82,16 Z" fill="url(#bg-crust)" stroke="#3A2A26" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Comically toasty scorched spot on upper left -->
+    <ellipse cx="-24" cy="-58" rx="34" ry="14" transform="rotate(-10 -24 -58)" fill="#3A241A" fill-opacity="0.72"/>
+    <!-- Sesame seeds -->
+    <g fill="#FFF7DF" stroke="#8C5A24" stroke-width="0.8">
+      <ellipse cx="14" cy="-64" rx="4" ry="2" transform="rotate(14 14 -64)"/>
+      <ellipse cx="34" cy="-54" rx="4" ry="2" transform="rotate(28 34 -54)"/>
+      <ellipse cx="-48" cy="-34" rx="4" ry="2" transform="rotate(-22 -48 -34)"/>
+      <ellipse cx="2" cy="-46" rx="4" ry="2" transform="rotate(6 2 -46)"/>
     </g>
 
-    <!-- Cutaway interior cross-section showing the burger layered inside the dough -->
-    <g>
-      <!-- Inner pale baked dough wall -->
-      <path d="M14,-44 L14,24 L68,14 L74,-12 C62,-32 42,-44 14,-44 Z" fill="#FAF5EE" stroke="#C9A24A" stroke-width="1.4" stroke-linejoin="round"/>
-      <!-- Inner top dough pocket shadow -->
-      <path d="M18,-36 C38,-36 56,-26 64,-12 L18,-10 Z" fill="#8C8279" fill-opacity="0.22"/>
-      <!-- Tomato slice layer -->
-      <path d="M17,-14 L64,-15 L63,-8 L17,-7 Z" fill="#7A2140"/>
-      <path d="M22,-12 L58,-12" stroke="#E8A3B5" stroke-opacity="0.65" stroke-width="1.6" stroke-linecap="round"/>
-      <!-- Melted golden cheese layer dripping slightly -->
-      <path d="M16,-7 L66,-8 L65,-1 C56,0 50,5 44,1 C36,6 28,2 16,0 Z" fill="#C9A24A" stroke="#E2661F" stroke-width="1"/>
-      <!-- Thick seared burger patty inside -->
-      <path d="M16,0 L66,-2 C68,4 66,12 60,14 L16,18 Z" fill="#241C1A" stroke="#7A2140" stroke-opacity="0.6" stroke-width="1.2"/>
-      <path d="M24,6 L56,4" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="5 4"/>
-      <!-- Lower baked dough crust -->
-      <path d="M15,17 L64,12 L62,19 L15,24 Z" fill="#C9A24A"/>
-    </g>
+    <!-- Cut-away wedge revealing layered burger inside the brioche dough -->
+    <path d="M8,-18 L79,-12 C82,2 82,12 78,20 L12,26 C8,12 6,-4 8,-18 Z" fill="#F8EAD4" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Crispy lettuce leaf wave -->
+    <path d="M10,-6 Q22,-13 34,-6 T58,-6 T78,-4 V3 H10 Z" fill="#6AA852" stroke="#3A2A26" stroke-width="1.3"/>
+    <!-- Melted cheddar cheese drip -->
+    <path d="M10,0 H78 V8 L66,14 L54,8 L38,14 L24,8 L10,10 Z" fill="#F4C444" stroke="#3A2A26" stroke-width="1.3" stroke-linejoin="round"/>
+    <!-- Juicy beef patty & tomato/ketchup stripe -->
+    <rect x="11" y="9" width="66" height="11" rx="3.5" fill="#6E3622" stroke="#3A2A26" stroke-width="1.4"/>
+    <line x1="14" y1="8" x2="74" y2="8" stroke="#D2283C" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Little pastry crumbs on plate -->
+    <circle cx="88" cy="24" r="2.6" fill="#D98B38"/><circle cx="96" cy="21" r="1.8" fill="#B66824"/>
 
-    <!-- Cut wedge slice pulled forward slightly on the plate right -->
-    <g transform="translate(56 26) rotate(12)">
-      <ellipse cx="4" cy="14" rx="26" ry="7" fill="#241C1A" fill-opacity="0.18"/>
-      <!-- Dough wedge side -->
-      <polygon points="-18,-10 24,-4 20,12 -18,12" fill="#FAF5EE" stroke="#C9A24A" stroke-width="1.2" stroke-linejoin="round"/>
-      <!-- Patty & cheese showing on slice -->
-      <polygon points="-16,1 21,3 19,9 -16,9" fill="#241C1A"/>
-      <polygon points="-16,-3 22,0 21,3 -16,1" fill="#C9A24A"/>
-      <!-- Golden crust top of slice -->
-      <path d="M-20,-10 C-6,-22 14,-18 26,-4 L-18,-6 Z" fill="url(#pastryDome)" stroke="#7A2140" stroke-opacity="0.55" stroke-width="1.2"/>
-    </g>
-
-    <!-- Fork stuck defiantly into the pastry dome -->
-    <g transform="translate(-38 -56) rotate(-26)">
-      <!-- Tines piercing into the crust -->
-      <path d="M-7,16 L-7,4 M-2.4,18 L-2.4,4 M2.4,18 L2.4,4 M7,16 L7,4" stroke="#1F2A44" stroke-width="2" stroke-linecap="round"/>
-      <path d="M-9,4 C-9,-6 -5,-12 0,-14 C5,-12 9,-6 9,4 Z" fill="#BFD9EE" stroke="#1F2A44" stroke-width="1.4" stroke-linejoin="round"/>
-      <!-- Slender fork neck & handle -->
-      <path d="M-2.2,-13 L-4.5,-66 C-4.5,-72 4.5,-72 4.5,-66 L2.2,-13 Z" fill="#BFD9EE" stroke="#1F2A44" stroke-width="1.4" stroke-linejoin="round"/>
-      <line x1="-1" y1="-16" x2="-1.8" y2="-62" stroke="#FFFDF9" stroke-opacity="0.82" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Silver tasting fork stuck skeptically into top -->
+    <g transform="translate(-44 -64) rotate(-26)">
+      <path d="M-5,-52 H5 L3,-8 L-3,-8 Z" fill="#D8E0E8" stroke="#3A2A26" stroke-width="1.6"/>
+      <path d="M-7,-12 V14 M-2,-12 V14 M3,-12 V14 M8,-12 V14" stroke="#3A2A26" stroke-width="2" stroke-linecap="round"/>
+      <rect x="-8" y="-14" width="17" height="6" rx="2" fill="#E8EEF4" stroke="#3A2A26" stroke-width="1.4"/>
     </g>
   </g>
 
-  <!-- Little lazy smoke curls rising from the burnt patch -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M150,126 C140,108 162,96 152,78 C144,64 158,54 150,42" stroke="#8C8279" stroke-opacity="0.62" stroke-width="2.6"/>
-    <path d="M174,120 C184,104 168,90 178,74" stroke="#8C8279" stroke-opacity="0.45" stroke-width="2"/>
-    <path d="M148,124 C138,106 160,94 150,76" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="1.2"/>
+  <!-- Charming disapproving-face wooden critic sign ("Баронесса не оценила") right -->
+  <g transform="translate(320 194) rotate(7)">
+    <rect x="-4.5" y="0" width="9" height="72" rx="3.5" fill="#C9A06C" stroke="#3A2A26" stroke-width="1.8"/>
+    <rect x="-38" y="-58" width="76" height="60" rx="14" fill="#FFFDF9" stroke="#3A2A26" stroke-width="2.2"/>
+    <rect x="-31" y="-51" width="62" height="46" rx="9" fill="#FDF2F4" stroke="#E8A3B5" stroke-width="1.3"/>
+    <!-- Unimpressed frown & raised eyebrow -->
+    <circle cx="-13" cy="-32" r="3.2" fill="#3A2A26"/><circle cx="13" cy="-32" r="3.2" fill="#3A2A26"/>
+    <path d="M-19,-40 H-7 M7,-38 L19,-42" stroke="#3A2A26" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-14,-16 Q0,-26 14,-16" fill="none" stroke="#7A2140" stroke-width="3" stroke-linecap="round"/>
   </g>
-
-  <!-- Tiny judge's paddle / scorecard with a simple frowning curve (NO digits, NO letters) -->
-  <g transform="translate(322 162) rotate(8)">
-    <!-- Paddle stick handle -->
-    <rect x="-4.5" y="26" width="9" height="62" rx="4" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.5" stroke-width="1.4"/>
-    <line x1="-1.5" y1="30" x2="-1.5" y2="82" stroke="#FFFDF9" stroke-opacity="0.55" stroke-width="1.3" stroke-linecap="round"/>
-    <!-- Scorecard paddle body -->
-    <rect x="-32" y="-36" width="64" height="64" rx="12" fill="#FFFDF9" stroke="#7A2140" stroke-width="2.2"/>
-    <rect x="-26" y="-30" width="52" height="52" rx="8" fill="#FAF5EE" stroke="#E8A3B5" stroke-width="1.2"/>
-    <!-- Simple frowning mouth curve ONLY (no digits, no letters, no face) -->
-    <path d="M-15,5 C-9,-10 9,-10 15,5" fill="none" stroke="#7A2140" stroke-width="3.6" stroke-linecap="round"/>
-  </g>
-
-  <!-- Tiny ironic sparkle -->
-  <path d="M278,94 L279.6,98.4 L284,100 L279.6,101.6 L278,106 L276.4,101.6 L272,100 L276.4,98.4 Z" fill="#C9A24A" fill-opacity="0.8"/>
 </svg>

@@ -1,125 +1,103 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="stageBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1F2A44"/>
-      <stop offset="72%" stop-color="#241C1A"/>
-      <stop offset="100%" stop-color="#1F2A44"/>
+    <radialGradient id="st-bg" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#3E2A4E"/>
+      <stop offset="56%" stop-color="#1D1930"/>
+      <stop offset="100%" stop-color="#100D1A"/>
+    </radialGradient>
+    <linearGradient id="st-beamL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2C4" stop-opacity="0.44"/>
+      <stop offset="70%" stop-color="#F2B872" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#F2B872" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="spotL" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.46"/>
-      <stop offset="100%" stop-color="#C9A24A" stop-opacity="0.02"/>
+    <linearGradient id="st-beamR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6F4FF" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#88C8F2" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#88C8F2" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="spotR" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.46"/>
-      <stop offset="100%" stop-color="#C9A24A" stop-opacity="0.02"/>
+    <linearGradient id="st-curtain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4A0D22"/>
+      <stop offset="48%" stop-color="#8A1C3C"/>
+      <stop offset="100%" stop-color="#581028"/>
+    </linearGradient>
+    <linearGradient id="st-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B07E28"/>
+      <stop offset="50%" stop-color="#F4D474"/>
+      <stop offset="100%" stop-color="#B07E28"/>
     </linearGradient>
   </defs>
 
-  <!-- Theatre dark stage backdrop -->
-  <rect width="400" height="300" fill="url(#stageBg)"/>
+  <!-- Berlin Admiralspalast variety theater stage -->
+  <rect width="400" height="300" fill="url(#st-bg)"/>
+  <!-- Crisscrossing golden & icy concert spotlights -->
+  <polygon points="88,0 162,0 286,246 138,246" fill="url(#st-beamL)"/>
+  <polygon points="312,0 238,0 114,246 262,246" fill="url(#st-beamR)"/>
 
-  <!-- Stage floor -->
-  <path d="M0,204 L400,204 L400,274 L0,274 Z" fill="#8C8279" fill-opacity="0.28"/>
-  <ellipse cx="200" cy="214" rx="126" ry="26" fill="#C9A24A" fill-opacity="0.24"/>
+  <!-- Warm hardwood theater stage floor -->
+  <rect x="0" y="218" width="400" height="82" fill="#3E2832"/>
+  <line x1="0" y1="218" x2="400" y2="218" stroke="#C9A24A" stroke-opacity="0.45" stroke-width="1.6"/>
+  <ellipse cx="200" cy="230" rx="116" ry="24" fill="#FFF2C4" fill-opacity="0.18"/>
 
-  <!-- Crossing dramatic spotlights -->
-  <polygon points="86,0 132,0 286,226 144,226" fill="url(#spotL)"/>
-  <polygon points="268,0 314,0 256,226 114,226" fill="url(#spotR)"/>
+  <!-- Grand scalloped crimson velvet Admiralspalast theater curtains -->
+  <path d="M0,0 H84 Q66,112 78,244 H0 Z" fill="url(#st-curtain)" stroke="#320816" stroke-width="1.8"/>
+  <path d="M400,0 H316 Q334,112 322,244 H400 Z" fill="url(#st-curtain)" stroke="#320816" stroke-width="1.8"/>
+  <!-- Top scalloped pelmet valance with gold fringe -->
+  <path d="M0,0 H400 V24 Q350,48 300,24 Q250,48 200,24 Q150,48 100,24 Q50,48 0,24 Z" fill="#7A1836" stroke="#320816" stroke-width="1.8"/>
+  <path d="M0,24 Q50,48 100,24 Q150,48 200,24 Q250,48 300,24 Q350,48 400,24" fill="none" stroke="#E6C25A" stroke-width="2.4"/>
+  <!-- Curtain tie-back gold cords -->
+  <path d="M74,154 Q40,164 8,150 M326,154 Q360,164 392,150" fill="none" stroke="#E6C25A" stroke-width="4" stroke-linecap="round"/>
 
-  <!-- Round padded platform center stage -->
-  <g transform="translate(200 208)">
-    <!-- Platform base skirt -->
-    <path d="M-92,0 L-92,22 C-92,38 -50,48 0,48 C50,48 92,38 92,22 L92,0 Z" fill="#7A2140" stroke="#241C1A" stroke-width="1.5"/>
-    <!-- Padded quilted rim & top -->
-    <ellipse cx="0" cy="0" rx="92" ry="26" fill="#F6D9E1" stroke="#C9A24A" stroke-width="2.4"/>
-    <ellipse cx="0" cy="0" rx="76" ry="20" fill="#FAF5EE"/>
-    <ellipse cx="0" cy="0" rx="46" ry="12" fill="#E8A3B5" fill-opacity="0.38"/>
-    <!-- Vertical padding segments around side -->
-    <g stroke="#241C1A" stroke-opacity="0.3" stroke-width="1.2">
-      <line x1="-64" y1="16" x2="-64" y2="36"/>
-      <line x1="-32" y1="23" x2="-32" y2="44"/>
-      <line x1="0" y1="26" x2="0" y2="48"/>
-      <line x1="32" y1="23" x2="32" y2="44"/>
-      <line x1="64" y1="16" x2="64" y2="36"/>
+  <!-- Glowing marquee turntable ring in center stage -->
+  <g transform="translate(200 220)">
+    <ellipse cx="0" cy="14" rx="92" ry="24" fill="#181020" fill-opacity="0.58"/>
+    <ellipse cx="0" cy="8" rx="88" ry="22" fill="#8C223E" stroke="#3A2A26" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="88" ry="21" fill="#F8EDE0" stroke="url(#st-gold)" stroke-width="4"/>
+    <ellipse cx="0" cy="0" rx="70" ry="15" fill="none" stroke="#D2283C" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <!-- Glowing footlight bulbs around ring -->
+    <g fill="#FFF5C8">
+      <circle cx="-72" cy="10" r="2.6"/><circle cx="-42" cy="18" r="2.6"/><circle cx="0" cy="21" r="2.8"/>
+      <circle cx="42" cy="18" r="2.6"/><circle cx="72" cy="10" r="2.6"/>
+    </g>
+    <!-- Heavy steel mechanical spring pedestal -->
+    <rect x="-12" y="-32" width="24" height="32" rx="4" fill="#5A5E6A" stroke="#242228" stroke-width="1.8"/>
+    <g stroke="#D8E0E8" stroke-width="2.4" stroke-linecap="round">
+      <line x1="-14" y1="-26" x2="14" y2="-22"/><line x1="-14" y1="-18" x2="14" y2="-14"/><line x1="-14" y1="-10" x2="14" y2="-6"/>
     </g>
   </g>
 
-  <!-- Mechanical rodeo bull center stage -->
-  <g transform="translate(200 154)">
-    <!-- Mechanical hydraulic post & spring base -->
-    <ellipse cx="0" cy="52" rx="18" ry="6" fill="#241C1A"/>
-    <rect x="-7" y="16" width="14" height="36" rx="4" fill="#8C8279" stroke="#241C1A" stroke-width="1.5"/>
-    <line x1="-8" y1="26" x2="8" y2="26" stroke="#C9A24A" stroke-width="2.2"/>
-    <line x1="-8" y1="34" x2="8" y2="34" stroke="#C9A24A" stroke-width="2.2"/>
-    <line x1="-8" y1="42" x2="8" y2="42" stroke="#C9A24A" stroke-width="2.2"/>
-
-    <!-- Bull bucking body (tilted dynamically) -->
-    <g transform="rotate(-9)">
-      <!-- Tail with tuft -->
-      <path d="M-44,-4 C-58,-12 -64,-2 -58,8" fill="none" stroke="#241C1A" stroke-width="3.2" stroke-linecap="round"/>
-      <circle cx="-58" cy="10" r="4" fill="#E2661F"/>
-      <!-- Back & front stubby mechanical legs -->
-      <path d="M-34,10 L-44,30 M-20,12 L-24,32 M22,12 L28,32 M36,6 L48,22" stroke="#241C1A" stroke-width="7.5" stroke-linecap="round"/>
-      <path d="M-44,30 L-46,32 M-24,32 L-24,34 M28,32 L30,34 M48,22 L50,24" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/>
-      <!-- Muscular bull torso -->
-      <path d="M-46,2 C-48,-16 -32,-26 -6,-24 C16,-22 36,-32 48,-16 C56,-4 46,16 26,18 C6,20 -18,18 -34,14 C-44,12 -46,8 -46,2 Z" fill="#241C1A" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.4"/>
-      <!-- Glossy highlight on shoulder -->
-      <path d="M8,-20 C22,-24 36,-22 42,-12" fill="none" stroke="#8C8279" stroke-opacity="0.5" stroke-width="3.2" stroke-linecap="round"/>
-      <!-- Rodeo saddle & strap -->
-      <path d="M-16,-22 C-6,-14 8,-14 16,-22 L12,16 L-12,16 Z" fill="#E2661F"/>
-      <path d="M-14,-20 Q0,-10 14,-20" fill="none" stroke="#C9A24A" stroke-width="3" stroke-linecap="round"/>
-      <!-- Bull head -->
-      <path d="M40,-20 C54,-26 66,-18 68,-4 C68,6 58,12 46,8 C38,5 36,-8 40,-20 Z" fill="#241C1A"/>
-      <!-- Dramatic curved ivory horns -->
-      <path d="M48,-22 C44,-36 34,-42 26,-38 C32,-34 38,-28 42,-18 Z" fill="#FAF5EE"/>
-      <path d="M58,-20 C68,-34 78,-36 82,-28 C74,-26 66,-22 62,-14 Z" fill="#FAF5EE"/>
-      <!-- Glowing gold eye & nose ring -->
-      <circle cx="56" cy="-10" r="2.2" fill="#C9A24A"/>
-      <circle cx="64" cy="4" r="5" fill="none" stroke="#C9A24A" stroke-width="2.2"/>
+  <!-- Charismatic mechanical bull hero with leather saddle & gleaming golden horns -->
+  <g transform="translate(200 162) rotate(-7)">
+    <!-- Muscular glossy black mechanical bull torso -->
+    <path d="M-54,4 C-56,-22 -24,-34 14,-32 C46,-30 62,-16 58,8 C54,26 22,30 -12,28 C-40,26 -54,18 -54,4 Z" fill="#2A2428" stroke="#141014" stroke-width="2.2"/>
+    <!-- Vibrant luxury orange saddle & gold stirrup -->
+    <path d="M-24,-30 C-10,-20 14,-20 26,-30 L28,16 C12,22 -12,22 -26,16 Z" fill="#E66920" stroke="#3A2A26" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M-24,-10 H26" stroke="#F4D474" stroke-width="2.4"/>
+    <circle cx="0" cy="2" r="4.5" fill="#F4D474" stroke="#3A2A26" stroke-width="1.2"/>
+    <!-- Bull head, glowing fierce eye, gold nose ring & sweeping horns -->
+    <g transform="translate(54 -14)">
+      <!-- Sweeping golden horns -->
+      <path d="M4,-14 C10,-34 26,-40 34,-34 C24,-28 18,-18 14,-8 Z" fill="url(#st-gold)" stroke="#3A2A26" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M-8,-16 C-16,-34 -6,-42 4,-38 C-2,-30 -2,-22 0,-12 Z" fill="url(#st-gold)" stroke="#3A2A26" stroke-width="1.6" stroke-linejoin="round"/>
+      <ellipse cx="4" cy="2" rx="19" ry="17" fill="#2A2428" stroke="#141014" stroke-width="2"/>
+      <!-- Snout & brass ring -->
+      <ellipse cx="16" cy="10" rx="11" ry="8" fill="#463E42" stroke="#141014" stroke-width="1.6"/>
+      <circle cx="19" cy="18" r="6" fill="none" stroke="#F4D474" stroke-width="2.4"/>
+      <circle cx="8" cy="-3" r="3" fill="#FFF3B8"/>
     </g>
+    <!-- Mechanical bent legs & rope tail -->
+    <path d="M-54,0 C-68,-4 -74,10 -66,18" fill="none" stroke="#2A2428" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M-40,22 L-54,42 M34,20 L48,40" stroke="#2A2428" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-54,42 L-58,46 M48,40 L52,44" stroke="#F4D474" stroke-width="6" stroke-linecap="round"/>
   </g>
 
-  <!-- Plush red velvet theatre curtains (left, right, scalloped top valance) -->
-  <g>
-    <!-- Left curtain -->
-    <path d="M0,0 L86,0 C72,72 64,130 34,174 C52,216 58,256 46,282 L0,282 Z" fill="#7A2140"/>
-    <path d="M18,0 C12,68 18,124 8,174 C16,214 14,250 12,282" fill="none" stroke="#241C1A" stroke-opacity="0.38" stroke-width="5"/>
-    <path d="M42,0 C34,68 32,124 22,174" fill="none" stroke="#E8A3B5" stroke-opacity="0.28" stroke-width="4"/>
-    <path d="M62,0 C54,68 48,124 30,174" fill="none" stroke="#241C1A" stroke-opacity="0.32" stroke-width="4"/>
-    <!-- Left gold tieback -->
-    <path d="M0,168 Q22,178 38,172" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/>
-
-    <!-- Right curtain -->
-    <path d="M400,0 L314,0 C328,72 336,130 366,174 C348,216 342,256 354,282 L400,282 Z" fill="#7A2140"/>
-    <path d="M382,0 C388,68 382,124 392,174 C384,214 386,250 388,282" fill="none" stroke="#241C1A" stroke-opacity="0.38" stroke-width="5"/>
-    <path d="M358,0 C366,68 368,124 378,174" fill="none" stroke="#E8A3B5" stroke-opacity="0.28" stroke-width="4"/>
-    <path d="M338,0 C346,68 352,124 370,174" fill="none" stroke="#241C1A" stroke-opacity="0.32" stroke-width="4"/>
-    <!-- Right gold tieback -->
-    <path d="M400,168 Q378,178 362,172" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round"/>
-
-    <!-- Scalloped top curtain valance -->
-    <path d="M0,0 L400,0 L400,28 Q350,48 300,28 Q250,48 200,28 Q150,48 100,28 Q50,48 0,28 Z" fill="#7A2140" stroke="#241C1A" stroke-opacity="0.35" stroke-width="1.5"/>
-    <path d="M0,28 Q50,48 100,28 Q150,48 200,28 Q250,48 300,28 Q350,48 400,28" fill="none" stroke="#C9A24A" stroke-width="2.5"/>
+  <!-- Packed cheering Berlin concert audience silhouettes across bottom -->
+  <g fill="#161022">
+    <circle cx="18" cy="288" r="18"/><circle cx="48" cy="292" r="19"/><circle cx="80" cy="286" r="17"/>
+    <circle cx="112" cy="292" r="20"/><circle cx="146" cy="288" r="18"/><circle cx="182" cy="294" r="19"/>
+    <circle cx="218" cy="294" r="19"/><circle cx="254" cy="288" r="18"/><circle cx="288" cy="292" r="20"/>
+    <circle cx="320" cy="286" r="17"/><circle cx="352" cy="292" r="19"/><circle cx="382" cy="288" r="18"/>
   </g>
-
-  <!-- Sea of tiny audience heads (simple circles) in foreground -->
-  <g>
-    <!-- Back row heads (navy) -->
-    <g fill="#1F2A44">
-      <circle cx="22" cy="272" r="11"/><circle cx="48" cy="274" r="10"/><circle cx="76" cy="270" r="11"/>
-      <circle cx="104" cy="274" r="10"/><circle cx="132" cy="271" r="11"/><circle cx="160" cy="273" r="10"/>
-      <circle cx="188" cy="270" r="11"/><circle cx="216" cy="273" r="10"/><circle cx="244" cy="271" r="11"/>
-      <circle cx="272" cy="274" r="10"/><circle cx="300" cy="270" r="11"/><circle cx="328" cy="274" r="10"/>
-      <circle cx="356" cy="271" r="11"/><circle cx="382" cy="274" r="10"/>
-    </g>
-    <!-- Front row heads (deep ink with subtle stage rim glow) -->
-    <g fill="#241C1A" stroke="#C9A24A" stroke-opacity="0.28" stroke-width="1">
-      <circle cx="8" cy="288" r="13"/><circle cx="36" cy="290" r="13"/><circle cx="64" cy="287" r="13"/>
-      <circle cx="92" cy="290" r="13"/><circle cx="120" cy="288" r="13"/><circle cx="148" cy="291" r="13"/>
-      <circle cx="176" cy="287" r="13"/><circle cx="204" cy="290" r="13"/><circle cx="232" cy="288" r="13"/>
-      <circle cx="260" cy="291" r="13"/><circle cx="288" cy="287" r="13"/><circle cx="316" cy="290" r="13"/>
-      <circle cx="344" cy="288" r="13"/><circle cx="372" cy="291" r="13"/><circle cx="396" cy="288" r="13"/>
-    </g>
-    <rect x="0" y="292" width="400" height="8" fill="#241C1A"/>
-  </g>
+  <!-- Sparkles -->
+  <path d="M120,66 L122,72 L128,74 L122,76 L120,82 L118,76 L112,74 L118,72 Z" fill="#FFF2B8"/>
+  <path d="M294,76 L296,81.5 L301.5,83.5 L296,85.5 L294,91 L292,85.5 L286.5,83.5 L292,81.5 Z" fill="#FFF2B8"/>
 </svg>

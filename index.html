@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Сердце ангела">
-  <title>Сердце ангела · фан-игра</title>
+  <title>Сердце ангела · шоу-игра</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -17,6 +17,8 @@
   <script defer src="chars.js"></script>
   <script defer src="sets.js"></script>
   <script defer src="episodes.js"></script>
+  <script defer src="ui-art.js"></script>
+  <script defer src="comments.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -25,20 +27,20 @@
       <div class="dots" id="dots" aria-hidden="true"></div>
       <span class="visually-hidden" id="progress-text"></span>
       <div class="top-actions">
-        <button type="button" class="pill-btn fact-btn" id="fact-btn" aria-label="Как было на самом деле">📎</button>
+        <button type="button" class="pill-btn fact-btn" id="fact-btn" aria-label="Как было в эфире"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clip"/></svg></button>
         <button type="button" class="pill-btn mak-btn" id="mak-btn" aria-label="Карта Холоденко">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg><b id="mak-count">3</b>
         </button>
-        <span class="pill-btn rose-chip" id="rose-chip" aria-label="Роз выдано: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rose"/></svg><b id="rose-count">0</b></span>
+        <span class="pill-btn rose-chip" id="rose-chip" aria-label="Роз у женихов: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rose"/></svg><b id="rose-count">0</b></span>
         <button type="button" class="icon-btn" id="sound-btn" aria-label="Включить звук" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use id="sound-use" href="#i-sound-off"/></svg>
         </button>
       </div>
     </header>
 
-    <section class="meters" aria-label="Шкалы сезона">
+    <section class="meters" aria-label="Пульс сезона">
       <div class="meter" data-k="h"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c-h"><path d="M12 21.2s-7.6-4.6-9.7-9.4C.9 8.2 3.1 4.4 6.8 4.4c2.1 0 3.6 1.2 5.2 3.1 1.6-1.9 3.1-3.1 5.2-3.1 3.7 0 5.9 3.8 4.5 7.4-2.1 4.8-9.7 9.4-9.7 9.4z"/></clipPath></defs><rect class="m-bg" width="24" height="24" clip-path="url(#c-h)"/><rect class="m-fill" width="24" height="24" y="12" clip-path="url(#c-h)"/></svg><span class="m-label">Сердце</span></div>
-      <div class="meter" data-k="v"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c-v"><path d="M1.2 12S5.4 4.6 12 4.6 22.8 12 22.8 12 18.6 19.4 12 19.4 1.2 12 1.2 12z"/></clipPath></defs><rect class="m-bg" width="24" height="24" clip-path="url(#c-v)"/><rect class="m-fill" width="24" height="24" y="12" clip-path="url(#c-v)"/><circle cx="12" cy="12" r="3.2" class="m-pupil"/></svg><span class="m-label">Просмотры</span></div>
+      <div class="meter" data-k="v"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c-v"><path d="M1.2 12S5.4 4.6 12 4.6 22.8 12 22.8 12 18.6 19.4 12 19.4 1.2 12 1.2 12z"/></clipPath></defs><rect class="m-bg" width="24" height="24" clip-path="url(#c-v)"/><rect class="m-fill" width="24" height="24" y="12" clip-path="url(#c-v)"/><circle cx="12" cy="12" r="3.2" class="m-pupil"/></svg><span class="m-label">Охваты</span></div>
       <div class="meter" data-k="n"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c-n"><path d="M9.2 1.6h5.6v3.2l-1.1 1.1v2.3c2.6.9 4.3 3 4.3 5.8V20a2.3 2.3 0 0 1-2.3 2.3H8.3A2.3 2.3 0 0 1 6 20v-6c0-2.8 1.7-4.9 4.3-5.8V5.9L9.2 4.8z"/></clipPath></defs><rect class="m-bg" width="24" height="24" clip-path="url(#c-n)"/><rect class="m-fill" width="24" height="24" y="12" clip-path="url(#c-n)"/></svg><span class="m-label">Нервы</span></div>
       <div class="meter" data-k="l"><span class="dot" aria-hidden="true"></span><svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="c-l"><path d="M3.4 9.2h17.2l-1.4 11.1a2 2 0 0 1-2 1.8H6.8a2 2 0 0 1-2-1.8z"/></clipPath></defs><path d="M8.3 9.2V7.4a3.7 3.7 0 0 1 7.4 0v1.8" class="m-handle"/><rect class="m-bg" width="24" height="24" clip-path="url(#c-l)"/><rect class="m-fill" width="24" height="24" y="12" clip-path="url(#c-l)"/></svg><span class="m-label">Люкс</span></div>
     </section>
@@ -47,7 +49,7 @@
       <div class="room" id="room" hidden aria-hidden="true">
         <div class="room-bg" id="room-bg"></div>
         <div class="room-actor" id="room-actor"></div>
-        <span class="room-tag" id="room-tag">Тем временем Холоденко смотрит выпуск</span>
+        <span class="room-tag" id="room-tag">Холоденко ставит на паузу</span>
       </div>
       <div class="scene" id="scene">
         <div class="bg" id="bg"></div>
@@ -72,29 +74,29 @@
     <!-- Opening -->
     <section class="overlay opening" id="opening" hidden aria-label="Заставка">
       <div class="op-spot" aria-hidden="true"></div>
-      <p class="op-kicker">Grey Wiese представляет</p>
+      <p class="op-kicker">В эфире · Grey Wiese</p>
       <div class="op-cast" id="op-cast"></div>
       <div class="op-bubble" id="op-bubble"></div>
-      <div class="op-title"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg><h2>Сердце ангела</h2><p>новая серия — в 17:00 по Парижу</p></div>
-      <p class="op-skip">нажми, чтобы пропустить</p>
+      <div class="op-title"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg><h2>Сердце ангела</h2><p>ровно в 17:00 по Парижу</p></div>
+      <p class="op-skip">пропустить заставку</p>
     </section>
 
     <!-- Title screen -->
     <section class="overlay intro" id="intro" aria-labelledby="intro-title">
       <div class="title-page">
         <div class="title-cast" id="title-cast" aria-hidden="true"></div>
-        <p class="kicker">фан-игра · Grey Wiese · осень 2026</p>
         <h1 id="intro-title">Сердце ангела</h1>
-        <p class="lead">Найди Игорю жениха<br>и не сойди с ума.</p>
+        <p class="lead">Выбери Игорю мужа.<br>Парки не предлагать.</p>
         <div class="title-actions">
-          <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
+          <button type="button" class="btn primary" id="start-btn">Открыть сезон</button>
           <div class="link-row">
-            <button type="button" class="link-btn" id="howto-btn">Сначала</button>
+            <button type="button" class="link-btn" id="howto-btn">Заново</button>
             <span aria-hidden="true">·</span>
             <button type="button" class="link-btn" id="op-replay">Заставка</button>
             <span aria-hidden="true">·</span>
-            <button type="button" class="link-btn" id="collection-btn">Концовки <span id="intro-count">0</span>/17</button>
+            <button type="button" class="link-btn" id="collection-btn">Финалы <span id="intro-count">0</span>/17</button>
           </div>
+          <button type="button" class="skip-toggle" id="skip-btn" aria-pressed="true" hidden><span>⏩ Пропускать знакомые сцены</span><span class="sw-state">вкл</span></button>
         </div>
       </div>
     </section>
@@ -104,10 +106,10 @@
       <div class="mak-card" id="mak-card">
         <p class="kicker">метафорическая карта</p>
         <div class="mak-pic" id="mak-pic"></div>
-        <h2 id="mak-title">Вопрос от Натальи</h2>
+        <h2 id="mak-title">Вопрос от Наташи</h2>
         <p class="mak-q" id="mak-q"></p>
-        <p class="mak-note">Теперь на кнопках видно, что изменится.</p>
-        <button type="button" class="btn primary" id="mak-close">Спасибо, Наташа</button>
+        <p class="mak-note">Стрелки на кнопках теперь покажут эффект.</p>
+        <button type="button" class="btn primary" id="mak-close">Спасибо, Наташ</button>
       </div>
     </section>
 
@@ -115,10 +117,10 @@
     <section class="overlay facts" id="facts" hidden aria-labelledby="facts-title">
       <div class="sheet">
         <p class="kicker" id="facts-ep"></p>
-        <h2 id="facts-title">📎 Как было на самом деле</h2>
+        <h2 id="facts-title">📎 Как было в эфире</h2>
         <div id="facts-body"></div>
-        <p class="facts-note">Реплики в пузырях — фанатская фантазия. Настоящее — только под 📎.</p>
-        <button type="button" class="btn primary" id="facts-close">Понятно</button>
+        <p class="facts-note">Диалоги в сценах — фанфик по мотивам. Реальные цитаты и факты отмечены 📎.</p>
+        <button type="button" class="btn primary" id="facts-close">Обратно в эфир</button>
       </div>
     </section>
 
@@ -126,15 +128,15 @@
     <section class="overlay ending" id="ending" hidden aria-labelledby="end-title">
       <div class="sheet cert">
         <div class="end-stage" id="end-stage"></div>
-        <p class="kicker" id="end-kicker">концовка</p>
+        <p class="kicker" id="end-kicker">финал</p>
         <h2 id="end-title"></h2>
         <p class="end-story" id="end-story"></p>
         <div id="end-bubbles"></div>
         <div class="stats" id="end-stats"></div>
-        <button type="button" class="btn primary" id="replay-btn" hidden>Переиграть серию</button>
+        <button type="button" class="btn primary" id="replay-btn" hidden>Переснять серию</button>
         <button type="button" class="btn primary alt" id="again-btn">Новый сезон</button>
         <div class="btn-row">
-          <button type="button" class="btn ghost" id="end-coll-btn">Все концовки</button>
+          <button type="button" class="btn ghost" id="end-coll-btn">Все финалы</button>
           <button type="button" class="btn ghost" id="copy-btn">Скопировать</button>
         </div>
         <p class="copy-status" id="copy-status" role="status"></p>
@@ -143,9 +145,10 @@
 
     <section class="overlay coll" id="coll" hidden aria-labelledby="coll-title">
       <div class="sheet">
-        <h2 id="coll-title">Коллекция концовок</h2>
+        <h2 id="coll-title">Архив финалов</h2>
         <p class="coll-sum" id="coll-sum"></p>
         <div class="collection big" id="coll-grid"></div>
+        <div id="coll-badges"></div>
         <button type="button" class="btn primary" id="coll-close">Назад</button>
       </div>
     </section>
@@ -179,10 +182,13 @@
       <rect x="3" y="5" width="10" height="15" rx="2" transform="rotate(-12 8 12.5)" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <rect x="10" y="4" width="10" height="15" rx="2" transform="rotate(10 15 11.5)" fill="currentColor" opacity=".9"/>
     </symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24">
+      <path d="M16.8 6.8 9.2 14.4a2.3 2.3 0 0 0 3.3 3.3l8.1-8.1a4.2 4.2 0 0 0-5.9-5.9L6.1 12.3a6 6 0 0 0 8.5 8.5l7.2-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
     <defs>
       <linearGradient id="g-igor-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A33"/><stop offset=".45" stop-color="#C9A26A"/><stop offset="1" stop-color="#EBCF92"/></linearGradient>
     </defs>
   </svg>
-  <noscript><p style="padding:24px">Для игры нужен JavaScript.</p></noscript>
+  <noscript><p style="padding:24px">Включи JavaScript — без него камеры не запустятся.</p></noscript>
 </body>
 </html>

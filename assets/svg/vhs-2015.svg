@@ -1,123 +1,85 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FAF5EE"/>
-      <stop offset="100%" stop-color="#F6D9E1"/>
+    <linearGradient id="vh-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#271E42"/>
+      <stop offset="46%" stop-color="#6B2B5C"/>
+      <stop offset="82%" stop-color="#D4646E"/>
+      <stop offset="100%" stop-color="#F6B982"/>
     </linearGradient>
-    <linearGradient id="cushionGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E8A3B5"/>
-      <stop offset="100%" stop-color="#E2661F"/>
+    <linearGradient id="vh-shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#353848"/>
+      <stop offset="100%" stop-color="#1C1E2A"/>
+    </linearGradient>
+    <linearGradient id="vh-lbl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F6E8D8"/>
     </linearGradient>
   </defs>
 
-  <!-- Soft nostalgic editorial background -->
-  <rect width="400" height="300" fill="url(#bg)"/>
-  <path d="M40,180 C24,96 96,30 208,34 C318,38 372,102 356,184 C342,256 264,274 176,268 C94,262 52,238 40,180 Z" fill="#FFFDF9" fill-opacity="0.55"/>
-  <circle cx="318" cy="78" r="44" fill="#BFD9EE" fill-opacity="0.35"/>
-  <circle cx="80" cy="76" r="24" fill="#C9A24A" fill-opacity="0.2"/>
-
-  <!-- Subtle nostalgic horizon road under tour bus -->
-  <path d="M236,104 L374,104" stroke="#8C8279" stroke-opacity="0.35" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
-
-  <!-- Little retro tour-bus silhouette (upper right) -->
-  <g transform="translate(302 82)">
-    <!-- Tiny exhaust puffs -->
-    <circle cx="-54" cy="14" r="4.5" fill="#8C8279" fill-opacity="0.28"/>
-    <circle cx="-64" cy="10" r="3" fill="#8C8279" fill-opacity="0.2"/>
-    <!-- Bus body -->
-    <path d="M-44,14 L-44,-12 C-44,-19 -38,-22 -30,-22 L32,-22 C40,-22 44,-16 46,-6 L48,10 C48,14 44,16 38,16 L-38,16 C-42,16 -44,15 -44,14 Z" fill="#1F2A44"/>
-    <!-- Roof luggage rack -->
-    <line x1="-30" y1="-25" x2="22" y2="-25" stroke="#8C8279" stroke-width="1.8" stroke-linecap="round"/>
-    <line x1="-24" y1="-25" x2="-24" y2="-22" stroke="#8C8279" stroke-width="1.5"/>
-    <line x1="16" y1="-25" x2="16" y2="-22" stroke="#8C8279" stroke-width="1.5"/>
-    <!-- Retro gold stripe -->
-    <rect x="-44" y="2" width="91" height="4" fill="#C9A24A"/>
-    <!-- Row of sky-tinted windows -->
-    <g fill="#BFD9EE">
-      <rect x="-38" y="-16" width="13" height="12" rx="2"/>
-      <rect x="-21" y="-16" width="13" height="12" rx="2"/>
-      <rect x="-4" y="-16" width="13" height="12" rx="2"/>
-      <rect x="13" y="-16" width="13" height="12" rx="2"/>
-      <path d="M30,-16 L39,-16 L43,-4 L30,-4 Z"/>
+  <!-- Nostalgic 2015 synth-sunset backdrop with soft retro scanlines -->
+  <rect width="400" height="300" fill="url(#vh-sky)"/>
+  <circle cx="294" cy="112" r="58" fill="#FFE6A8" fill-opacity="0.35"/>
+  <g stroke="#FFFDF9" stroke-opacity="0.08" stroke-width="1.5">
+    <line x1="0" y1="24" x2="400" y2="24"/><line x1="0" y1="48" x2="400" y2="48"/>
+    <line x1="0" y1="72" x2="400" y2="72"/><line x1="0" y1="96" x2="400" y2="96"/>
+    <line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="144" x2="400" y2="144"/>
+    <line x1="0" y1="168" x2="400" y2="168"/><line x1="0" y1="192" x2="400" y2="192"/>
+  </g>
+  <!-- Retro horizon road strip -->
+  <rect x="0" y="216" width="400" height="84" fill="#261B34"/>
+  <line x1="0" y1="216" x2="400" y2="216" stroke="#F6B982" stroke-width="2" opacity="0.7"/>
+  <!-- Classic tour bus silhouette cruising on sunset horizon -->
+  <g transform="translate(274 176)">
+    <rect x="0" y="8" width="94" height="30" rx="5" fill="#1F2438" stroke="#F6C892" stroke-opacity="0.7" stroke-width="1.5"/>
+    <g fill="#FFE6A4" fill-opacity="0.82">
+      <rect x="8" y="14" width="14" height="10" rx="2"/><rect x="26" y="14" width="14" height="10" rx="2"/>
+      <rect x="44" y="14" width="14" height="10" rx="2"/><rect x="62" y="14" width="14" height="10" rx="2"/>
+      <rect x="80" y="14" width="10" height="12" rx="2"/>
     </g>
-    <!-- Headlight -->
-    <circle cx="46" cy="9" r="2.2" fill="#FFFDF9"/>
-    <!-- Wheels -->
-    <circle cx="-26" cy="17" r="7" fill="#241C1A" stroke="#FAF5EE" stroke-width="1.6"/>
-    <circle cx="-26" cy="17" r="2.5" fill="#C9A24A"/>
-    <circle cx="26" cy="17" r="7" fill="#241C1A" stroke="#FAF5EE" stroke-width="1.6"/>
-    <circle cx="26" cy="17" r="2.5" fill="#C9A24A"/>
+    <circle cx="20" cy="38" r="7" fill="#161824" stroke="#E8B878" stroke-width="2"/>
+    <circle cx="74" cy="38" r="7" fill="#161824" stroke="#E8B878" stroke-width="2"/>
   </g>
 
-  <!-- Ground shadows -->
-  <ellipse cx="164" cy="238" rx="108" ry="18" fill="#8C8279" fill-opacity="0.18"/>
-  <ellipse cx="308" cy="242" rx="48" ry="10" fill="#8C8279" fill-opacity="0.18"/>
+  <!-- Unspooled magnetic tape ribbons looping dramatically across foreground -->
+  <path d="M126,184 C94,232 138,268 188,246 C238,224 274,274 328,244" fill="none" stroke="#18151E" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M168,188 C156,238 206,276 262,258 C294,248 318,224 348,236" fill="none" stroke="#3E324C" stroke-width="2" stroke-linecap="round"/>
 
-  <!-- Looping tangle of magnetic VHS tape spilling across scene -->
-  <g fill="none" stroke-linecap="round">
-    <path d="M104,202 C64,218 42,248 76,262 C112,276 154,234 196,246 C234,256 248,280 282,266" stroke="#241C1A" stroke-width="3.2"/>
-    <path d="M126,204 C98,236 128,274 172,262 C210,252 224,218 258,224" stroke="#7A2140" stroke-opacity="0.85" stroke-width="2.4"/>
-    <path d="M88,188 C52,194 34,226 62,240 C86,252 108,220 132,232" stroke="#1F2A44" stroke-opacity="0.72" stroke-width="2"/>
-    <path d="M188,214 C202,234 226,242 246,232" stroke="#241C1A" stroke-width="2"/>
+  <!-- Hero vintage VHS cassette angled boldly -->
+  <g transform="translate(158 148) rotate(-8)">
+    <rect x="-102" y="-62" width="204" height="124" rx="10" fill="#140D1C" fill-opacity="0.45" transform="translate(7 9)"/>
+    <rect x="-102" y="-62" width="204" height="124" rx="9" fill="url(#vh-shell)" stroke="#14141C" stroke-width="2"/>
+    <!-- Top protective flap ridge -->
+    <rect x="-98" y="-58" width="196" height="14" rx="4" fill="#464A5E"/>
+    <line x1="-98" y1="-44" x2="98" y2="-44" stroke="#14141C" stroke-width="2"/>
+    <!-- Center tape viewing window with twin white spools -->
+    <rect x="-82" y="-28" width="164" height="58" rx="7" fill="#191B26" stroke="#52566A" stroke-width="1.6"/>
+    <!-- Left tape reel -->
+    <circle cx="-48" cy="1" r="22" fill="#2A2634" stroke="#4A4458" stroke-width="2"/>
+    <circle cx="-48" cy="1" r="14" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.6"/>
+    <circle cx="-48" cy="1" r="6" fill="#262834"/>
+    <!-- Right tape reel -->
+    <circle cx="48" cy="1" r="20" fill="#2A2634" stroke="#4A4458" stroke-width="2"/>
+    <circle cx="48" cy="1" r="14" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.6"/>
+    <circle cx="48" cy="1" r="6" fill="#262834"/>
+    <!-- Center retro striped VHS sticker label -->
+    <rect x="-24" y="-24" width="48" height="50" rx="3" fill="url(#vh-lbl)" stroke="#3A2A26" stroke-width="1.4"/>
+    <rect x="-24" y="-24" width="48" height="10" rx="2" fill="#E2661F"/>
+    <rect x="-24" y="-14" width="48" height="6" fill="#D2283C"/>
+    <rect x="-24" y="-8" width="48" height="4" fill="#7A2140"/>
+    <line x1="-16" y1="6" x2="16" y2="6" stroke="#8C8279" stroke-width="1.6"/>
+    <line x1="-16" y1="14" x2="12" y2="14" stroke="#8C8279" stroke-width="1.4"/>
+    <!-- Bottom cassette grip detail -->
+    <rect x="-66" y="40" width="132" height="12" rx="3" fill="#262836" stroke="#464A5E" stroke-width="1.2"/>
   </g>
 
-  <!-- Retro VHS cassette (center-left hero, jauntily tilted) -->
-  <g transform="translate(154 156) rotate(-9)">
-    <!-- Outer dark shell -->
-    <rect x="-98" y="-56" width="196" height="114" rx="8" fill="#1F2A44" stroke="#241C1A" stroke-width="2"/>
-    <!-- Top protective flap bar -->
-    <rect x="-98" y="-56" width="196" height="16" rx="4" fill="#241C1A"/>
-    <line x1="-94" y1="-40" x2="94" y2="-40" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.2"/>
-
-    <!-- Left & right circular tape reel windows -->
-    <rect x="-84" y="-26" width="44" height="58" rx="6" fill="#241C1A" stroke="#8C8279" stroke-opacity="0.5" stroke-width="1.2"/>
-    <rect x="40" y="-26" width="44" height="58" rx="6" fill="#241C1A" stroke="#8C8279" stroke-opacity="0.5" stroke-width="1.2"/>
-    <!-- Tape reels visible inside -->
-    <circle cx="-62" cy="3" r="18" fill="#FAF5EE"/>
-    <circle cx="-62" cy="3" r="8" fill="#1F2A44"/>
-    <circle cx="-62" cy="3" r="3" fill="#C9A24A"/>
-    <!-- Reel spokes -->
-    <path d="M-62,-12 L-62,-6 M-62,12 L-62,18 M-77,3 L-71,3 M-53,3 L-47,3" stroke="#8C8279" stroke-width="1.8" stroke-linecap="round"/>
-
-    <circle cx="62" cy="3" r="18" fill="#FAF5EE"/>
-    <circle cx="62" cy="3" r="8" fill="#1F2A44"/>
-    <circle cx="62" cy="3" r="3" fill="#C9A24A"/>
-    <path d="M62,-12 L62,-6 M62,12 L62,18 M47,3 L53,3 M71,3 L77,3" stroke="#8C8279" stroke-width="1.8" stroke-linecap="round"/>
-
-    <!-- Center blank retro label area (with stripes, NO text) -->
-    <rect x="-34" y="-28" width="68" height="62" rx="4" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.2"/>
-    <!-- Retro color accent stripes across top of label -->
-    <rect x="-34" y="-22" width="68" height="5" fill="#E2661F"/>
-    <rect x="-34" y="-17" width="68" height="4" fill="#C9A24A"/>
-    <rect x="-34" y="-13" width="68" height="3" fill="#7A2140"/>
-    <!-- Blank subtle ruled lines (no lettering) -->
-    <line x1="-24" y1="2" x2="24" y2="2" stroke="#8C8279" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="-24" y1="12" x2="24" y2="12" stroke="#8C8279" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
-    <line x1="-24" y1="22" x2="14" y2="22" stroke="#8C8279" stroke-opacity="0.35" stroke-width="1.4" stroke-linecap="round"/>
-
-    <!-- Bottom grip ridges & screws -->
-    <rect x="-84" y="42" width="168" height="8" rx="3" fill="#241C1A" fill-opacity="0.6"/>
-    <circle cx="-88" cy="48" r="2.2" fill="#8C8279"/>
-    <circle cx="88" cy="48" r="2.2" fill="#8C8279"/>
+  <!-- Glowing retro vinyl / heart charm nestled right -->
+  <g transform="translate(316 244) rotate(10)">
+    <ellipse cx="0" cy="6" rx="38" ry="18" fill="#E8624A" stroke="#3A2A26" stroke-width="1.8"/>
+    <ellipse cx="0" cy="4" rx="28" ry="12" fill="none" stroke="#FFFDF9" stroke-opacity="0.45" stroke-width="1.3"/>
+    <ellipse cx="0" cy="4" rx="12" ry="5" fill="#FFFDF9" stroke="#3A2A26" stroke-width="1.2"/>
   </g>
 
-  <!-- Cheeky whoopee cushion (lower-right foreground) -->
-  <g transform="translate(310 212) rotate(12)">
-    <!-- Pinched rubber neck nozzle -->
-    <path d="M-38,10 L-58,18 C-62,20 -60,26 -54,26 L-34,20 Z" fill="#E2661F" stroke="#7A2140" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M-56,22 C-58,20 -58,24 -54,24" fill="none" stroke="#FAF5EE" stroke-width="1.2"/>
-    <!-- Little comic puff lines from nozzle -->
-    <path d="M-66,18 Q-74,14 -72,8 M-68,26 Q-78,28 -76,34 M-70,22 L-82,22" fill="none" stroke="#8C8279" stroke-width="1.8" stroke-linecap="round"/>
-    <!-- Inflated round cushion body -->
-    <ellipse cx="0" cy="0" rx="44" ry="30" fill="url(#cushionGrad)" stroke="#7A2140" stroke-width="1.8"/>
-    <!-- Puffy specular highlight & inner rim -->
-    <path d="M-24,-14 C-10,-22 14,-22 26,-12" fill="none" stroke="#FFFDF9" stroke-opacity="0.72" stroke-width="3.5" stroke-linecap="round"/>
-    <ellipse cx="0" cy="2" rx="30" ry="18" fill="none" stroke="#FAF5EE" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="5 4"/>
-    <!-- Cute subtle swirl emblem on cushion (no text) -->
-    <path d="M-12,2 C-8,-8 8,-8 12,2 C10,10 -6,10 -8,2" fill="none" stroke="#FFFDF9" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round"/>
-  </g>
-
-  <!-- Retro sparkle accents -->
-  <path d="M56,118 L58,123 L63,125 L58,127 L56,132 L54,127 L49,125 L54,123 Z" fill="#C9A24A"/>
-  <circle cx="242" cy="144" r="3" fill="#E8A3B5"/>
+  <!-- Retro sparkles & stars -->
+  <path d="M52,64 L54.5,71 L61.5,73.5 L54.5,76 L52,83 L49.5,76 L42.5,73.5 L49.5,71 Z" fill="#FFE6A4"/>
+  <path d="M352,68 L354,73.5 L359.5,75.5 L354,77.5 L352,83 L350,77.5 L344.5,75.5 L350,73.5 Z" fill="#F6B8C8"/>
 </svg>
