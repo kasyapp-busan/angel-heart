@@ -8,13 +8,13 @@
   const ST = window.AngelStage;
   const C = window.Chars;
   const STORE = 'day09_angel_v2';
-  const SIDE_PER_RUN = 2;
+  const SIDE_PER_RUN = 3;
   const K = ['h', 'v', 'n', 'l'];
   const KNAME = { h: 'Сердце', v: 'Просмотры', n: 'Нервы', l: 'Люкс' };
   const ico = (k) => `<svg class="mi mi-${k}" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-${k}"/></svg>`;
   const NAMES = {
     igor: 'Игорь', sergei: 'Серёжа', kholodenko: 'Холоденко', oleg: 'Олег', maksim: 'Максим', nikita: 'Никита',
-    bumchik: 'Бумчик', kesha: 'Кеша', ioann: 'Иоанн', mama: 'Мама Люба', astro: 'Астролог', lusya: 'Люся',
+    bumchik: 'Бумчик', kesha: 'Кеша', ioann: 'Иоанн', mama: 'Мама Люба', astro: 'Астролог', lusya: 'Люся', net: 'Комменты', bober: 'Бобёр',
   };
 
   /* ---------- scenes: stage script + real facts ---------- */
@@ -32,7 +32,7 @@
       if (oo.rose && fx.h > 6) fx.h = 6;
       return { ...oo, ...so, fx, beats: so.beats || s.beats || [] };
     };
-    return { id, d: o.d || 0, ep: s.ep || o.ep || '', bg: s.bg, cast: s.cast, ask: s.ask, lusya: s.lusya, quote: o.quote, truth: o.truth, left: side('left'), right: side('right') };
+    return { id, d: o.d || s.d || 0, ep: s.ep || o.ep || '', bg: s.bg, cast: s.cast, ask: s.ask, lusya: s.lusya, quote: o.quote || s.quote, truth: o.truth || s.truth, left: side('left'), right: side('right') };
   }
 
   /* ---------- storage ---------- */
@@ -71,7 +71,8 @@
   /* ---------- season ---------- */
   function buildDeck() {
     const ids = ST.SPINE_IDS.concat(shuffle(ST.SIDE_IDS.slice()).slice(0, SIDE_PER_RUN));
-    return ids.sort((a, b) => (OLD[a].d || 0) - (OLD[b].d || 0)).concat(['finale']);
+    const day = (id) => (OLD[id] ? OLD[id].d : ST.SCENES[id].d) || 0;
+    return ids.sort((a, b) => day(a) - day(b)).concat(['finale']);
   }
   function freshState(deck, prologue) {
     return {
@@ -355,6 +356,13 @@
     setTimeout(() => say(who, text), anim === 'cameo' || !actors[who] ? 260 : 60);
     if (part) setTimeout(() => burst(who, part), 120);
     if (hl) highlight(hl);
+    if (opts && opts.look) {
+      setTimeout(() => Object.entries(actors).forEach(([aid, a]) => {
+        if (aid === who) return;
+        const body = a.node.querySelector('.actor-body');
+        body.classList.remove('look'); void body.offsetWidth; body.classList.add('look');
+      }), 250);
+    }
     tone('beat');
     const last = i === state.beats.length - 1;
     const nb = $('next-btn');
@@ -619,6 +627,46 @@
     else fallback();
   }
 
+  /* ---------- opening: a tiny show intro ---------- */
+  function playOpening(done) {
+    const op = $('opening'); const castEl = $('op-cast'); const bub = $('op-bubble');
+    const timers = [];
+    let finished = false;
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const put = (id, face, x, opts, cls = '') => {
+      const n = document.createElement('div');
+      n.className = `op-actor ${cls}`; n.dataset.id = id; n.style.setProperty('--x', x + '%');
+      n.innerHTML = `<div class="actor-body">${id === 'lusya' ? C.lusya(false) : C.svg(id, face, opts || {})}</div>${OP_TAGS[id] ? `<span class="op-tag"><b>${esc(OP_TAGS[id].split('|')[0])}</b>${esc(OP_TAGS[id].split('|')[1])}</span>` : ''}`;
+      castEl.appendChild(n); return n;
+    };
+    const speak = (n, text) => {
+      bub.textContent = text; bub.className = 'op-bubble';
+      bub.style.setProperty('--bx', n.style.getPropertyValue('--x')); void bub.offsetWidth; bub.classList.add('show');
+    };
+    function end() {
+      if (finished) return; finished = true;
+      timers.forEach(clearTimeout);
+      op.classList.add('leaving');
+      setTimeout(() => { op.hidden = true; op.classList.remove('leaving'); done(); }, 420);
+    }
+    castEl.innerHTML = ''; bub.className = 'op-bubble'; op.className = 'overlay opening';
+    op.hidden = false;
+    op.onclick = end;
+    at(150, () => op.classList.add('s1'));
+    at(1100, () => { const n = put('sergei', 'happy', 24, { acc: ['mic'] }, 'from-l'); speak(n, 'Ну, наконец-то!'); tone('next'); });
+    at(2300, () => { const n = put('igor', 'neutral', 52, { acc: ['mask'] }, 'drop'); speak(n, 'Ну-ка.'); tone('beat'); });
+    at(3500, () => { const n = put('kholodenko', 'smug', 79, {}, 'from-r'); speak(n, 'Беріть валеріанку!'); tone('beat'); });
+    at(4600, () => { put('lusya', 'sleep', 14, {}, 'lusya drop'); bub.className = 'op-bubble'; tone('lusya'); });
+    at(5400, () => {
+      const ig = castEl.querySelector('[data-id="igor"] .actor-body');
+      if (ig) { ig.innerHTML = C.svg('igor', 'love'); ig.classList.add('hop'); }
+      castEl.querySelectorAll('.op-tag').forEach((t) => t.classList.add('gone'));
+      op.classList.add('s2'); tone('rose');
+    });
+    at(8200, end);
+  }
+  const OP_TAGS = { sergei: 'Серёжа|ведущий', igor: 'Игорь|Ангел', kholodenko: 'Холоденко|психолог', lusya: '' };
+
   function goTitle() {
     el.introCount.textContent = String(saved.endings.length);
     $('title-cast').innerHTML = [['igor', 'love', 'hop-loop'], ['sergei', 'happy', 'bob-loop']].map(([id, f, a]) =>
@@ -639,6 +687,10 @@
 
   renderSound();
   goTitle();
+  let seen = false;
+  try { seen = sessionStorage.getItem('angel-opening') === '1'; sessionStorage.setItem('angel-opening', '1'); } catch { /* no storage */ }
+  if (!seen && !/[?&]noop\b/.test(location.search)) { el.intro.classList.add('behind'); playOpening(() => el.intro.classList.remove('behind')); }
+  $('op-replay').addEventListener('click', () => playOpening(() => {}));
   state = freshState(buildDeck(), false);
   renderMeters();
 

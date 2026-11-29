@@ -83,14 +83,43 @@
       neckW: 9,
     },
     kholodenko: {
-      opts: { makeup: true, lips: '#B8283F', brow: '#3E2A20' },
-      back: `<circle cx="60" cy="22" r="12" fill="#4A3328" ${S}/><path d="M29 64c-2-27 13-38 31-38s33 11 31 38l-2 14H31z" fill="#4A3328" ${S}/>`,
-      body: `<path d="M20 162c0-35 14-56 40-58 26 2 40 23 40 58z" fill="#1F2A44" ${S}/>
-        <path d="M50 104l10 22 10-22z" fill="#FFFDF9" ${S} stroke-width="2"/>
-        <path d="M44 106l10 26M76 106l-10 26" stroke="#34436A" stroke-width="3" fill="none"/>`,
-      front: `<path d="M31 60c2-20 14-30 29-30s28 10 29 30c-8-11-18-15-29-15s-21 4-29 15z" fill="#5A4034" ${S}/>
-        <g fill="none" stroke="#C9A24A" stroke-width="2.2"><circle cx="47" cy="62" r="8.4"/><circle cx="73" cy="62" r="8.4"/><path d="M55.4 61q4.6-3 9.2 0"/></g>`,
-      prop: `<g transform="translate(86 120) rotate(-8)"><rect x="-14" y="-18" width="16" height="24" rx="2.5" fill="#1F2A44" ${S} stroke-width="1.8" transform="rotate(-18)"/><rect x="-6" y="-20" width="16" height="24" rx="2.5" fill="#F6D9E1" ${S} stroke-width="1.8"/><rect x="2" y="-18" width="16" height="24" rx="2.5" fill="#BFD9EE" ${S} stroke-width="1.8" transform="rotate(16)"/><circle cx="2" cy="6" r="6" fill="${SKIN}" ${S} stroke-width="1.8"/></g>`,
+      opts: { lashes: true, makeup: true, lips: '#C8243F', blush: '#F2949F', brow: '#8C6A3A' },
+      back: `<path d="M27 66C23 36 40 24 60 24s37 12 33 42c2 14 9 28 7 42-4 9-13 9-17 2 3-10-1-20-3-28H40c-2 8-6 18-3 28-4 7-13 7-17-2-2-14 5-28 7-42z" fill="#E0BE78" ${S}/>
+        <path d="M24 100q5 8 2 18M96 100q-5 8-2 18" stroke="#C9A35E" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+      body: `<path d="M14 162c0-30 10-50 27-57 6 6 32 6 38 0 17 7 27 27 27 57z" fill="#1F2A44" ${S}/>
+        <path d="M44 106c-6 10-6 22 2 28 6 4 12 2 14-3 2 5 8 7 14 3 8-6 8-18 2-28-8 5-24 5-32 0z" fill="#F7D5C4" ${S} stroke-width="2"/>
+        <path d="M46 126q7 6 14 4M60 130q7 2 14-4" stroke="#E8B8A4" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M41 105l-6 16 10 4 4 22M79 105l6 16-10 4-4 22" fill="none" stroke="#34436A" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M52 106q8 8 16 0" fill="none" stroke="#D9AE47" stroke-width="2"/><circle cx="60" cy="114" r="2.6" fill="#E7BE57" stroke="${OL}" stroke-width="1.2"/>`,
+      front: `<path d="M30 64c-2-25 12-37 31-37 19 0 31 12 29 33-9-13-21-18-33-16-11 2-21 9-27 20z" fill="#EBD196" ${S}/>
+        <path d="M48 31c-8 6-12 14-13 22M70 30c6 4 10 10 12 18" stroke="#D2B06A" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="29" cy="80" r="3.4" fill="#E7BE57" stroke="${OL}" stroke-width="1.2"/><circle cx="91" cy="80" r="3.4" fill="#E7BE57" stroke="${OL}" stroke-width="1.2"/>`,
+      prop: `<g transform="translate(92 124) rotate(-8)"><rect x="-14" y="-18" width="16" height="24" rx="2.5" fill="#1F2A44" ${S} stroke-width="1.8" transform="rotate(-18)"/><rect x="-6" y="-20" width="16" height="24" rx="2.5" fill="#F6D9E1" ${S} stroke-width="1.8"/><rect x="2" y="-18" width="16" height="24" rx="2.5" fill="#BFD9EE" ${S} stroke-width="1.8" transform="rotate(16)"/><circle cx="2" cy="6" r="6" fill="${SKIN}" ${S} stroke-width="1.8"/><path d="M-1 9l1 3M3 10l1 3" stroke="#C8243F" stroke-width="2.2" stroke-linecap="round"/></g>`,
+    },
+    bober: {
+      noHead: true, noFace: true,
+      back: `<ellipse cx="92" cy="140" rx="22" ry="12" transform="rotate(-24 92 140)" fill="#6B4A2E" ${S}/><path d="M78 134l26-10M80 142l26-10M84 149l20-8" stroke="#55391F" stroke-width="1.6"/>`,
+      body: `<ellipse cx="58" cy="122" rx="30" ry="34" fill="#9A6B43" ${S}/><ellipse cx="58" cy="128" rx="18" ry="22" fill="#C99A6B"/>
+        <circle cx="38" cy="40" r="8" fill="#9A6B43" ${S}/><circle cx="80" cy="40" r="8" fill="#9A6B43" ${S}/>
+        <path d="M33 66c0-20 11-32 26-32s26 12 26 32c0 16-11 26-26 26S33 82 33 66z" fill="#A9774D" ${S}/>
+        <ellipse cx="59" cy="76" rx="14" ry="10" fill="#D4AB7E"/>
+        <circle cx="49" cy="61" r="3.6" fill="${OL}"/><circle cx="70" cy="61" r="3.6" fill="${OL}"/><circle cx="50.2" cy="59.8" r="1.2" fill="#fff"/><circle cx="71.2" cy="59.8" r="1.2" fill="#fff"/>
+        <ellipse cx="59.5" cy="70" rx="5" ry="3.4" fill="${OL}"/>
+        <path d="M54 78h11v10h-11z" fill="#FFFDF9" ${S} stroke-width="1.8"/><path d="M59.5 78v10" stroke="${OL}" stroke-width="1.4"/>
+        <path d="M34 116q-6 8 2 14M82 116q6 8-2 14" stroke="${OL}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        <rect x="40" y="148" width="40" height="8" rx="4" fill="#B98A5C" ${S} stroke-width="1.8" transform="rotate(-6 60 152)"/>`,
+      front: '',
+    },
+    net: {
+      noHead: true,
+      opts: { brow: '#1F2A44' },
+      back: '',
+      body: `<rect x="28" y="22" width="64" height="122" rx="14" fill="#2A2A33" ${S}/><rect x="33" y="30" width="54" height="104" rx="8" fill="#F4F8FC"/>
+        <rect x="50" y="25" width="20" height="3.4" rx="1.7" fill="#55556A"/>
+        <g font-family="sans-serif" font-size="8.5" font-weight="700" fill="#7A2140"><text x="37" y="124">♥99+</text><text x="62" y="124" fill="#1F2A44">💬2к</text></g>
+        <path d="M28 96q-12 4-14 18M92 96q12 4 14 18" stroke="${OL}" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M46 144v14M74 144v14" stroke="${OL}" stroke-width="3" stroke-linecap="round"/>`,
+      front: '',
     },
     oleg: {
       opts: { brow: '#5B3A22' },
@@ -168,7 +197,7 @@
     if (!d) return '';
     const o = d.opts || {};
     const acc = (opts.acc || []).map((a) => ACC[a] || '').join('');
-    return `<svg class="ch-svg" viewBox="0 0 120 162" aria-hidden="true">${d.back || ''}${d.body}${neck(d.neckW || 10)}${head(d.wide)}${face(f, o)}${d.front}${d.prop || ''}${acc}</svg>`;
+    return `<svg class="ch-svg" viewBox="0 0 120 162" aria-hidden="true">${d.back || ''}${d.body}${d.noHead ? '' : neck(d.neckW || 10) + head(d.wide)}${d.noFace ? '' : face(f, o)}${d.front}${d.prop || ''}${acc}</svg>`;
   }
 
   function lusya(awake) {

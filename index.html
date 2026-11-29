@@ -58,6 +58,16 @@
 
     <footer class="controls" id="controls"></footer>
 
+    <!-- Opening -->
+    <section class="overlay opening" id="opening" hidden aria-label="Заставка">
+      <div class="op-spot" aria-hidden="true"></div>
+      <p class="op-kicker">Grey Wiese представляет</p>
+      <div class="op-cast" id="op-cast"></div>
+      <div class="op-bubble" id="op-bubble"></div>
+      <div class="op-title"><svg viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg><h2>Сердце ангела</h2><p>новая серия — в 17:00 по Парижу</p></div>
+      <p class="op-skip">нажми, чтобы пропустить</p>
+    </section>
+
     <!-- Title screen -->
     <section class="overlay intro" id="intro" aria-labelledby="intro-title">
       <div class="title-page">
@@ -69,6 +79,8 @@
           <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
           <div class="link-row">
             <button type="button" class="link-btn" id="howto-btn">Пролог</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-btn" id="op-replay">Заставка</button>
             <span aria-hidden="true">·</span>
             <button type="button" class="link-btn" id="collection-btn">Концовки <span id="intro-count">0</span>/17</button>
           </div>
