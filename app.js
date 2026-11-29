@@ -1,39 +1,24 @@
 /* «Сердце ангела» — фан-игра. Без сборки, без внешних библиотек.
-   Сцена → свайп → герои реагируют по очереди (тап) → следующая сцена.
-   📎-факты и цитаты — data.js; сцены и реплики (фан-фантазия) — scenes.js; герои — chars.js. */
+   Сезон идёт серия за серией (episodes.js): обложка → сцены → решения → 📎 «как было» с настоящей обложкой.
+   Герои — chars.js, декорации и комнаты Холоденко — sets.js, факты и концовки — data.js. */
 (() => {
   'use strict';
 
   const D = window.AngelData;
-  const ST = window.AngelStage;
+  const SE = window.AngelSeason;
   const C = window.Chars;
+  const SETS = window.Sets;
+  const EPS = SE.EPISODES;
   const STORE = 'day09_angel_v2';
-  const SIDE_PER_RUN = 3;
   const K = ['h', 'v', 'n', 'l'];
   const KNAME = { h: 'Сердце', v: 'Просмотры', n: 'Нервы', l: 'Люкс' };
   const ico = (k) => `<svg class="mi mi-${k}" viewBox="0 0 24 24" aria-hidden="true"><use href="#m-${k}"/></svg>`;
   const NAMES = {
-    igor: 'Игорь', sergei: 'Серёжа', kholodenko: 'Холоденко', oleg: 'Олег', maksim: 'Максим', nikita: 'Никита',
-    bumchik: 'Бумчик', kesha: 'Кеша', ioann: 'Иоанн', mama: 'Мама Люба', astro: 'Астролог', lusya: 'Люся', net: 'Комменты', bober: 'Бобёр',
+    igor: 'Игорь', sergei: 'Серёжа', kholodenko: 'Холоденко', oleg: 'Олег', maksim: 'Максим', nikita: 'Никита', teen: 'Кандидат, 19',
+    bumchik: 'Бумчик', kesha: 'Кеша', ioann: 'Иоанн', mama: 'Мама Люба', astro: 'Астролог', lusya: 'Люся', net: 'Комменты',
+    bober: 'Бобёр', perfumer: 'Парфюмер', runner: 'Кандидат',
   };
-
-  /* ---------- scenes: stage script + real facts ---------- */
-  const OLD = {};
-  D.SPINE.concat(D.SIDE).forEach((c) => { OLD[c.id] = c; });
   const LEAN = { left: { v: 3, n: -3 }, right: { v: -3, n: 3 } };
-
-  function sceneData(id) {
-    const s = ST.SCENES[id];
-    const o = OLD[id] || {};
-    const side = (k) => {
-      const so = s[k]; const oo = o[k] || {};
-      const fx = { ...(oo.fx || {}), ...(so.fx || {}) };
-      if (o[k]) Object.entries(LEAN[k]).forEach(([m, d]) => { fx[m] = (fx[m] || 0) + d; if (!fx[m]) delete fx[m]; });
-      if (oo.rose && fx.h > 6) fx.h = 6;
-      return { ...oo, ...so, fx, beats: so.beats || s.beats || [] };
-    };
-    return { id, d: o.d || s.d || 0, ep: s.ep || o.ep || '', bg: s.bg, cast: s.cast, ask: s.ask, lusya: s.lusya, quote: o.quote || s.quote, truth: o.truth || s.truth, left: side('left'), right: side('right') };
-  }
 
   /* ---------- storage ---------- */
   const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch { return {}; } })();
@@ -48,10 +33,12 @@
   const $ = (id) => document.getElementById(id);
   const el = {
     app: $('app'), stage: $('stage'), scene: $('scene'), bg: $('bg'), ep: $('ep-chip'), cast: $('cast'), fx: $('fx'), bubbles: $('bubbles'),
-    stamp: $('stamp'), swipe: $('swipe-label'), hand: $('hand'), controls: $('controls'), dots: $('dots'), progress: $('progress-text'),
-    factBtn: $('fact-btn'), makBtn: $('mak-btn'), makCount: $('mak-count'), roseChip: $('rose-chip'), roseCount: $('rose-count'),
-    sound: $('sound-btn'), soundUse: $('sound-use'), intro: $('intro'), introCount: $('intro-count'), mak: $('mak'), makPic: $('mak-pic'),
-    makQ: $('mak-q'), facts: $('facts'), ending: $('ending'), coll: $('coll'), toast: $('toast'), live: $('live'), meters: document.querySelector('.meters'),
+    cap: $('cap'), stamp: $('stamp'), swipe: $('swipe-label'), hand: $('hand'), game: $('game'), ov: $('ov'), controls: $('controls'),
+    dots: $('dots'), progress: $('progress-text'), factBtn: $('fact-btn'), makBtn: $('mak-btn'), makCount: $('mak-count'),
+    roseChip: $('rose-chip'), roseCount: $('rose-count'), sound: $('sound-btn'), soundUse: $('sound-use'), intro: $('intro'),
+    introCount: $('intro-count'), mak: $('mak'), makPic: $('mak-pic'), makQ: $('mak-q'), facts: $('facts'), ending: $('ending'),
+    coll: $('coll'), toast: $('toast'), live: $('live'), meters: document.querySelector('.meters'),
+    room: $('room'), roomBg: $('room-bg'), roomActor: $('room-actor'), roomBubble: $('room-bubble'), roomTag: $('room-tag'),
   };
   const meterEls = {};
   document.querySelectorAll('.meter').forEach((m) => { meterEls[m.dataset.k] = { root: m, fill: m.querySelector('.m-fill'), dot: m.querySelector('.dot') }; });
@@ -67,28 +54,41 @@
   };
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function announce(t) { el.live.textContent = ''; setTimeout(() => { el.live.textContent = t; }, 30); }
+  const coverOf = (ep) => (ep.noCover ? null : artUrl(`eps/${ep.cover || ep.key}.jpg`));
 
-  /* ---------- season ---------- */
-  function buildDeck() {
-    const ids = ST.SPINE_IDS.concat(shuffle(ST.SIDE_IDS.slice()).slice(0, SIDE_PER_RUN));
-    const day = (id) => (OLD[id] ? OLD[id].d : ST.SCENES[id].d) || 0;
-    return ids.sort((a, b) => day(a) - day(b)).concat(['finale']);
-  }
-  function freshState(deck, prologue) {
+  /* ---------- season state ---------- */
+  function freshState() {
     return {
-      deck, i: 0, m: { h: 50, v: 50, n: 50, l: 50 }, roses: [], flags: {}, mak: 3, makDeck: shuffle(D.MAK.slice()),
-      revealed: false, phase: 'idle', bi: -1, beats: [], lusyaFound: 0, lusyaSeen: 0, prologue, busy: false,
+      epi: 0, queue: [], cur: null, m: { h: 50, v: 50, n: 50, l: 50 }, roses: [], flags: {}, mak: 3, makDeck: shuffle(D.MAK.slice()),
+      revealed: false, phase: 'idle', lusyaFound: 0, lusyaSeen: 0, snap: null, setName: null,
     };
   }
-  function newSeason() {
-    state = freshState(buildDeck(), false);
-    renderMeters(); renderRoses();
-    showScene(true);
+  function snapshot() {
+    return { epi: state.epi, m: { ...state.m }, roses: state.roses.slice(), flags: { ...state.flags }, mak: state.mak, lusyaFound: state.lusyaFound, lusyaSeen: state.lusyaSeen };
   }
-  function startPrologue() {
-    state = freshState(['hello'], true);
+  function restore(s) {
+    state = freshState();
+    Object.assign(state, { epi: s.epi, m: { ...s.m }, roses: s.roses.slice(), flags: { ...s.flags }, mak: s.mak, lusyaFound: s.lusyaFound | 0, lusyaSeen: s.lusyaSeen | 0 });
+  }
+  function newSeason() {
+    state = freshState();
+    delete saved.run; persist();
     renderMeters(); renderRoses();
-    showScene(true);
+    startEpisode(0);
+  }
+  function continueSeason() {
+    restore(saved.run);
+    renderMeters(); renderRoses();
+    startEpisode(state.epi);
+  }
+  function startEpisode(i) {
+    state.epi = i;
+    state.snap = snapshot();
+    saved.run = state.snap; persist();
+    const ep = EPS[i];
+    state.queue = [{ t: 'title', ep }, ...ep.steps, { t: 'end', ep }, ...(ep.after || []), { t: 'nextep' }];
+    renderTop();
+    next();
   }
 
   /* ---------- meters ---------- */
@@ -117,7 +117,13 @@
       if (state.revealed) d.classList.add(v > 0 ? 'up' : 'down');
     });
   }
-  const scaled = (fx) => Object.fromEntries(Object.entries(fx).map(([k, v]) => [k, Math.round(v * (k === 'v' && v > 0 ? 1.3 : 1.55))]));
+  const scaled = (fx) => Object.fromEntries(Object.entries(fx).map(([k, v]) => [k, Math.round(v * (k === 'v' && v > 0 ? 1.04 : 1.24))]));
+  function leaned(opt, side) {
+    const fx = { ...(opt.fx || {}) };
+    Object.entries(LEAN[side]).forEach(([k, d]) => { fx[k] = (fx[k] || 0) + d; if (!fx[k]) delete fx[k]; });
+    if (opt.rose && fx.h > 6) fx.h = 6;
+    return fx;
+  }
   function bump(fx) {
     const changed = {};
     K.forEach((k) => {
@@ -141,9 +147,8 @@
   }
 
   /* ---------- actors ---------- */
-  const actors = {}; // id -> { node, face, opts }
+  const actors = {};
   const SLOTS = { 1: [50], 2: [26, 74], 3: [19, 50, 81] };
-
   function actorNode(id, face, opts, x, extra = '') {
     const n = document.createElement('div');
     n.className = `actor a-${id} ${extra}`;
@@ -152,13 +157,13 @@
     n.innerHTML = `<div class="actor-body"><div class="breathe" style="animation-delay:${(-Math.random() * 3).toFixed(2)}s">${C.svg(id, face, opts)}</div></div>`;
     return n;
   }
-  function placeCast(cast, lusya) {
+  function placeCast(cast, lusya, quiet) {
     el.cast.innerHTML = '';
     Object.keys(actors).forEach((k) => delete actors[k]);
     const xs = SLOTS[cast.length] || SLOTS[3];
     el.cast.dataset.n = String(cast.length);
     cast.forEach(([id, face, opts = {}], i) => {
-      const n = actorNode(id, face, opts, xs[i], 'enter');
+      const n = actorNode(id, face, opts, xs[i], quiet ? '' : 'enter');
       n.style.setProperty('--d', `${i * 110}ms`);
       el.cast.appendChild(n);
       actors[id] = { node: n, face, opts: { ...opts } };
@@ -185,7 +190,7 @@
   function animate(id, anim) {
     const a = actors[id]; if (!a || !anim) return;
     const b = a.node.querySelector('.actor-body');
-    b.classList.remove('hop', 'shake', 'bounce', 'spin', 'nod', 'lean'); void b.offsetWidth;
+    b.classList.remove('hop', 'shake', 'bounce', 'spin', 'nod', 'lean', 'look'); void b.offsetWidth;
     if (anim === 'leave') { a.node.classList.add('leaving'); setTimeout(() => { a.node.remove(); delete actors[id]; }, 700); return; }
     if (anim !== 'cameo') b.classList.add(anim);
   }
@@ -203,26 +208,48 @@
       setTimeout(() => a.node.remove(), 420);
     });
   }
+  function placeLusyaCameo() {
+    const b = document.createElement('div');
+    b.className = 'actor lusya cameo-l';
+    b.innerHTML = `<div class="actor-body">${C.lusya(true)}</div>`;
+    el.cast.appendChild(b);
+    actors.lusya = { node: b, face: 'awake', opts: {}, cameo: true };
+  }
+  function findLusya() {
+    const b = $('lusya-btn');
+    if (!b || b.classList.contains('found')) return;
+    b.classList.add('found');
+    setFace('lusya', 'awake'); animate('lusya', 'hop'); burst('lusya', '❤️', 5);
+    state.lusyaFound++; saved.lusya++; persist();
+    if (state.m.n < 90) bump({ n: 3 });
+    tone('lusya');
+    toast('Люся нашлась · Нервы ↑');
+  }
 
-  /* ---------- bubbles & particles ---------- */
-  function say(id, text) {
+  /* ---------- bubbles, captions, particles ---------- */
+  function bubble(id, text, src) {
     el.bubbles.innerHTML = '';
     const a = actors[id]; if (!a || !text) return;
     const sw = el.scene.clientWidth; const sh = el.scene.clientHeight;
-    const n = a.node;
-    const cx = n.offsetLeft;
-    const headTop = n.offsetTop + n.offsetHeight * (id === 'lusya' ? 0.05 : 0.06);
+    const n = a.node; const cx = n.offsetLeft;
+    const headTop = n.offsetTop + n.offsetHeight * 0.06;
     const b = document.createElement('div');
-    b.className = `bubble b-${id}`;
-    b.innerHTML = `<b>${esc(NAMES[id] || '')}</b>${esc(text)}`;
+    b.className = `bubble b-${id}${src ? ' real' : ''}`;
+    b.innerHTML = `<b>${esc(NAMES[id] || '')}</b>${esc(text)}${src ? `<span class="src">📎 ${esc(src)}</span>` : ''}`;
     el.bubbles.appendChild(b);
     const bw = b.offsetWidth;
     const left = Math.max(8, Math.min(sw - bw - 8, cx - bw / 2));
     b.style.left = left + 'px';
-    b.style.bottom = Math.min(sh - b.offsetHeight - 40, sh - headTop + 8) + 'px';
+    b.style.bottom = Math.max(8, Math.min(sh - b.offsetHeight - 52, sh - headTop + 8)) + 'px';
     b.style.setProperty('--tail', Math.max(18, Math.min(bw - 18, cx - left)) + 'px');
     announce(`${NAMES[id] || ''}: ${text}`);
   }
+  function showCap(text) {
+    el.cap.innerHTML = `<span>${esc(text)}</span>`;
+    el.cap.classList.remove('show'); void el.cap.offsetWidth; el.cap.classList.add('show');
+    announce(text);
+  }
+  const hideCap = () => el.cap.classList.remove('show');
   function burst(id, emoji, count = 6) {
     const a = actors[id]; if (!a || !emoji) return;
     const n = a.node;
@@ -240,22 +267,27 @@
     }
   }
   function highlight(what) {
-    const t = { mak: el.makBtn, meters: el.meters, lusya: $('lusya-btn'), facts: el.factBtn }[what];
+    const t = { mak: el.makBtn, meters: el.meters, facts: el.factBtn, roses: el.roseChip }[what];
     if (!t) return;
     t.classList.remove('hl'); void t.offsetWidth; t.classList.add('hl');
     setTimeout(() => t.classList.remove('hl'), 2600);
   }
+  function setBackdrop(name) {
+    if (name.startsWith('svg/')) { el.bg.innerHTML = ''; el.bg.style.backgroundImage = `url('${artUrl(name)}')`; el.bg.classList.add('img'); }
+    else { el.bg.style.backgroundImage = ''; el.bg.classList.remove('img'); el.bg.innerHTML = SETS.SETS[name] || ''; }
+    state.setName = name;
+  }
 
-  /* ---------- top bar ---------- */
+  /* ---------- top bar & controls ---------- */
   function renderTop() {
-    const total = state.deck.length;
-    el.dots.innerHTML = state.prologue ? '<span class="pro">пролог</span>' : state.deck.map((_, i) =>
-      `<i class="${i < state.i ? 'done' : i === state.i ? 'now' : ''}${i === total - 1 ? ' fin' : ''}"></i>`).join('');
-    el.progress.textContent = state.prologue ? 'Пролог' : `Сцена ${Math.min(state.i + 1, total)} из ${total}`;
+    const total = EPS.length + 1;
+    const cur = state.phase === 'finale' || state.phase === 'final' ? EPS.length : state.epi;
+    el.dots.innerHTML = Array.from({ length: total }, (_, i) => `<i class="${i < cur ? 'done' : i === cur ? 'now' : ''}${i === total - 1 ? ' fin' : ''}"></i>`).join('');
+    const ep = EPS[state.epi];
+    el.progress.textContent = cur === EPS.length ? 'Финал' : `${ep.n}: ${ep.title}`;
+    el.ep.textContent = cur === EPS.length ? 'Финал' : `${ep.n} · ${ep.date}`;
     el.makCount.textContent = String(state.mak);
-    el.makBtn.disabled = !(state.mak > 0 && !state.revealed && state.phase === 'ask');
-    const sc = state.sc;
-    el.factBtn.disabled = !(sc && (sc.truth || sc.quote || sc.id === 'hello'));
+    el.makBtn.disabled = !(state.mak > 0 && !state.revealed && state.phase === 'choice');
   }
   function renderRoses(pulse) {
     el.roseCount.textContent = String(state.roses.length);
@@ -268,57 +300,157 @@
     el.roseChip.appendChild(r);
     setTimeout(() => r.remove(), 1000);
   }
+  function showNext(label = 'Дальше', primary) {
+    el.controls.innerHTML = `<button type="button" class="btn tap${primary ? ' last' : ''}" id="next-btn"><span>${esc(label)}</span><span class="tri" aria-hidden="true">▸</span></button>`;
+    $('next-btn').addEventListener('click', advance);
+  }
+  const clearControls = () => { el.controls.innerHTML = '<div class="ctl-gap" aria-hidden="true"></div>'; };
 
-  /* ---------- scene flow ---------- */
-  async function showScene(first) {
-    const id = state.deck[state.i];
-    if (!first) {
-      el.scene.classList.add('out');
-      await wait(330);
-    }
-    el.scene.classList.remove('out', 'in');
-    void el.scene.offsetWidth;
-    el.scene.classList.add('in');
-    el.bubbles.innerHTML = ''; el.fx.innerHTML = ''; el.stamp.className = 'stamp';
-    if (id === 'finale') return showFinale();
-    const sc = sceneData(id);
-    state.sc = sc; state.phase = 'ask'; state.revealed = false; state.bi = -1;
-    el.bg.style.backgroundImage = `url('${artUrl(sc.bg)}')`;
-    el.ep.textContent = sc.ep;
-    const lusya = sc.lusya || (!state.prologue && !['hello'].includes(id) && Math.random() < 0.22);
-    placeCast(sc.cast, lusya);
-    renderChoices();
-    renderTop();
-    previewDots(null);
-    await wait(520);
-    if (state.sc !== sc || state.phase !== 'ask') return;
-    const [who, text] = sc.ask;
-    animate(who, 'nod');
-    say(who, text);
-    tone('next');
-    if (!saved.handSeen) { el.hand.hidden = false; }
+  /* ---------- the step runner ---------- */
+  function next() {
+    if (!state || state.phase === 'end') return;
+    const st = state.queue.shift();
+    if (!st) return;
+    state.cur = st;
+    (RUN[st.t] || next)(st);
+  }
+  function waitTap(label, primary) { state.phase = 'tap'; showNext(label || 'Дальше', primary); }
+  function advance() {
+    if (!state) return;
+    if (state.phase === 'tap') { state.phase = 'busy'; tone('beat'); el.bubbles.innerHTML = ''; hideCap(); next(); }
+    else if (state.phase === 'kh' && state.khNext) { state.phase = 'busy'; tone('beat'); state.khNext(); }
   }
 
-  function lbl(o) { return o.flag === 'toy' && !state.roses.includes('maksim') ? 'Простить' : o.label; }
+  const RUN = {
+    title(st) {
+      const ep = st.ep;
+      state.phase = 'ov';
+      document.body.classList.remove('calm-meters');
+      el.bubbles.innerHTML = ''; hideCap(); el.game.hidden = true;
+      sceneTransition(() => { setBackdrop(ep.titleSet); placeCast(ep.titleCast, false); });
+      renderTop();
+      const cover = coverOf(ep);
+      el.scene.classList.add('titling');
+      el.ov.className = `ov thumb${ep.red ? ' red' : ''}`;
+      el.ov.innerHTML = `<div class="thumb-frame"><span class="tf-brand">GREY WIESE ${ep.flag || '🇫🇷'}</span>
+          <span class="tf-script">Сердце Ангела</span><h2 class="tf-title">${esc(ep.title)}</h2>${ep.sub ? `<span class="tf-sub">${esc(ep.sub)}</span>` : ''}
+          ${cover ? `<img class="tf-real" src="${cover}" alt="Настоящая обложка: ${esc(ep.title)}" hidden>` : ''}</div>
+        <div class="thumb-meta"><b>${esc(ep.n)}</b> · ${esc(ep.date)}${ep.len ? ` · ${esc(ep.len)}` : ''}</div>`;
+      el.ov.hidden = false;
+      el.controls.innerHTML = `<div class="choice-row">${cover ? '<button type="button" class="choice l" id="cover-btn"><span class="lbl">📎 Настоящая обложка</span></button>' : '<span></span>'}
+        <button type="button" class="choice r play" id="play-btn"><span class="lbl">Смотреть<span class="arr">▶</span></span></button></div>`;
+      if (cover) {
+        $('cover-btn').addEventListener('click', () => {
+          const img = el.ov.querySelector('.tf-real'); img.hidden = !img.hidden;
+          $('cover-btn').querySelector('.lbl').textContent = img.hidden ? '📎 Настоящая обложка' : '🎨 Наша версия';
+        });
+      }
+      $('play-btn').addEventListener('click', () => { el.ov.hidden = true; el.scene.classList.remove('titling'); tone('next'); next(); });
+      announce(`${ep.n}. ${ep.title}`);
+    },
+    set(st) {
+      state.phase = 'busy';
+      el.bubbles.innerHTML = ''; hideCap(); clearControls();
+      const change = st.set !== state.setName;
+      const go = () => { setBackdrop(st.set); placeCast(st.cast, st.lusya); };
+      if (change) sceneTransition(go); else go();
+      setTimeout(next, change ? 900 : 600);
+    },
+    cap(st) {
+      showCap(st.text);
+      if (st.hl) highlight(st.hl);
+      waitTap();
+    },
+    say(st) {
+      const { who } = st;
+      clearCameos(who);
+      let delay = 60;
+      if (!actors[who]) {
+        if (who === 'lusya') placeLusyaCameo(); else addCameo(who, st.face, st.opts);
+        delay = 300;
+      }
+      setFace(who, st.face, st.opts);
+      animate(who, st.anim);
+      setTimeout(() => bubble(who, st.text, st.real), delay);
+      if (st.part) setTimeout(() => burst(who, st.part), 120);
+      if (st.look) setTimeout(() => Object.entries(actors).forEach(([aid, a]) => { if (aid !== who) { const b = a.node.querySelector('.actor-body'); b.classList.remove('look'); void b.offsetWidth; b.classList.add('look'); } }), 250);
+      tone('beat');
+      waitTap();
+    },
+    kh(st) { runKh(st); },
+    still(st) {
+      state.phase = 'ov';
+      el.bubbles.innerHTML = ''; hideCap();
+      el.ov.className = 'ov still';
+      el.ov.innerHTML = `<figure class="polaroid"><img src="${artUrl(`eps/${st.img}.jpg`)}" alt=""><figcaption>${esc(st.text)}</figcaption><span class="pin">📎 кадр из серии</span></figure>`;
+      el.ov.hidden = false;
+      tone('next');
+      const close = () => { if (state.phase !== 'ov') return; state.phase = 'busy'; el.ov.hidden = true; el.ov.onclick = null; next(); };
+      showNext('Обратно в серию');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', close);
+      el.ov.onclick = close;
+    },
+    profile(st) {
+      state.phase = 'ov';
+      el.bubbles.innerHTML = ''; hideCap();
+      el.ov.className = 'ov dossier';
+      el.ov.innerHTML = `<article class="dossier-card"><div class="d-top"><div class="d-ava">${C.svg(st.who, 'happy', {})}</div>
+          <div><span class="d-kicker">досье кандидата</span><h3>${esc(st.name)}</h3><span class="d-age">${esc(st.age)}</span></div>
+          ${st.still ? `<img class="d-real" src="${artUrl(`eps/${st.still}.jpg`)}" alt="Кадр из серии">` : ''}</div>
+        <ul>${st.rows.map(([i, t], k) => `<li style="--k:${k}"><span>${i}</span>${esc(t)}</li>`).join('')}</ul>
+        <p class="d-src">📎 ${esc(st.src)}</p></article>`;
+      el.ov.hidden = false;
+      tone('mak');
+      showNext('Понятно');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', () => { el.ov.hidden = true; state.phase = 'busy'; next(); });
+      const img = el.ov.querySelector('.d-real');
+      if (img) img.addEventListener('click', (e) => { e.stopPropagation(); img.classList.toggle('big'); });
+    },
+    choice(st) {
+      state.phase = 'choice'; state.revealed = false;
+      if (!actors[st.who]) addCameo(st.who, 'neutral', {});
+      animate(st.who, 'nod');
+      bubble(st.who, st.ask);
+      renderChoices();
+      renderTop();
+      if (!saved.handSeen) el.hand.hidden = false;
+    },
+    check() { const col = collapsed(); if (col) finish(col, true); else next(); },
+    game(st) { state.phase = 'game'; el.bubbles.innerHTML = ''; hideCap(); clearControls(); GAMES[st.kind](st, () => { el.game.hidden = true; el.game.innerHTML = ''; state.phase = 'busy'; next(); }); },
+    tg(st) { runTg(st); },
+    end(st) { runEnd(st.ep); },
+    nextep() { if (state.epi + 1 < EPS.length) startEpisode(state.epi + 1); else showFinale(); },
+    finish(st) { finish(st.id); },
+  };
+
+  function sceneTransition(fn) {
+    el.scene.classList.remove('out', 'in');
+    el.scene.classList.add('out');
+    setTimeout(() => { fn(); el.scene.classList.remove('out'); void el.scene.offsetWidth; el.scene.classList.add('in'); }, 320);
+  }
+
+  /* ---------- choices & swipe ---------- */
+  function lbl(o) { return o.flag === 'toy' && !state.roses.includes('maksim') ? 'Простить' : o.drop && !state.roses.includes(o.drop) ? 'Выгнать' : o.label; }
   function peek(fx) {
     if (!state.revealed) return '';
     return '<span class="peek">' + K.filter((k) => fx[k]).map((k) => `<span class="${fx[k] > 0 ? 'up' : 'down'}">${ico(k)}${fx[k] > 0 ? '↑' : '↓'}</span>`).join('') + '</span>';
   }
   function renderChoices() {
-    const sc = state.sc;
+    const st = state.cur;
     const tag = (o) => (o.rose ? '<span class="tag">🌹</span>' : o.drop && state.roses.includes(o.drop) ? '<span class="tag warn">−🌹</span>' : '');
     el.controls.innerHTML = `<div class="choice-row">
-      <button type="button" class="choice l" id="ch-l"><span class="lbl"><span class="arr" aria-hidden="true">←</span>${esc(lbl(sc.left))}${tag(sc.left)}</span>${peek(sc.left.fx)}</button>
-      <button type="button" class="choice r" id="ch-r"><span class="lbl">${tag(sc.right)}${esc(lbl(sc.right))}<span class="arr" aria-hidden="true">→</span></span>${peek(sc.right.fx)}</button>
+      <button type="button" class="choice l" id="ch-l"><span class="lbl"><span class="arr" aria-hidden="true">←</span>${esc(lbl(st.left))}${tag(st.left)}</span>${peek(leaned(st.left, 'left'))}</button>
+      <button type="button" class="choice r" id="ch-r"><span class="lbl">${tag(st.right)}${esc(lbl(st.right))}<span class="arr" aria-hidden="true">→</span></span>${peek(leaned(st.right, 'right'))}</button>
     </div>`;
     $('ch-l').addEventListener('click', () => choose('left'));
     $('ch-r').addEventListener('click', () => choose('right'));
   }
-
-  async function choose(side) {
-    if (state.phase !== 'ask') return;
-    const sc = state.sc; const opt = sc[side];
-    state.phase = 'beats'; state.opt = opt;
+  function choose(side) {
+    if (state.phase !== 'choice') return;
+    const st = state.cur; const opt = st[side];
+    state.phase = 'busy';
     saved.handSeen = true; persist();
     el.hand.hidden = true;
     el.swipe.style.opacity = '0';
@@ -327,67 +459,157 @@
     el.bubbles.innerHTML = '';
     previewDots(null);
     tone('swipe');
-    // stamp the decision
     el.stamp.textContent = lbl(opt) + (opt.rose ? ' 🌹' : '');
     el.stamp.className = `stamp ${side}`; void el.stamp.offsetWidth; el.stamp.classList.add('show');
-    // consequences
-    bump(scaled(opt.fx));
+    bump(scaled(leaned(opt, side)));
     if (opt.rose && !state.roses.includes(opt.rose)) { state.roses.push(opt.rose); flyRose(); setTimeout(() => renderRoses(true), 650); tone('rose'); }
     if (opt.drop && state.roses.includes(opt.drop)) { state.roses = state.roses.filter((r) => r !== opt.drop); renderRoses(true); }
     if (opt.flag) state.flags[opt.flag] = true;
-    state.beats = opt.beats;
-    renderTop();
-    el.controls.innerHTML = `<button type="button" class="btn tap" id="next-btn"><span>Дальше</span><span class="tri" aria-hidden="true">▸</span></button>`;
-    $('next-btn').addEventListener('click', advance);
-    await wait(560);
-    playBeat(0);
+    state.revealed = false;
+    clearControls(); renderTop();
+    state.queue.unshift(...(opt.then || []), { t: 'check' });
+    setTimeout(next, 700);
+  }
+  (function setupSwipe() {
+    let id = null; let x0 = 0; let y0 = 0; let dx = 0; let drag = false; let vert = false; let prevFace = null;
+    const TH = 80;
+    el.scene.addEventListener('pointerdown', (e) => {
+      if (!state || e.target.closest('#lusya-btn') || e.target.closest('.game') || e.target.closest('.ov')) return;
+      if (state.phase === 'tap' || state.phase === 'kh') { advance(); return; }
+      if (state.phase !== 'choice' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; vert = false;
+    });
+    el.scene.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== id || vert || state.phase !== 'choice') return;
+      const ddx = e.clientX - x0; const ddy = e.clientY - y0;
+      if (!drag) {
+        if (Math.abs(ddy) > 12 && Math.abs(ddy) > Math.abs(ddx)) { vert = true; id = null; return; }
+        if (Math.abs(ddx) < 10) return;
+        drag = true; el.hand.hidden = true;
+        el.scene.classList.add('dragging');
+        try { el.scene.setPointerCapture(id); } catch { /* synthetic */ }
+        prevFace = actors.igor ? actors.igor.face : null;
+      }
+      dx = ddx;
+      el.scene.style.transform = `translateX(${dx * 0.35}px) rotate(${Math.max(-5, Math.min(5, dx * 0.025))}deg)`;
+      const side = dx < 0 ? 'left' : 'right';
+      const o = state.cur[side];
+      el.swipe.textContent = lbl(o) + (o.rose ? ' 🌹' : '');
+      el.swipe.className = 'swipe-label ' + side;
+      el.swipe.style.opacity = String(Math.min(1, Math.abs(dx) / (TH * 0.8)));
+      if (actors.igor && Math.abs(dx) > 30 && o.face && actors.igor.face !== o.face) setFace('igor', o.face);
+      previewDots(Math.abs(dx) > 24 ? leaned(o, side) : null);
+    });
+    function end(e) {
+      if (e.pointerId !== id) return;
+      id = null;
+      if (!drag) return;
+      drag = false;
+      el.scene.classList.remove('dragging');
+      if (Math.abs(dx) >= TH) { choose(dx < 0 ? 'left' : 'right'); return; }
+      el.scene.style.transform = '';
+      el.swipe.style.opacity = '0';
+      if (prevFace && actors.igor) setFace('igor', prevFace);
+      previewDots(null);
+    }
+    el.scene.addEventListener('pointerup', end);
+    el.scene.addEventListener('pointercancel', end);
+  })();
+
+  /* ---------- Холоденко смотрит выпуск ---------- */
+  async function runKh(st) {
+    const room = SETS.ROOMS[st.room];
+    state.phase = 'busy';
+    el.bubbles.innerHTML = ''; hideCap(); clearControls();
+    el.roomBg.innerHTML = room.svg;
+    el.roomActor.style.left = room.x + '%';
+    const draw = (face) => { el.roomActor.innerHTML = `<div class="actor-body">${C.svg('kholodenko', face, { outfit: room.outfit })}</div>`; };
+    draw('neutral');
+    el.roomBubble.className = 'room-bubble';
+    el.room.hidden = false; void el.room.offsetWidth; el.room.classList.add('on');
+    const W = el.stage.clientWidth; const H = el.stage.clientHeight;
+    const s = room.screen.w / 100;
+    el.scene.classList.add('tv');
+    el.scene.style.transformOrigin = '0 0';
+    el.scene.style.transform = `translate(${(W * room.screen.x) / 100}px, ${(H * room.screen.y) / 100}px) scale(${s})`;
+    tone('mak');
+    await wait(800);
+    let i = 0;
+    const show = () => {
+      const [face, text, src] = st.lines[i];
+      draw(face);
+      const body = el.roomActor.querySelector('.actor-body'); body.classList.remove('hop', 'nod'); void body.offsetWidth; body.classList.add(i % 2 ? 'nod' : 'hop');
+      el.roomBubble.innerHTML = `<b>Наталья Холоденко</b>${esc(text)}${src ? `<span class="src">📎 ${esc(src)}</span>` : ''}`;
+      el.roomBubble.className = 'room-bubble'; void el.roomBubble.offsetWidth; el.roomBubble.classList.add('show');
+      announce(`Холоденко: ${text}`);
+      state.phase = 'kh';
+      showNext(i === st.lines.length - 1 ? 'Обратно в серию' : 'Дальше');
+    };
+    state.khNext = async () => {
+      i++;
+      if (i < st.lines.length) { show(); return; }
+      state.khNext = null;
+      el.roomBubble.classList.remove('show');
+      clearControls();
+      el.scene.style.transform = '';
+      el.room.classList.remove('on');
+      await wait(720);
+      el.room.hidden = true;
+      el.scene.classList.remove('tv');
+      el.scene.style.transformOrigin = '';
+      next();
+    };
+    show();
   }
 
-  function playBeat(i) {
-    state.bi = i;
-    const b = state.beats[i]; if (!b) return;
-    const [who, face, anim, text, part, hl, opts] = b;
-    clearCameos(who);
-    if (!actors[who]) {
-      if (who === 'lusya') { placeLusyaCameo(); } else addCameo(who, face, opts);
-    }
-    setFace(who, who === 'lusya' ? face || 'awake' : face, opts);
-    animate(who, anim);
-    setTimeout(() => say(who, text), anim === 'cameo' || !actors[who] ? 260 : 60);
-    if (part) setTimeout(() => burst(who, part), 120);
-    if (hl) highlight(hl);
-    if (opts && opts.look) {
-      setTimeout(() => Object.entries(actors).forEach(([aid, a]) => {
-        if (aid === who) return;
-        const body = a.node.querySelector('.actor-body');
-        body.classList.remove('look'); void body.offsetWidth; body.classList.add('look');
-      }), 250);
-    }
-    tone('beat');
-    const last = i === state.beats.length - 1;
-    const nb = $('next-btn');
-    if (nb) {
-      nb.querySelector('span').textContent = last ? (state.prologue ? 'Начать сезон' : state.phase === 'final' ? 'Концовка' : collapsed() ? 'Чем кончится…' : 'Следующая сцена') : 'Дальше';
-      nb.classList.toggle('last', last);
-    }
-  }
-  function placeLusyaCameo() {
-    const b = document.createElement('div');
-    b.className = 'actor lusya cameo-l';
-    b.innerHTML = `<div class="actor-body">${C.lusya(true)}</div>`;
-    el.cast.appendChild(b);
-    actors.lusya = { node: b, face: 'awake', opts: {}, cameo: true };
+  /* ---------- Telegram «Синяк тут» ---------- */
+  function runTg(st) {
+    state.phase = 'ov';
+    el.bubbles.innerHTML = ''; hideCap();
+    el.ov.className = 'ov tg';
+    el.ov.innerHTML = `<div class="tg-phone"><div class="tg-head"><span class="tg-ava">С</span><div><b>Синяк тут</b><small>канал · ${esc(st.date)}</small></div></div>
+      <div class="tg-post">${esc(st.text).replace(/\n/g, '<br>')}<span class="tg-meta">📎 ${esc(st.src)}</span></div>
+      <div class="tg-reply" id="tg-reply" hidden></div></div>`;
+    el.ov.hidden = false;
+    tone('next');
+    el.controls.innerHTML = `<div class="choice-row"><button type="button" class="choice l" id="tg-l"><span class="lbl">${esc(st.left.label)}</span></button>
+      <button type="button" class="choice r" id="tg-r"><span class="lbl">${esc(st.right.label)}</span></button></div>`;
+    const pick = (side) => {
+      const o = st[side];
+      bump(scaled(o.fx));
+      const r = $('tg-reply'); r.hidden = false;
+      r.innerHTML = `<span class="tg-net">${C.svg('net', 'happy')}</span><div><b>Комменты</b>${esc(o.reply)}</div>`;
+      tone('beat');
+      showNext('Дальше');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', () => { el.ov.hidden = true; state.phase = 'busy'; state.queue.unshift({ t: 'check' }); next(); });
+    };
+    $('tg-l').addEventListener('click', () => pick('left'));
+    $('tg-r').addEventListener('click', () => pick('right'));
   }
 
-  function advance() {
-    if (state.phase !== 'beats' && state.phase !== 'final') return;
-    if (state.bi < state.beats.length - 1) return playBeat(state.bi + 1);
-    if (state.phase === 'final') return finish(state.finalId);
-    if (state.prologue) { saved.prologueDone = true; persist(); return newSeason(); }
-    const col = collapsed();
-    if (col) return finish(col);
-    state.i++;
-    showScene(false);
+  /* ---------- end of episode: «как было на самом деле» ---------- */
+  function runEnd(ep) {
+    state.phase = 'ov';
+    el.bubbles.innerHTML = ''; hideCap();
+    const cover = coverOf(ep);
+    const last = state.epi === EPS.length - 1;
+    el.ov.className = 'ov endcard';
+    el.ov.innerHTML = `<article class="ec"><p class="ec-kicker">📎 как было на самом деле</p>
+      ${cover ? `<img class="ec-cover" src="${cover}" alt="Обложка: ${esc(ep.title)}">` : `<div class="ec-cover svg" style="background-image:url('${artUrl(ep.titleSet)}')"></div>`}
+      <h3>${esc(ep.n)}: «${esc(ep.title)}»</h3>
+      <p class="ec-meta">${esc(ep.date)} 2026 · ${esc(ep.len)} · 👁 ${esc(ep.views)}</p>
+      <p class="ec-fact">${esc(ep.fact)}</p>
+      ${ep.quote ? `<div class="real"><q>${esc(ep.quote.t)}</q><span class="src">${esc(ep.quote.by)} · ${esc(ep.quote.src)}</span></div>` : ''}
+      ${ep.noCover ? '' : ['1', '2', '3'].map((n) => `<img class="ec-frame" src="${artUrl(`eps/${ep.cover || ep.key}-${n}.jpg`)}" alt="" onerror="this.remove()">`).join('')}
+    </article>`;
+    el.ov.hidden = false;
+    el.ov.scrollTop = 0;
+    tone('win');
+    saved.run = { ...snapshot(), epi: state.epi + 1 }; persist();
+    showNext(last ? 'К финальной розе 🌹' : 'Следующая серия', true);
+    $('next-btn').replaceWith($('next-btn').cloneNode(true));
+    $('next-btn').addEventListener('click', () => { el.ov.hidden = true; state.phase = 'busy'; next(); });
   }
 
   /* ---------- finale ---------- */
@@ -401,93 +623,55 @@
   function resolveFinal(id) {
     if (!D.SUITORS[id]) return id;
     const h = state.m.h;
-    if (id === 'maksim') return h < 60 ? 'toy' : 'maksim';
+    if (id === 'maksim') return h < 60 || state.flags.toy ? 'toy' : 'maksim';
     return h < 40 ? 'noshow' : id;
   }
   function showFinale() {
-    state.phase = 'finale'; state.sc = { id: 'finale', ep: 'Финал' };
+    state.phase = 'finale';
+    state.epi = EPS.length - 1;
     document.body.classList.add('calm-meters');
-    el.bg.style.backgroundImage = `url('${artUrl('svg/rose-final.svg')}')`;
-    el.ep.textContent = 'Финал';
-    placeCast([['igor', 'neutral'], ['sergei', 'smug', { acc: ['rose'] }]], true);
+    sceneTransition(() => {
+      setBackdrop('svg/rose-final.svg');
+      placeCast([['igor', 'neutral'], ['sergei', 'smug', { acc: ['rose'] }]], true);
+    });
     renderTop();
+    el.ep.textContent = 'Финал';
     el.controls.innerHTML = '<div class="rose-grid">' + finaleOptions().map((o) =>
       `<button type="button" class="rose-opt" data-final="${o.id}"><span class="rose-ico">${o.icon}</span>${esc(o.name)}</button>`).join('') + '</div>';
     el.controls.querySelectorAll('[data-final]').forEach((b) => b.addEventListener('click', () => pickFinal(b.dataset.final)));
-    setTimeout(() => { animate('sergei', 'nod'); say('sergei', 'Кому последняя роза?'); }, 520);
+    setTimeout(() => { animate('sergei', 'nod'); bubble('sergei', 'Кому последняя роза?'); }, 900);
   }
   function pickFinal(id) {
     if (state.phase !== 'finale') return;
     const res = resolveFinal(id);
-    state.finalId = res; state.phase = 'final';
+    const s = (who, face, anim, text, part, opts) => ({ t: 'say', who, face, anim, text, part, opts });
     const script = {
-      toy: [['maksim', 'smug', 'cameo', 'Мне бывшая пишет…', '📱'], ['igor', 'cry', 'shake', 'Опять?!', '💔']],
-      noshow: [['sergei', 'sad', 'nod', 'Он… не пришёл.'], ['igor', 'sad', 'lean', 'Ну и ладно.', '💧']],
-      sergei: [['sergei', 'love', 'hop', 'Мне?!', '🤍'], ['lusya', 'awake', 'hop', 'Гав!', '❤️']],
-      self: [['igor', 'love', 'spin', 'Себе! К Birkin!', '👜', '', { acc: ['birkin', 'rose'] }]],
-      reboot: [['igor', 'smug', 'nod', 'Перезапуск, девочки!', '🔁'], ['ioann', 'shock', 'cameo', 'Опять почта…', '📨']],
-    }[res] || [[id, 'love', 'cameo', 'Да! Да! Да!', '❤️'], ['igor', 'love', 'hop', 'Девочки, я плачу!', '💍']];
-    state.beats = script;
+      toy: [s('maksim', 'smug', 'cameo', 'Мне бывшая пишет…', '📱'), s('igor', 'cry', 'shake', 'Опять?!', '💔')],
+      noshow: [s('sergei', 'sad', 'nod', 'Он… не пришёл.'), s('igor', 'sad', 'lean', 'Ну и ладно.', '💧')],
+      sergei: [s('sergei', 'love', 'hop', 'Мне?!', '🤍'), s('lusya', 'awake', 'hop', 'Гав!', '❤️')],
+      self: [s('igor', 'love', 'spin', 'Себе! К Birkin!', '👜', { acc: ['birkin', 'rose'] })],
+      reboot: [s('igor', 'smug', 'nod', 'Мы перезагружаем его!', '🔁'), s('ioann', 'shock', 'cameo', 'Опять почта…', '📨')],
+      oleg: [s('oleg', 'love', 'cameo', 'Я забираю тебя на ужин!', '❤️'), s('igor', 'love', 'hop', 'Белый лабрадор, ты свидетель!', '🐶')],
+      nikita: [s('nikita', 'love', 'cameo', 'Без «бы». Приглашаю.', '❤️'), s('sergei', 'happy', 'hop', 'Где тут загс?!', '💍')],
+    }[res] || [s(id, 'love', 'cameo', 'Да! Да! Да!', '❤️'), s('igor', 'love', 'hop', 'Девочки, я плачу!', '💍')];
     tone('rose');
-    el.controls.innerHTML = '<button type="button" class="btn tap" id="next-btn"><span>Дальше</span><span class="tri" aria-hidden="true">▸</span></button>';
-    $('next-btn').addEventListener('click', advance);
-    playBeat(0);
+    state.phase = 'busy';
+    clearControls();
+    state.queue = [...script, { t: 'finish', id: res }];
+    next();
   }
-
-  /* ---------- Люся ---------- */
-  function findLusya() {
-    const b = $('lusya-btn');
-    if (!b || b.classList.contains('found')) return;
-    b.classList.add('found');
-    setFace('lusya', 'awake');
-    animate('lusya', 'hop');
-    burst('lusya', '❤️', 5);
-    state.lusyaFound++;
-    if (!state.prologue) { saved.lusya++; persist(); }
-    if (state.m.n < 90 && (state.phase === 'ask' || state.phase === 'beats')) bump({ n: 3 });
-    tone('lusya');
-    toast('Люся нашлась · Нервы ↑');
-  }
-
-  /* ---------- Холоденко's cards ---------- */
-  function useMak() {
-    if (!state.mak || state.revealed || state.phase !== 'ask') return;
-    state.mak--; state.revealed = true;
-    const card = state.makDeck.pop();
-    el.makPic.innerHTML = D.MAK_PICS[card.pic];
-    el.makQ.textContent = card.q;
-    el.mak.hidden = false;
-    tone('mak');
-    renderChoices(); renderTop();
-    $('mak-close').focus();
-  }
-  $('mak-close').addEventListener('click', () => { el.mak.hidden = true; });
-  el.makBtn.addEventListener('click', useMak);
-
-  /* ---------- 📎 facts ---------- */
-  const quoteBox = (q) => `<div class="real"><q>${esc(q.t)}</q><span class="src">${esc(q.by)} · ${esc(q.src)}</span></div>`;
-  function openFacts() {
-    const sc = state && state.sc; if (!sc) return;
-    $('facts-ep').textContent = sc.ep || '';
-    $('facts-body').innerHTML = sc.id === 'hello'
-      ? '<p>В каждой сцене здесь лежит то, что было в шоу на самом деле: факты, даты и настоящие цитаты.</p>'
-      : (sc.quote ? quoteBox(sc.quote) : '') + (sc.truth ? `<p>${esc(sc.truth)}</p>` : '');
-    el.facts.hidden = false;
-    $('facts-close').focus();
-  }
-  el.factBtn.addEventListener('click', openFacts);
-  $('facts-close').addEventListener('click', () => { el.facts.hidden = true; });
 
   /* ---------- endings ---------- */
-  function finish(id) {
+  function finish(id, early) {
     state.phase = 'end';
     const e = D.ENDINGS[id];
     const isNew = !saved.endings.includes(id);
     if (isNew) saved.endings.push(id);
+    if (!early) delete saved.run;
     persist();
     state.endingId = id;
     tone(/\d/.test(id) || id === 'toy' || id === 'noshow' ? 'fail' : 'win');
-    const ec = ST.ENDING_CAST[id] || [['igor', 'neutral'], ['sergei', 'neutral']];
+    const ec = SE.ENDING_CAST[id] || [['igor', 'neutral'], ['sergei', 'neutral']];
     const part = typeof ec[ec.length - 1] === 'string' ? ec[ec.length - 1] : '';
     const cast = ec.filter((x) => Array.isArray(x));
     const xs = SLOTS[cast.length];
@@ -498,11 +682,12 @@
     $('end-kicker').textContent = e.kind + (isNew ? ' · новая!' : '');
     $('end-title').textContent = e.title;
     $('end-story').textContent = e.story;
-    $('end-bubbles').innerHTML = `<div class="end-kh"><span class="mini-ava">${C.svg('kholodenko', 'smug')}</span><div class="kh-bubble"><b>Холоденко</b>${esc(e.kh)}</div></div>` + quoteBox(e.quote);
-    const total = state.deck.length - 1;
-    const played = Math.min(state.i + 1, total);
+    $('end-bubbles').innerHTML = `<div class="end-kh"><span class="mini-ava">${C.svg('kholodenko', 'smug', { outfit: 'salon' })}</span><div class="kh-bubble"><b>Холоденко</b>${esc(e.kh)}</div></div>` +
+      `<div class="real"><q>${esc(e.quote.t)}</q><span class="src">${esc(e.quote.by)} · ${esc(e.quote.src)}</span></div>`;
     const stat = (v, l) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
-    $('end-stats').innerHTML = stat(`${played}/${total}`, 'сцен') + stat(String(state.roses.length), plural(state.roses.length, 'роза', 'розы', 'роз')) + stat(`${saved.endings.length}/${D.ENDING_ORDER.length}`, 'концовок');
+    $('end-stats').innerHTML = stat(`${Math.min(state.epi + 1, EPS.length)}/${EPS.length}`, 'серий') + stat(String(state.roses.length), plural(state.roses.length, 'роза', 'розы', 'роз')) + stat(`${saved.endings.length}/${D.ENDING_ORDER.length}`, 'концовок');
+    const replay = $('replay-btn');
+    replay.hidden = !(early && state.snap);
     el.ending.hidden = false;
     el.ending.querySelector('.sheet').scrollTop = 0;
     $('copy-status').textContent = '';
@@ -522,59 +707,281 @@
     $('coll-close').focus();
   }
 
-  /* ---------- swipe the stage ---------- */
-  (function setupSwipe() {
-    let id = null; let x0 = 0; let y0 = 0; let dx = 0; let drag = false; let vert = false; let prevFace = null;
-    const TH = 80;
-    el.scene.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('#lusya-btn')) return;
-      if (state && (state.phase === 'beats' || state.phase === 'final')) { advance(); return; }
-      if (!state || state.phase !== 'ask' || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; dx = 0; drag = false; vert = false;
-    });
-    el.scene.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== id || vert || state.phase !== 'ask') return;
-      const ddx = e.clientX - x0; const ddy = e.clientY - y0;
-      if (!drag) {
-        if (Math.abs(ddy) > 12 && Math.abs(ddy) > Math.abs(ddx)) { vert = true; id = null; return; }
-        if (Math.abs(ddx) < 10) return;
-        drag = true; el.hand.hidden = true;
-        el.scene.classList.add('dragging');
-        try { el.scene.setPointerCapture(id); } catch { /* synthetic */ }
-        prevFace = actors.igor ? actors.igor.face : null;
-      }
-      dx = ddx;
-      el.scene.style.transform = `translateX(${dx * 0.35}px) rotate(${Math.max(-5, Math.min(5, dx * 0.025))}deg)`;
-      const side = dx < 0 ? 'left' : 'right';
-      const o = state.sc[side];
-      el.swipe.textContent = lbl(o) + (o.rose ? ' 🌹' : '');
-      el.swipe.className = 'swipe-label ' + side;
-      el.swipe.style.opacity = String(Math.min(1, Math.abs(dx) / (TH * 0.8)));
-      if (actors.igor && Math.abs(dx) > 30 && o.face && actors.igor.face !== o.face) setFace('igor', o.face);
-      previewDots(Math.abs(dx) > 24 ? o.fx : null);
-    });
-    function end(e) {
-      if (e.pointerId !== id) return;
-      id = null;
-      if (!drag) return;
-      drag = false;
-      el.scene.classList.remove('dragging');
-      if (Math.abs(dx) >= TH) { choose(dx < 0 ? 'left' : 'right'); return; }
-      el.scene.style.transform = '';
-      el.swipe.style.opacity = '0';
-      if (prevFace && actors.igor) setFace('igor', prevFace);
-      previewDots(null);
-    }
-    el.scene.addEventListener('pointerup', end);
-    el.scene.addEventListener('pointercancel', end);
-  })();
+  /* ---------- Холоденко: метафорические карты (подсказка) ---------- */
+  function useMak() {
+    if (!state.mak || state.revealed || state.phase !== 'choice') return;
+    state.mak--; state.revealed = true;
+    const card = state.makDeck.pop();
+    el.makPic.innerHTML = D.MAK_PICS[card.pic];
+    el.makQ.textContent = card.q;
+    el.mak.hidden = false;
+    tone('mak');
+    renderChoices(); renderTop();
+    $('mak-close').focus();
+  }
+  $('mak-close').addEventListener('click', () => { el.mak.hidden = true; });
+  el.makBtn.addEventListener('click', useMak);
+
+  /* ---------- 📎 facts of the current episode ---------- */
+  function openFacts() {
+    if (!state) return;
+    const ep = EPS[state.epi];
+    $('facts-ep').textContent = `${ep.n} · ${ep.date}`;
+    const cover = coverOf(ep);
+    $('facts-body').innerHTML = (cover ? `<img class="facts-cover" src="${cover}" alt="">` : '') +
+      (ep.quote ? `<div class="real"><q>${esc(ep.quote.t)}</q><span class="src">${esc(ep.quote.by)} · ${esc(ep.quote.src)}</span></div>` : '') + `<p>${esc(ep.fact)}</p>`;
+    el.facts.hidden = false;
+    $('facts-close').focus();
+  }
+  el.factBtn.addEventListener('click', openFacts);
+  $('facts-close').addEventListener('click', () => { el.facts.hidden = true; });
+
+  /* =================== mini-games =================== */
+  const GAMES = {
+    /* «Тысяча анкет»: свайпай анкеты, в конце — «Вот же он!» */
+    pile(st, done) {
+      const cards = shuffle(SE.PILE.slice()).slice(0, 6).concat([SE.PILE_STAR]);
+      let i = 0; let yes = 0;
+      el.game.className = 'game pile'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>📨 Анкет: <b id="pile-left">1000+</b></span><span>в папку: <b id="pile-yes">0</b></span></div>
+        <div class="pile-stack" id="pile-stack"></div><div class="g-say" id="g-say"><span class="g-ava">${C.svg('igor', 'smug', { outfit: 'feathers' })}</span><p>Свайпни: вправо — в папку, влево — мимо.</p></div>`;
+      el.controls.innerHTML = `<div class="choice-row"><button type="button" class="choice l" id="pl-n"><span class="lbl"><span class="arr">←</span>Мимо</span></button><button type="button" class="choice r" id="pl-y"><span class="lbl">В папку 📁<span class="arr">→</span></span></button></div>`;
+      const stack = $('pile-stack');
+      const say = (face, text, real) => { $('g-say').innerHTML = `<span class="g-ava">${C.svg('igor', face, { outfit: 'feathers' })}</span><p>${esc(text)}${real ? `<small>📎 ${esc(real)}</small>` : ''}</p>`; };
+      const render = () => {
+        const c = cards[i];
+        stack.innerHTML = `<div class="app-card${c === SE.PILE_STAR ? ' star' : ''}" id="app-card"><div class="ac-photo" style="background:linear-gradient(${c.look[1]}33, ${c.look[1]}66)"><span class="ac-ava">${C.svg('anon', 'happy', { outfit: c.look.join('|') })}</span><span class="ac-icon">${c.icon}</span></div>
+          <div class="ac-body"><b>${esc(c.name)}</b><small>📍 ${esc(c.city)}</small><p>«${esc(c.about.replace(/^«|»$/g, ''))}»</p></div></div>` + (i < cards.length - 1 ? '<div class="app-card ghost"></div><div class="app-card ghost g2"></div>' : '');
+        dragCard($('app-card'), (side) => pick(side));
+      };
+      const pick = (side) => {
+        const c = cards[i]; const card = $('app-card');
+        if (!card || card.dataset.gone) return;
+        card.dataset.gone = '1';
+        card.classList.add(side === 'right' ? 'fly-r' : 'fly-l');
+        if (side === 'right') yes++;
+        $('pile-yes').textContent = String(yes);
+        $('pile-left').textContent = `${1000 - (i + 1) * 3}+`;
+        say(c.igor[0], c.igor[1], c.real);
+        tone(c === SE.PILE_STAR ? 'rose' : 'swipe');
+        i++;
+        setTimeout(() => {
+          if (i < cards.length) { render(); return; }
+          stack.innerHTML = '<div class="pile-done">ВОТ ЖЕ ОН!</div>';
+          bump({ h: Math.min(8, yes * 2) });
+          showNext('Дальше');
+          $('next-btn').replaceWith($('next-btn').cloneNode(true));
+          $('next-btn').addEventListener('click', done);
+        }, 420);
+      };
+      $('pl-n').addEventListener('click', () => pick('left'));
+      $('pl-y').addEventListener('click', () => pick('right'));
+      render();
+    },
+
+    /* Астролог: выбери кандидата по дате рождения */
+    zodiac(st, done) {
+      const opts = [['Май', '♉', 'love', 'Майский! Идеально!'], ['Июнь', '♊', 'sad', 'Июньский… к сожалению.'], ['Октябрь', '♎', 'eyeroll', 'Весы. Будет думать до финала.']];
+      el.game.className = 'game zodiac'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>⭐ Выбери кандидата по звёздам</span></div><div class="z-row">${opts.map(([m, s], k) =>
+        `<button type="button" class="z-card" data-k="${k}"><span class="z-ava">${C.svg('anon', 'happy', { outfit: ['#3A2620|#8DB6D9', '#B08A62|#C2343F', '#141214|#4E8A55'][k] })}</span><span class="z-sign">${s}</span><b>${m}</b></button>`).join('')}</div>
+        <div class="g-say" id="g-say"><span class="g-ava">${C.svg('astro', 'smug', { outfit: 'blue' })}</span><p>У меня всё по натальной карте.</p></div>`;
+      el.game.querySelectorAll('.z-card').forEach((b) => b.addEventListener('click', () => {
+        if (el.game.dataset.done) return;
+        el.game.dataset.done = '1';
+        const [, , face, text] = opts[+b.dataset.k];
+        b.classList.add('picked');
+        $('g-say').innerHTML = `<span class="g-ava">${C.svg('astro', face, { outfit: 'blue' })}</span><p>${esc(text)}</p>`;
+        state.flags.zodiac = +b.dataset.k;
+        tone(face === 'love' ? 'rose' : 'beat');
+        showNext('Дальше');
+        $('next-btn').replaceWith($('next-btn').cloneNode(true));
+        $('next-btn').addEventListener('click', () => { delete el.game.dataset.done; done(); });
+      }));
+    },
+
+    /* Экстренный выпуск: переписка бывшей */
+    chat(st, done) {
+      const msgs = [
+        { t: 'Привет. Я бывшая одного из ваших участников.' },
+        { t: 'Смотри, что он мне пишет. Сразу после свидания с тобой 👇' },
+        { img: true },
+        { t: 'Предлагает «виртуальные делишки 18+».' },
+        { me: true, t: '…' },
+      ];
+      let i = 0;
+      el.game.className = 'game chat'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="phone"><div class="ph-head"><span class="ph-ava">?</span><b>Неизвестный номер</b></div><div class="ph-body" id="ph-body"></div>
+        <p class="ph-src">📎 по пересказу обозревателей; скриншоты в эфире не показывали</p></div>`;
+      const body = $('ph-body');
+      const step = () => {
+        const m = msgs[i++];
+        const d = document.createElement('div');
+        d.className = `msg${m.me ? ' me' : ''}${m.img ? ' img' : ''}`;
+        d.innerHTML = m.img ? '<span>🔞</span><small>скриншот переписки</small>' : esc(m.t);
+        body.appendChild(d);
+        body.scrollTop = body.scrollHeight;
+        tone('beat');
+        if (i >= msgs.length) { showNext('Дальше'); $('next-btn').replaceWith($('next-btn').cloneNode(true)); $('next-btn').addEventListener('click', done); }
+      };
+      showNext('Следующее сообщение');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', () => { if (i < msgs.length) step(); });
+      step();
+    },
+
+    /* Оценка свидания от 1 до 10 */
+    rate(st, done) {
+      let v = 7;
+      el.game.className = 'game rate'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>Оцени свидание: ${esc(NAMES[st.who])}</span></div><div class="r-ava">${C.svg(st.who, 'happy', {})}</div>
+        <div class="r-num" id="r-num">7</div><input type="range" min="1" max="10" value="7" id="r-range" aria-label="Оценка от 1 до 10"><div class="r-real" id="r-real" hidden></div>`;
+      const num = $('r-num'); const range = $('r-range');
+      range.addEventListener('input', () => { v = +range.value; num.textContent = String(v); num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop'); });
+      showNext('Поставить оценку');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', function once() {
+        range.disabled = true;
+        const r = $('r-real'); r.hidden = false;
+        r.innerHTML = `<b>В шоу: ${st.real}</b>${esc(st.note)}`;
+        tone(v === st.real ? 'rose' : 'beat');
+        if (v === st.real) toast('Ты угадала оценку Игоря!');
+        $('next-btn').removeEventListener('click', once);
+        $('next-btn').querySelector('span').textContent = 'Дальше';
+        $('next-btn').addEventListener('click', done);
+      });
+    },
+
+    /* Парфюмер: собери аромат из трёх нот */
+    perfume(st, done) {
+      const notes = [
+        { n: 'Лес', c: '#4E8A55', who: 'igor', f: 'happy', t: 'Хорошо, что не парк.', src: 'Серия 8, 19:48' },
+        { n: 'Night Life', c: '#5A1530', who: 'igor', f: 'smug', t: 'Запах бара… виски какого-то грязного.', src: 'Серия 8, ~20:30' },
+        { n: 'Ваниль · яблоко · корица', c: '#E2A65F', who: 'igor', f: 'love', t: 'Пирожки из Макдональдса!', src: 'Серия 8, ~22:00' },
+        { n: 'Бергамот · зелёное яблоко', c: '#9BCB6A', who: 'nikita', f: 'happy', t: 'Мне нравится свежее.', src: 'Серия 8 (по смыслу)' },
+        { n: 'Жасмин', c: '#F4E7C8', who: 'igor', f: 'eyeroll', t: 'Пахнет поликлиникой!', src: 'Серия 8, 13:40' },
+        { n: 'Нота «ацетон»', c: '#BFD9EE', who: 'sergei', f: 'smug', t: 'Как минимум можно лак с ногтей снять.', src: 'Серия 8, 30:40' },
+      ];
+      const picked = [];
+      el.game.className = 'game perfume'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>🧪 Собери свой аромат: 3 ноты</span><span id="pf-n">0/3</span></div>
+        <div class="pf-grid">${notes.map((o, k) => `<button type="button" class="pf-note" data-k="${k}" style="--c:${o.c}"><span class="pf-bottle"></span>${esc(o.n)}</button>`).join('')}</div>
+        <div class="pf-flask"><div class="pf-fill" id="pf-fill"></div></div>
+        <div class="g-say" id="g-say"><span class="g-ava">${C.svg('perfumer', 'smug')}</span><p>Не думайте — чувствуйте.<small>📎 Серия 8, 13:24</small></p></div>`;
+      el.game.querySelectorAll('.pf-note').forEach((b) => b.addEventListener('click', () => {
+        if (picked.length >= 3 || b.disabled) return;
+        const o = notes[+b.dataset.k];
+        b.disabled = true; b.classList.add('used');
+        picked.push(o);
+        $('pf-n').textContent = `${picked.length}/3`;
+        $('pf-fill').innerHTML = picked.map((p) => `<i style="background:${p.c}"></i>`).join('');
+        $('g-say').innerHTML = `<span class="g-ava">${C.svg(o.who, o.f)}</span><p>${esc(o.t)}<small>📎 ${esc(o.src)}</small></p>`;
+        tone('beat');
+        if (picked.length === 3) {
+          el.game.querySelector('.pf-flask').classList.add('shake');
+          showNext('Понюхать');
+          $('next-btn').replaceWith($('next-btn').cloneNode(true));
+          $('next-btn').addEventListener('click', done);
+        }
+      }));
+    },
+
+    /* Сбежал со свидания: попробуй поймать */
+    catch(st, done) {
+      let hits = 0; let over = false;
+      el.game.className = 'game catch'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>🏃 Не дай ему сбежать! Тапай по нему</span><span id="c-n">0/3</span></div><div class="c-field" id="c-field">${SETS.SETS.arcade}<button type="button" class="c-runner" id="c-runner">${C.svg('runner', 'shock')}</button></div>`;
+      const r = $('c-runner'); const f = $('c-field');
+      const move = () => {
+        if (over) return;
+        r.style.left = `${8 + Math.random() * 64}%`; r.style.top = `${6 + Math.random() * 50}%`;
+      };
+      const timer = setInterval(move, 900);
+      move();
+      const escape = (text) => {
+        over = true; clearInterval(timer);
+        r.classList.add('gone');
+        f.insertAdjacentHTML('beforeend', `<div class="c-done">${esc(text)}</div>`);
+        tone('fail');
+        showNext('Дальше');
+        $('next-btn').replaceWith($('next-btn').cloneNode(true));
+        $('next-btn').addEventListener('click', done);
+      };
+      r.addEventListener('click', () => {
+        if (over) return;
+        hits++; $('c-n').textContent = `${hits}/3`;
+        tone('beat'); move();
+        if (hits >= 3) escape('Почти поймала… СБЕЖАЛ! 💨');
+      });
+      setTimeout(() => { if (!over) escape('СБЕЖАЛ СО СВИДАНИЯ 💨'); }, 9000);
+    },
+
+    /* Метафорические карты Холоденко */
+    cards(st, done) {
+      const deck = shuffle(D.MAK.slice()).slice(0, 3);
+      el.game.className = 'game cards'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>🃏 Вытяни одну карту</span></div><div class="mk-row">${deck.map((c, k) =>
+        `<button type="button" class="mk" data-k="${k}"><span class="mk-back"></span><span class="mk-face">${D.MAK_PICS[c.pic]}</span></button>`).join('')}</div>
+        <div class="g-say" id="g-say"><span class="g-ava">${C.svg('kholodenko', 'smug', { outfit: 'lace' })}</span><p>На каждой карте — вопрос. Котики, не бойтесь.<small>📎 по Telegram Холоденко</small></p></div>`;
+      el.game.querySelectorAll('.mk').forEach((b) => b.addEventListener('click', () => {
+        if (el.game.dataset.done) return;
+        el.game.dataset.done = '1';
+        b.classList.add('flip');
+        el.game.querySelectorAll('.mk').forEach((x) => { if (x !== b) x.classList.add('dim'); });
+        $('g-say').innerHTML = `<span class="g-ava">${C.svg('kholodenko', 'happy', { outfit: 'lace' })}</span><p>${esc(deck[+b.dataset.k].q)}</p>`;
+        tone('mak');
+        showNext('Дальше');
+        $('next-btn').replaceWith($('next-btn').cloneNode(true));
+        $('next-btn').addEventListener('click', () => { delete el.game.dataset.done; done(); });
+      }));
+    },
+
+    /* Нейросеть рисует баронессу */
+    ai(st, done) {
+      const parts = [['пилотка', ['pilotka']], ['китель', ['pilotka', 'kitel']], ['медаль', ['pilotka', 'kitel', 'medal']]];
+      let k = 0;
+      el.game.className = 'game ai'; el.game.hidden = false;
+      el.game.innerHTML = `<div class="g-head"><span>🤖 Нейросеть рисует портрет</span><span id="ai-n">0%</span></div>
+        <div class="ai-frame" id="ai-frame"><div class="ai-pic" id="ai-pic">${C.svg('igor', 'neutral')}</div><div class="ai-noise"></div></div>
+        <p class="ai-cap" id="ai-cap">Промпт: «Игорь, 1943, строгая дама, сепия»</p>`;
+      showNext('Добавить деталь');
+      $('next-btn').replaceWith($('next-btn').cloneNode(true));
+      $('next-btn').addEventListener('click', function add() {
+        if (k < parts.length) {
+          const [name, acc] = parts[k++];
+          $('ai-pic').innerHTML = C.svg('igor', k === 3 ? 'smug' : 'neutral', { acc });
+          $('ai-n').textContent = `${Math.round((k / parts.length) * 100)}%`;
+          $('ai-frame').style.setProperty('--noise', String(1 - k / parts.length));
+          $('ai-cap').textContent = `+ ${name}`;
+          tone('beat');
+          if (k === parts.length) {
+            $('ai-frame').classList.add('done');
+            $('ai-cap').textContent = 'Баронесса-пулемётчица. 1943. Сепия.';
+            $('next-btn').removeEventListener('click', add);
+            $('next-btn').querySelector('span').textContent = 'Показать бабушке';
+            $('next-btn').addEventListener('click', done);
+          }
+        }
+      });
+    },
+  };
+
+  /* drag a card left/right */
+  function dragCard(card, onPick) {
+    if (!card) return;
+    let id = null; let x0 = 0; let dx = 0;
+    card.addEventListener('pointerdown', (e) => { id = e.pointerId; x0 = e.clientX; dx = 0; card.classList.add('dragging'); try { card.setPointerCapture(id); } catch { /* */ } });
+    card.addEventListener('pointermove', (e) => { if (e.pointerId !== id) return; dx = e.clientX - x0; card.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`; card.dataset.lean = dx > 30 ? 'r' : dx < -30 ? 'l' : ''; });
+    const end = (e) => { if (e.pointerId !== id) return; id = null; card.classList.remove('dragging'); if (Math.abs(dx) > 70) onPick(dx > 0 ? 'right' : 'left'); else { card.style.transform = ''; card.dataset.lean = ''; } };
+    card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { el.mak.hidden = true; el.facts.hidden = true; el.coll.hidden = true; return; }
     if (!state || !el.intro.hidden || !el.ending.hidden || !el.mak.hidden || !el.coll.hidden || !el.facts.hidden) return;
-    if (state.phase === 'ask' && e.key === 'ArrowLeft') choose('left');
-    else if (state.phase === 'ask' && e.key === 'ArrowRight') choose('right');
-    else if ((state.phase === 'beats' || state.phase === 'final') && [' ', 'Enter', 'ArrowRight'].includes(e.key)) { e.preventDefault(); advance(); }
+    if (state.phase === 'choice' && e.key === 'ArrowLeft') choose('left');
+    else if (state.phase === 'choice' && e.key === 'ArrowRight') choose('right');
+    else if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { const b = $('next-btn'); if (b) { e.preventDefault(); b.click(); } }
   });
 
   /* ---------- sound (opt-in) ---------- */
@@ -615,7 +1022,7 @@
   function copyTitle() {
     const e = D.ENDINGS[state.endingId];
     const n = state.lusyaFound;
-    const text = `«Сердце ангела»: моя концовка — «${e.title}». Роз: ${state.roses.length}, Люся найдена ${n} ${plural(n, 'раз', 'раза', 'раз')}, концовок собрано ${saved.endings.length} из ${D.ENDING_ORDER.length}.`;
+    const text = `«Сердце ангела»: моя концовка — «${e.title}». Серий: ${Math.min(state.epi + 1, EPS.length)}, роз: ${state.roses.length}, Люся найдена ${n} ${plural(n, 'раз', 'раза', 'раз')}, концовок собрано ${saved.endings.length} из ${D.ENDING_ORDER.length}.`;
     const done = (m) => { $('copy-status').textContent = m; };
     const fallback = () => {
       const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -671,37 +1078,38 @@
     el.introCount.textContent = String(saved.endings.length);
     $('title-cast').innerHTML = [['igor', 'love', 'hop-loop'], ['sergei', 'happy', 'bob-loop']].map(([id, f, a]) =>
       `<div class="t-actor"><div class="${a}">${C.svg(id, f)}</div></div>`).join('') + `<div class="t-lusya">${C.lusya(false)}</div>`;
+    const run = saved.run && EPS[saved.run.epi] ? saved.run : null;
+    $('start-btn').textContent = run && run.epi > 0 ? `Продолжить · ${EPS[run.epi].n}` : 'Начать сезон';
+    $('howto-btn').hidden = !(run && run.epi > 0);
+    $('howto-btn').nextElementSibling.hidden = $('howto-btn').hidden;
   }
 
-  $('start-btn').addEventListener('click', () => {
-    el.intro.hidden = true; tone('rose');
-    document.body.classList.remove('calm-meters');
-    if (saved.prologueDone) newSeason(); else startPrologue();
-  });
-  $('howto-btn').addEventListener('click', () => { el.intro.hidden = true; document.body.classList.remove('calm-meters'); startPrologue(); });
+  const leaveTitle = () => { el.intro.hidden = true; document.body.classList.remove('calm-meters'); tone('rose'); };
+  $('start-btn').addEventListener('click', () => { leaveTitle(); if (saved.run && saved.run.epi > 0 && EPS[saved.run.epi]) continueSeason(); else newSeason(); });
+  $('howto-btn').addEventListener('click', () => { leaveTitle(); newSeason(); });
   $('collection-btn').addEventListener('click', openCollection);
   $('end-coll-btn').addEventListener('click', openCollection);
   $('coll-close').addEventListener('click', () => { el.coll.hidden = true; });
   $('again-btn').addEventListener('click', () => { el.ending.hidden = true; document.body.classList.remove('calm-meters'); newSeason(); });
+  $('replay-btn').addEventListener('click', () => { el.ending.hidden = true; document.body.classList.remove('calm-meters'); restore(state.snap); renderMeters(); renderRoses(); startEpisode(state.epi); });
   $('copy-btn').addEventListener('click', copyTitle);
 
   renderSound();
   goTitle();
+  state = freshState();
+  renderMeters();
   let seen = false;
   try { seen = sessionStorage.getItem('angel-opening') === '1'; sessionStorage.setItem('angel-opening', '1'); } catch { /* no storage */ }
   if (!seen && !/[?&]noop\b/.test(location.search)) { el.intro.classList.add('behind'); playOpening(() => el.intro.classList.remove('behind')); }
   $('op-replay').addEventListener('click', () => playOpening(() => {}));
-  state = freshState(buildDeck(), false);
-  renderMeters();
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 
   // test hook (harmless in production)
-  window.__angel = { get state() { return state; }, ENDINGS: D.ENDINGS, SCENES: ST.SCENES, sceneData, SPINE_IDS: ST.SPINE_IDS, SIDE_IDS: ST.SIDE_IDS, scaled, resolveFinal, advance };
+  window.__angel = { get state() { return state; }, EPS, ENDINGS: D.ENDINGS, scaled, leaned, resolveFinal, advance, startEpisode, choose };
 })();
-
 /* Tablets: draw the phone-sized layout bigger instead of leaving a narrow column with empty space. */
 (() => {
   const app = document.getElementById('app');

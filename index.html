@@ -15,7 +15,8 @@
   <link rel="stylesheet" href="styles.css">
   <script defer src="data.js"></script>
   <script defer src="chars.js"></script>
-  <script defer src="scenes.js"></script>
+  <script defer src="sets.js"></script>
+  <script defer src="episodes.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -43,6 +44,11 @@
     </section>
 
     <main class="stage" id="stage">
+      <div class="room" id="room" hidden aria-hidden="true">
+        <div class="room-bg" id="room-bg"></div>
+        <div class="room-actor" id="room-actor"></div>
+        <span class="room-tag" id="room-tag">Тем временем Холоденко смотрит выпуск</span>
+      </div>
       <div class="scene" id="scene">
         <div class="bg" id="bg"></div>
         <div class="floor"></div>
@@ -50,10 +56,15 @@
         <div class="cast" id="cast"></div>
         <div class="fx-layer" id="fx"></div>
         <div class="bubble-layer" id="bubbles"></div>
+        <div class="cap" id="cap" aria-live="polite"></div>
         <div class="stamp" id="stamp" aria-hidden="true"></div>
         <div class="swipe-label" id="swipe-label" aria-hidden="true"></div>
+        <div class="game" id="game" hidden></div>
+        <div class="ov" id="ov" hidden></div>
         <span class="hand" id="hand" aria-hidden="true" hidden>👆</span>
+        <span class="tv-bar" aria-hidden="true"><i></i></span>
       </div>
+      <div class="room-bubble" id="room-bubble" aria-live="polite"></div>
     </main>
 
     <footer class="controls" id="controls"></footer>
@@ -78,7 +89,7 @@
         <div class="title-actions">
           <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
           <div class="link-row">
-            <button type="button" class="link-btn" id="howto-btn">Пролог</button>
+            <button type="button" class="link-btn" id="howto-btn">Сначала</button>
             <span aria-hidden="true">·</span>
             <button type="button" class="link-btn" id="op-replay">Заставка</button>
             <span aria-hidden="true">·</span>
@@ -120,7 +131,8 @@
         <p class="end-story" id="end-story"></p>
         <div id="end-bubbles"></div>
         <div class="stats" id="end-stats"></div>
-        <button type="button" class="btn primary" id="again-btn">Новый сезон</button>
+        <button type="button" class="btn primary" id="replay-btn" hidden>Переиграть серию</button>
+        <button type="button" class="btn primary alt" id="again-btn">Новый сезон</button>
         <div class="btn-row">
           <button type="button" class="btn ghost" id="end-coll-btn">Все концовки</button>
           <button type="button" class="btn ghost" id="copy-btn">Скопировать</button>
