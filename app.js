@@ -79,7 +79,7 @@
   function continueSeason() {
     restore(saved.run);
     renderMeters(); renderRoses();
-    startEpisode(state.epi);
+    if (state.epi >= EPS.length) { state.snap = snapshot(); showFinale(); } else startEpisode(state.epi);
   }
   function startEpisode(i) {
     state.epi = i;
@@ -371,7 +371,7 @@
       }
       setFace(who, st.face, st.opts);
       animate(who, st.anim);
-      setTimeout(() => bubble(who, st.text, st.real), delay);
+      setTimeout(() => { if (state.cur === st) bubble(who, st.text, st.real); }, delay);
       if (st.part) setTimeout(() => burst(who, st.part), 120);
       if (st.look) setTimeout(() => Object.entries(actors).forEach(([aid, a]) => { if (aid !== who) { const b = a.node.querySelector('.actor-body'); b.classList.remove('look'); void b.offsetWidth; b.classList.add('look'); } }), 250);
       tone('beat');
@@ -410,6 +410,7 @@
     },
     choice(st) {
       state.phase = 'choice'; state.revealed = false;
+      clearCameos(st.who);
       if (!actors[st.who]) addCameo(st.who, 'neutral', {});
       animate(st.who, 'nod');
       bubble(st.who, st.ask);
@@ -526,6 +527,7 @@
     const draw = (face) => { el.roomActor.innerHTML = `<div class="actor-body">${C.svg('kholodenko', face, { outfit: room.outfit })}</div>`; };
     draw('neutral');
     el.roomBubble.className = 'room-bubble';
+    if (!el.room.dataset.tap) { el.room.dataset.tap = '1'; el.room.addEventListener('click', () => { if (state.phase === 'kh') advance(); }); }
     el.room.hidden = false; void el.room.offsetWidth; el.room.classList.add('on');
     const W = el.stage.clientWidth; const H = el.stage.clientHeight;
     const s = room.screen.w / 100;
@@ -565,6 +567,7 @@
   /* ---------- Telegram «Синяк тут» ---------- */
   function runTg(st) {
     state.phase = 'ov';
+    clearCameos();
     el.bubbles.innerHTML = ''; hideCap();
     el.ov.className = 'ov tg';
     el.ov.innerHTML = `<div class="tg-phone"><div class="tg-head"><span class="tg-ava">С</span><div><b>Синяк тут</b><small>канал · ${esc(st.date)}</small></div></div>
@@ -597,7 +600,7 @@
     el.ov.className = 'ov endcard';
     el.ov.innerHTML = `<article class="ec"><p class="ec-kicker">📎 как было на самом деле</p>
       ${cover ? `<img class="ec-cover" src="${cover}" alt="Обложка: ${esc(ep.title)}">` : `<div class="ec-cover svg" style="background-image:url('${artUrl(ep.titleSet)}')"></div>`}
-      <h3>${esc(ep.n)}: «${esc(ep.title)}»</h3>
+      <h3>${ep.n === ep.title ? '' : `${esc(ep.n)}: `}«${esc(ep.title)}»</h3>
       <p class="ec-meta">${esc(ep.date)} 2026 · ${esc(ep.len)} · 👁 ${esc(ep.views)}</p>
       <p class="ec-fact">${esc(ep.fact)}</p>
       ${ep.quote ? `<div class="real"><q>${esc(ep.quote.t)}</q><span class="src">${esc(ep.quote.by)} · ${esc(ep.quote.src)}</span></div>` : ''}
@@ -639,7 +642,7 @@
     el.controls.innerHTML = '<div class="rose-grid">' + finaleOptions().map((o) =>
       `<button type="button" class="rose-opt" data-final="${o.id}"><span class="rose-ico">${o.icon}</span>${esc(o.name)}</button>`).join('') + '</div>';
     el.controls.querySelectorAll('[data-final]').forEach((b) => b.addEventListener('click', () => pickFinal(b.dataset.final)));
-    setTimeout(() => { animate('sergei', 'nod'); bubble('sergei', 'Кому последняя роза?'); }, 900);
+    setTimeout(() => { if (state.phase !== 'finale') return; animate('sergei', 'nod'); bubble('sergei', 'Кому последняя роза?'); }, 900);
   }
   function pickFinal(id) {
     if (state.phase !== 'finale') return;
@@ -751,7 +754,7 @@
       const render = () => {
         const c = cards[i];
         stack.innerHTML = `<div class="app-card${c === SE.PILE_STAR ? ' star' : ''}" id="app-card"><div class="ac-photo" style="background:linear-gradient(${c.look[1]}33, ${c.look[1]}66)"><span class="ac-ava">${C.svg('anon', 'happy', { outfit: c.look.join('|') })}</span><span class="ac-icon">${c.icon}</span></div>
-          <div class="ac-body"><b>${esc(c.name)}</b><small>📍 ${esc(c.city)}</small><p>«${esc(c.about.replace(/^«|»$/g, ''))}»</p></div></div>` + (i < cards.length - 1 ? '<div class="app-card ghost"></div><div class="app-card ghost g2"></div>' : '');
+          <div class="ac-body"><b>${esc(c.name)}</b><small>📍 ${esc(c.city)}</small><p>«${esc(c.about.replace(/^«|»\.?$/g, ''))}»</p></div></div>` + (i < cards.length - 1 ? '<div class="app-card ghost"></div><div class="app-card ghost g2"></div>' : '');
         dragCard($('app-card'), (side) => pick(side));
       };
       const pick = (side) => {
@@ -894,7 +897,8 @@
       const r = $('c-runner'); const f = $('c-field');
       const move = () => {
         if (over) return;
-        r.style.left = `${8 + Math.random() * 64}%`; r.style.top = `${6 + Math.random() * 50}%`;
+        const fw = f.clientWidth; const fh = f.clientHeight;
+        r.style.left = `${Math.random() * Math.max(0, fw - r.offsetWidth)}px`; r.style.top = `${Math.random() * Math.max(0, fh - r.offsetHeight)}px`;
       };
       const timer = setInterval(move, 900);
       move();
@@ -981,7 +985,7 @@
     if (!state || !el.intro.hidden || !el.ending.hidden || !el.mak.hidden || !el.coll.hidden || !el.facts.hidden) return;
     if (state.phase === 'choice' && e.key === 'ArrowLeft') choose('left');
     else if (state.phase === 'choice' && e.key === 'ArrowRight') choose('right');
-    else if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { const b = $('next-btn'); if (b) { e.preventDefault(); b.click(); } }
+    else if ([' ', 'Enter', 'ArrowRight'].includes(e.key)) { const b = $('next-btn') || $('play-btn'); if (b) { e.preventDefault(); b.click(); } }
   });
 
   /* ---------- sound (opt-in) ---------- */
@@ -1078,14 +1082,14 @@
     el.introCount.textContent = String(saved.endings.length);
     $('title-cast').innerHTML = [['igor', 'love', 'hop-loop'], ['sergei', 'happy', 'bob-loop']].map(([id, f, a]) =>
       `<div class="t-actor"><div class="${a}">${C.svg(id, f)}</div></div>`).join('') + `<div class="t-lusya">${C.lusya(false)}</div>`;
-    const run = saved.run && EPS[saved.run.epi] ? saved.run : null;
-    $('start-btn').textContent = run && run.epi > 0 ? `Продолжить · ${EPS[run.epi].n}` : 'Начать сезон';
+    const run = saved.run && saved.run.epi <= EPS.length ? saved.run : null;
+    $('start-btn').textContent = run && run.epi > 0 ? `Продолжить · ${run.epi === EPS.length ? 'Финал' : EPS[run.epi].n}` : 'Начать сезон';
     $('howto-btn').hidden = !(run && run.epi > 0);
     $('howto-btn').nextElementSibling.hidden = $('howto-btn').hidden;
   }
 
   const leaveTitle = () => { el.intro.hidden = true; document.body.classList.remove('calm-meters'); tone('rose'); };
-  $('start-btn').addEventListener('click', () => { leaveTitle(); if (saved.run && saved.run.epi > 0 && EPS[saved.run.epi]) continueSeason(); else newSeason(); });
+  $('start-btn').addEventListener('click', () => { leaveTitle(); if (saved.run && saved.run.epi > 0 && saved.run.epi <= EPS.length) continueSeason(); else newSeason(); });
   $('howto-btn').addEventListener('click', () => { leaveTitle(); newSeason(); });
   $('collection-btn').addEventListener('click', openCollection);
   $('end-coll-btn').addEventListener('click', openCollection);

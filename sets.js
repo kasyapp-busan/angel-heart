@@ -69,7 +69,7 @@
   /* Комнаты Холоденко (по кадрам серий 2, 6, 7, 11). screen — куда «уезжает» видео, в % от сцены. */
   const ROOMS = {
     salon: {
-      outfit: 'salon', x: 74, screen: { x: 4, y: 50, w: 50 },
+      outfit: 'salon', x: 74, screen: { x: 4, y: 46, w: 50 },
       svg: wrap(`<rect width="360" height="560" fill="#EADFC8"/><path d="M14 30h332v300H14z" fill="none" stroke="#D8C9A8" stroke-width="3"/>
         <g transform="translate(150 40)"><rect width="190" height="240" rx="6" fill="#C9A24A" ${S}/><rect x="14" y="14" width="162" height="212" fill="#7A6A54"/><circle cx="95" cy="70" r="40" fill="#F4E3B0" opacity=".55"/>${[-30, -10, 10, 30].map((x) => `<path d="M${95 + x} 70v26" stroke="#F4E3B0" stroke-width="3"/>`).join('')}</g>
         <path d="M30 230h60v80H30z" fill="#1E1A1A" ${S}/><path d="M36 230q24-30 48 0" fill="#141214"/>
@@ -77,7 +77,7 @@
         <g transform="translate(250 340)"><ellipse cx="40" cy="30" rx="56" ry="36" fill="#1E1A1A" ${S}/>${[[20, 22], [52, 18], [36, 42], [64, 40]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#C2283C"/><circle cx="${x}" cy="${y}" r="4" fill="#8C1D2E"/>`).join('')}</g>`, '#EADFC8'),
     },
     polka: {
-      outfit: 'polka', x: 74, screen: { x: 4, y: 50, w: 50 },
+      outfit: 'polka', x: 74, screen: { x: 4, y: 46, w: 50 },
       svg: wrap(`<rect width="360" height="560" fill="#F4EEE6"/><rect x="200" y="60" width="150" height="230" fill="#7FC8D6" opacity=".85"/><path d="M200 220q40-30 80 0t70 0v70H200z" fill="#BFE6EE"/>
         ${palm(40, 330, .9, '#6FA35E')}<path d="M150 330V120" stroke="#C9A24A" stroke-width="5"/><path d="M110 120h80l-14-60h-52z" fill="#E9D9B8" ${S}/>
         <rect y="380" width="360" height="180" fill="#E6DED2"/><path d="M0 330h360v60H0z" fill="#FFFDF9" stroke="#E6DCCC" stroke-width="2"/>
@@ -85,14 +85,14 @@
         <g transform="translate(270 360)"><path d="M0 0h30v18q-15 10-30 0z" fill="#FFFDF9" ${S}/><path d="M30 6q10 0 8 10" stroke="${OL}" stroke-width="2" fill="none"/></g>`, '#F4EEE6'),
     },
     cafe: {
-      outfit: 'cafe', x: 74, screen: { x: 4, y: 52, w: 48 },
+      outfit: 'cafe', x: 74, screen: { x: 4, y: 48, w: 48 },
       svg: wrap(`<rect width="360" height="560" fill="#F3E9DC"/>${[0, 1, 2].map((i) => `<rect x="${20 + i * 120}" y="40" width="90" height="140" fill="#E6D8C4" stroke="#C9A24A" stroke-width="2"/>`).join('')}
         <path d="M0 220h360v170H0z" fill="#B0192E" ${S}/>${[0, 1, 2, 3, 4, 5].map((i) => `<path d="M${i * 60 + 30} 230v150" stroke="#8C1424" stroke-width="3"/>`).join('')}
         <rect y="390" width="360" height="170" fill="#E9E1D6"/><path d="M10 360h340v30H10z" fill="#FFFFFF" ${S}/><path d="M30 372h80M180 368h120" stroke="#E6E0D8" stroke-width="2"/>
         <g transform="translate(280 330)"><path d="M0 0h34v22q-17 12-34 0z" fill="#FFFDF9" ${S}/><ellipse cx="17" cy="2" rx="15" ry="4" fill="#8A5A3A"/></g>`, '#F3E9DC'),
     },
     pool: {
-      outfit: 'pool', x: 74, screen: { x: 4, y: 50, w: 48 },
+      outfit: 'pool', x: 74, screen: { x: 4, y: 48, w: 48 },
       svg: wrap(`<rect width="360" height="300" fill="#BFE0F4"/>${[30, 70, 290, 330].map((x) => `<path d="M${x} 280q-14-90 0-160q14 70 0 160z" fill="#3F6B4A"/>`).join('')}
         <g transform="translate(170 150)" fill="none" stroke="#FFFDF9" stroke-width="5"><path d="M0 130V40q50-50 100 0v90"/><path d="M0 40h100"/></g>
         <rect y="290" width="360" height="270" fill="#E9DCC6"/><rect x="0" y="330" width="360" height="110" fill="#4FB6E0"/><path d="M0 360q40-8 80 0t80 0 80 0 80 0 80 0" stroke="#A8E2F6" stroke-width="3" fill="none"/>
