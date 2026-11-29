@@ -13,17 +13,18 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="chars.js"></script>
+  <script defer src="scenes.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <div class="app" id="app">
     <header class="topbar">
-      <div class="progress" id="progress">
-        <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg>
-        <span id="progress-text"></span>
-        <button type="button" class="skip-btn" id="skip-btn" hidden>Пропустить</button>
-      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <span class="visually-hidden" id="progress-text"></span>
       <div class="top-actions">
+        <button type="button" class="pill-btn fact-btn" id="fact-btn" aria-label="Как было на самом деле">📎</button>
         <button type="button" class="pill-btn mak-btn" id="mak-btn" aria-label="Карта Холоденко">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg><b id="mak-count">3</b>
         </button>
@@ -42,17 +43,17 @@
     </section>
 
     <main class="stage" id="stage">
-      <article class="card" id="card">
-        <div class="card-art" id="card-art">
-          <div class="art-img" id="art-img" role="img" aria-label=""></div>
-          <span class="ep-chip" id="ep-chip"></span>
-          <button type="button" class="lusya-hide" id="lusya-btn" hidden aria-label="Кажется, тут кто-то спит">
-            <img src="assets/svg/lusya-sleeping.svg" alt="">
-          </button>
-        </div>
-        <div class="card-body" id="card-body"></div>
-      </article>
-      <div class="swipe-label" id="swipe-label" aria-hidden="true"></div>
+      <div class="scene" id="scene">
+        <div class="bg" id="bg"></div>
+        <div class="floor"></div>
+        <span class="ep-chip" id="ep-chip"></span>
+        <div class="cast" id="cast"></div>
+        <div class="fx-layer" id="fx"></div>
+        <div class="bubble-layer" id="bubbles"></div>
+        <div class="stamp" id="stamp" aria-hidden="true"></div>
+        <div class="swipe-label" id="swipe-label" aria-hidden="true"></div>
+        <span class="hand" id="hand" aria-hidden="true" hidden>👆</span>
+      </div>
     </main>
 
     <footer class="controls" id="controls"></footer>
@@ -60,15 +61,14 @@
     <!-- Title screen -->
     <section class="overlay intro" id="intro" aria-labelledby="intro-title">
       <div class="title-page">
-        <div class="title-art" aria-hidden="true"></div>
-        <svg class="intro-mark" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg>
+        <div class="title-cast" id="title-cast" aria-hidden="true"></div>
         <p class="kicker">фан-игра · Grey Wiese · осень 2026</p>
         <h1 id="intro-title">Сердце ангела</h1>
         <p class="lead">Найди Игорю жениха<br>и не сойди с ума.</p>
         <div class="title-actions">
           <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
           <div class="link-row">
-            <button type="button" class="link-btn" id="howto-btn">Как играть</button>
+            <button type="button" class="link-btn" id="howto-btn">Пролог</button>
             <span aria-hidden="true">·</span>
             <button type="button" class="link-btn" id="collection-btn">Концовки <span id="intro-count">0</span>/17</button>
           </div>
@@ -88,10 +88,21 @@
       </div>
     </section>
 
+    <!-- Fact sheet -->
+    <section class="overlay facts" id="facts" hidden aria-labelledby="facts-title">
+      <div class="sheet">
+        <p class="kicker" id="facts-ep"></p>
+        <h2 id="facts-title">📎 Как было на самом деле</h2>
+        <div id="facts-body"></div>
+        <p class="facts-note">Реплики в пузырях — фанатская фантазия. Настоящее — только под 📎.</p>
+        <button type="button" class="btn primary" id="facts-close">Понятно</button>
+      </div>
+    </section>
+
     <!-- Ending -->
     <section class="overlay ending" id="ending" hidden aria-labelledby="end-title">
       <div class="sheet cert">
-        <div class="cert-art" id="end-art"></div>
+        <div class="end-stage" id="end-stage"></div>
         <p class="kicker" id="end-kicker">концовка</p>
         <h2 id="end-title"></h2>
         <p class="end-story" id="end-story"></p>
@@ -144,6 +155,9 @@
       <rect x="3" y="5" width="10" height="15" rx="2" transform="rotate(-12 8 12.5)" fill="none" stroke="currentColor" stroke-width="1.7"/>
       <rect x="10" y="4" width="10" height="15" rx="2" transform="rotate(10 15 11.5)" fill="currentColor" opacity=".9"/>
     </symbol>
+    <defs>
+      <linearGradient id="g-igor-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B4A33"/><stop offset=".45" stop-color="#C9A26A"/><stop offset="1" stop-color="#EBCF92"/></linearGradient>
+    </defs>
   </svg>
   <noscript><p style="padding:24px">Для игры нужен JavaScript.</p></noscript>
 </body>
