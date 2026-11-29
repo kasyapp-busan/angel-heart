@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF5EE"/>
+      <stop offset="100%" stop-color="#F6D9E1"/>
+    </linearGradient>
+    <linearGradient id="maskFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D9E1"/>
+      <stop offset="55%" stop-color="#E8A3B5"/>
+      <stop offset="100%" stop-color="#F6D9E1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft full-bleed Parisian salon background -->
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M32,166 C26,82 104,28 202,28 C302,28 372,82 368,168 C364,242 292,268 198,266 C104,264 38,242 32,166 Z" fill="#FFFDF9" fill-opacity="0.52"/>
+  <!-- Subtle Parisian wall molding arch -->
+  <path d="M84,210 L84,82 A116,52 0 0,1 316,82 L316,210" fill="none" stroke="#C9A24A" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <!-- Floor plane -->
+  <rect x="0" y="210" width="400" height="90" fill="#FAF5EE" fill-opacity="0.72"/>
+  <ellipse cx="200" cy="216" rx="164" ry="12" fill="#8C8279" fill-opacity="0.18"/>
+
+  <!-- Long cream tufted sofa -->
+  <g>
+    <!-- Sofa gold legs -->
+    <path d="M58,200 L54,216 M342,200 L346,216 M126,204 L125,215 M274,204 L275,215" stroke="#C9A24A" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Sofa backrest -->
+    <rect x="44" y="106" width="312" height="72" rx="16" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.5"/>
+    <!-- Diamond tufting lines & subtle buttons -->
+    <g stroke="#8C8279" stroke-opacity="0.16" stroke-width="1">
+      <line x1="80" y1="108" x2="116" y2="176"/>
+      <line x1="128" y1="108" x2="164" y2="176"/>
+      <line x1="176" y1="108" x2="212" y2="176"/>
+      <line x1="224" y1="108" x2="260" y2="176"/>
+      <line x1="272" y1="108" x2="308" y2="176"/>
+      <line x1="116" y1="108" x2="80" y2="176"/>
+      <line x1="164" y1="108" x2="128" y2="176"/>
+      <line x1="212" y1="108" x2="176" y2="176"/>
+      <line x1="260" y1="108" x2="224" y2="176"/>
+      <line x1="308" y1="108" x2="272" y2="176"/>
+    </g>
+    <g fill="#8C8279" fill-opacity="0.35">
+      <circle cx="98" cy="130" r="2.2"/><circle cx="146" cy="130" r="2.2"/><circle cx="194" cy="130" r="2.2"/><circle cx="242" cy="130" r="2.2"/><circle cx="290" cy="130" r="2.2"/>
+      <circle cx="122" cy="154" r="2.2"/><circle cx="170" cy="154" r="2.2"/><circle cx="218" cy="154" r="2.2"/><circle cx="266" cy="154" r="2.2"/>
+    </g>
+
+    <!-- 5 faceless dark silhouettes of men sitting on the sofa -->
+    <!-- Man 1 (left, leaning slightly inward) -->
+    <g fill="#1F2A44">
+      <circle cx="92" cy="84" r="13"/>
+      <path d="M72,118 C72,102 82,99 94,99 C106,99 114,105 114,119 L112,168 L74,168 Z"/>
+      <path d="M76,164 L96,164 L94,204 L82,204 Z"/>
+      <path d="M96,164 L112,164 L114,204 L103,204 Z"/>
+    </g>
+
+    <!-- Man 2 (upright, arms folded) -->
+    <g fill="#241C1A">
+      <circle cx="144" cy="80" r="13.5"/>
+      <path d="M123,115 C124,99 134,96 144,96 C155,96 164,100 165,116 L163,168 L125,168 Z"/>
+      <path d="M128,164 L145,164 L144,204 L132,204 Z"/>
+      <path d="M146,164 L162,164 L162,204 L151,204 Z"/>
+    </g>
+
+    <!-- Man 3 (center, relaxed shoulders, slightly taller) -->
+    <g fill="#1F2A44">
+      <circle cx="200" cy="77" r="14"/>
+      <path d="M176,114 C178,97 188,94 200,94 C212,94 222,98 224,114 L220,168 L180,168 Z"/>
+      <path d="M182,164 L200,164 L198,204 L186,204 Z"/>
+      <path d="M201,164 L218,164 L220,204 L208,204 Z"/>
+    </g>
+
+    <!-- Man 4 (leaning casually) -->
+    <g fill="#241C1A">
+      <circle cx="256" cy="82" r="13"/>
+      <path d="M236,116 C237,100 246,97 256,97 C268,97 276,102 277,118 L275,168 L238,168 Z"/>
+      <path d="M240,164 L256,164 L255,204 L244,204 Z"/>
+      <path d="M258,164 L274,164 L275,204 L264,204 Z"/>
+    </g>
+
+    <!-- Man 5 (right, angled inward) -->
+    <g fill="#1F2A44">
+      <circle cx="308" cy="85" r="13"/>
+      <path d="M287,118 C288,103 297,100 308,100 C319,100 328,104 328,119 L325,168 L289,168 Z"/>
+      <path d="M291,164 L307,164 L304,204 L293,204 Z"/>
+      <path d="M308,164 L323,164 L322,204 L311,204 Z"/>
+    </g>
+
+    <!-- Subtle highlight collars on silhouettes to separate them cleanly -->
+    <g fill="none" stroke="#FAF5EE" stroke-opacity="0.22" stroke-width="1.3">
+      <path d="M88,99 L92,107 L97,99"/>
+      <path d="M139,96 L144,105 L149,96"/>
+      <path d="M195,94 L200,104 L205,94"/>
+      <path d="M251,97 L256,106 L261,97"/>
+      <path d="M303,100 L308,108 L313,100"/>
+    </g>
+
+    <!-- Sofa seat cushion & rolled armrests -->
+    <rect x="48" y="168" width="304" height="24" rx="9" fill="#FAF5EE" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.4"/>
+    <rect x="44" y="186" width="312" height="18" rx="6" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.45" stroke-width="1.4"/>
+    <!-- Left & right rolled arms -->
+    <rect x="30" y="128" width="28" height="72" rx="14" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.48" stroke-width="1.5"/>
+    <rect x="342" y="128" width="28" height="72" rx="14" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.48" stroke-width="1.5"/>
+    <circle cx="44" cy="144" r="9" fill="#FAF5EE" stroke="#C9A24A" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="356" cy="144" r="9" fill="#FAF5EE" stroke="#C9A24A" stroke-opacity="0.45" stroke-width="1.2"/>
+  </g>
+
+  <!-- Foreground hero: Blush satin sleep-mask / blindfold with bow -->
+  <g transform="translate(200 242)">
+    <!-- Soft shadow under blindfold -->
+    <ellipse cx="0" cy="30" rx="108" ry="12" fill="#241C1A" fill-opacity="0.14"/>
+
+    <!-- Flowing satin ribbon straps -->
+    <path d="M-86,-4 C-118,-10 -142,4 -156,18 C-144,20 -122,12 -86,6 Z" fill="#E8A3B5" stroke="#7A2140" stroke-opacity="0.45" stroke-width="1.2"/>
+    <path d="M86,-4 C118,-12 142,0 158,14 C144,18 122,10 86,6 Z" fill="#E8A3B5" stroke="#7A2140" stroke-opacity="0.45" stroke-width="1.2"/>
+
+    <!-- Plush sculpted blindfold body -->
+    <path d="M-88,-8 C-86,-30 -54,-38 -24,-30 C-10,-26 -6,-22 0,-22 C6,-22 10,-26 24,-30 C54,-38 86,-30 88,-8 C90,14 68,30 38,26 C18,23 12,10 0,10 C-12,10 -18,23 -38,26 C-68,30 -90,14 -88,-8 Z" fill="url(#maskFill)" stroke="#7A2140" stroke-width="2"/>
+
+    <!-- Inner satin sheen & subtle puffy contours -->
+    <path d="M-74,-10 C-68,-22 -48,-26 -28,-20" fill="none" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M28,-20 C48,-26 68,-22 74,-10" fill="none" stroke="#FFFDF9" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-76,6 C-60,20 -34,20 -18,8" fill="none" stroke="#7A2140" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M76,6 C60,20 34,20 18,8" fill="none" stroke="#7A2140" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Delicate quilted piping line inside mask -->
+    <path d="M-82,-7 C-80,-25 -52,-32 -24,-24 C-10,-20 -6,-17 0,-17 C6,-17 10,-20 24,-24 C52,-32 80,-25 82,-7 C84,11 64,24 38,20 C20,17 13,5 0,5 C-13,5 -20,17 -38,20 C-64,24 -84,11 -82,-7 Z" fill="none" stroke="#FFFDF9" stroke-opacity="0.5" stroke-width="1.2"/>
+
+    <!-- Satin bow perched on right-top corner of mask -->
+    <g transform="translate(56 -24) rotate(16)">
+      <!-- Bow tails -->
+      <path d="M-3,4 L-14,22 L-6,18 L0,6 Z" fill="#7A2140"/>
+      <path d="M3,4 L15,21 L6,18 L0,6 Z" fill="#7A2140"/>
+      <!-- Bow loops -->
+      <path d="M0,0 C-10,-12 -26,-10 -24,2 C-22,12 -8,8 0,2 Z" fill="#E8A3B5" stroke="#7A2140" stroke-width="1.6"/>
+      <path d="M0,0 C10,-12 26,-10 24,2 C22,12 8,8 0,2 Z" fill="#E8A3B5" stroke="#7A2140" stroke-width="1.6"/>
+      <path d="M-16,-2 C-12,-4 -8,-2 -4,0" fill="none" stroke="#FFFDF9" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M16,-2 C12,-4 8,-2 4,0" fill="none" stroke="#FFFDF9" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Center knot -->
+      <rect x="-5" y="-4" width="10" height="9" rx="4" fill="#7A2140"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="wallBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF5EE"/>
+      <stop offset="100%" stop-color="#F6D9E1"/>
+    </linearGradient>
+    <linearGradient id="winSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BFD9EE"/>
+      <stop offset="72%" stop-color="#FAF5EE"/>
+      <stop offset="100%" stop-color="#F6D9E1"/>
+    </linearGradient>
+    <linearGradient id="perfumeLiq" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C9A24A"/>
+      <stop offset="100%" stop-color="#E2661F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Studio wall full-bleed background -->
+  <rect width="400" height="300" fill="url(#wallBg)"/>
+
+  <!-- Background window with distant Berlin TV Tower (Fernsehturm) silhouette -->
+  <g transform="translate(36 22)">
+    <rect x="0" y="0" width="144" height="168" rx="8" fill="url(#winSky)" stroke="#FFFDF9" stroke-width="6"/>
+    <!-- Distant Berlin skyline & TV Tower -->
+    <g fill="#1F2A44" fill-opacity="0.58">
+      <!-- TV Tower shaft & spire -->
+      <rect x="92" y="22" width="2.4" height="24"/>
+      <polygon points="89,68 97,68 99,142 87,142"/>
+      <!-- Iconic sphere -->
+      <circle cx="93" cy="58" r="10.5"/>
+      <ellipse cx="93" cy="58" rx="10.5" ry="2.6" fill="#FAF5EE" fill-opacity="0.38"/>
+      <!-- Low distant rooftops -->
+      <path d="M4,162 L4,132 L26,132 L26,124 L48,124 L48,136 L74,136 L74,128 L112,128 L112,138 L140,138 L140,162 Z"/>
+    </g>
+    <!-- Soft clouds -->
+    <path d="M18,46 Q30,36 44,44 Q54,40 60,48 L16,48 Z" fill="#FFFDF9" fill-opacity="0.72"/>
+    <!-- Window muntins -->
+    <line x1="72" y1="0" x2="72" y2="168" stroke="#FFFDF9" stroke-width="4"/>
+    <line x1="0" y1="88" x2="144" y2="88" stroke="#FFFDF9" stroke-width="4"/>
+    <rect x="0" y="0" width="144" height="168" rx="8" fill="none" stroke="#8C8279" stroke-opacity="0.3" stroke-width="1.4"/>
+  </g>
+
+  <!-- Workbench surface -->
+  <rect x="0" y="212" width="400" height="88" fill="#FFFDF9"/>
+  <line x1="0" y1="212" x2="400" y2="212" stroke="#8C8279" stroke-opacity="0.4" stroke-width="1.6"/>
+  <rect x="0" y="213" width="400" height="12" fill="#8C8279" fill-opacity="0.08"/>
+
+  <!-- Framed black-ink abstract graphic sketch leaning against wall (right side) -->
+  <g transform="translate(298 142) rotate(5)">
+    <!-- Soft wall shadow -->
+    <rect x="-54" y="-76" width="114" height="150" rx="4" fill="#8C8279" fill-opacity="0.18"/>
+    <!-- Gold outer frame -->
+    <rect x="-60" y="-82" width="114" height="150" rx="4" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.4" stroke-width="1.3"/>
+    <!-- Cream mat & ivory art paper -->
+    <rect x="-51" y="-73" width="96" height="132" rx="2" fill="#FAF5EE"/>
+    <rect x="-43" y="-65" width="80" height="116" fill="#FFFDF9" stroke="#8C8279" stroke-opacity="0.3" stroke-width="1"/>
+    <!-- Abstract swirling black-ink continuous line graphic (NOT a face) -->
+    <path d="M-26,34 C-32,8 -10,-6 6,-12 C26,-20 28,-44 8,-48 C-14,-52 -24,-26 -6,-14 C14,0 30,12 16,32 C4,48 -24,38 -16,18 C-10,4 10,-2 24,-28" fill="none" stroke="#241C1A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-28,-38 C-18,-26 -8,-30 -2,-42" fill="none" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="20" cy="40" r="3" fill="#7A2140"/>
+    <circle cx="-22" cy="-48" r="2.2" fill="#C9A24A"/>
+  </g>
+
+  <!-- Shadows on workbench -->
+  <ellipse cx="118" cy="242" rx="46" ry="10" fill="#8C8279" fill-opacity="0.22"/>
+  <ellipse cx="206" cy="244" rx="34" ry="8" fill="#8C8279" fill-opacity="0.18"/>
+  <ellipse cx="292" cy="222" rx="54" ry="8" fill="#8C8279" fill-opacity="0.16"/>
+
+  <!-- Faceted glass perfume flask (hero left-center) -->
+  <g transform="translate(116 196)">
+    <!-- Faceted crystal stopper -->
+    <polygon points="-11,-74 11,-74 16,-58 -16,-58" fill="#BFD9EE" fill-opacity="0.65" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>
+    <polygon points="-11,-74 0,-74 4,-58 -16,-58" fill="#FFFDF9" fill-opacity="0.6"/>
+    <!-- Gold collar & bottle neck -->
+    <rect x="-11" y="-58" width="22" height="12" rx="2" fill="#C9A24A" stroke="#241C1A" stroke-opacity="0.45" stroke-width="1.2"/>
+    <!-- Faceted glass body -->
+    <polygon points="-24,-46 24,-46 40,-18 36,36 22,46 -22,46 -36,36 -40,-18" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Warm amber perfume liquid inside -->
+    <polygon points="-34,-12 34,-12 31,34 19,42 -19,42 -31,34" fill="url(#perfumeLiq)" fill-opacity="0.72"/>
+    <ellipse cx="0" cy="-12" rx="34" ry="4.5" fill="#FAF5EE" fill-opacity="0.55"/>
+    <!-- Glass facet lines & crisp ivory highlights -->
+    <path d="M-24,-46 L-18,-18 L-18,44 M24,-46 L18,-18 L18,44" fill="none" stroke="#FFFDF9" stroke-opacity="0.7" stroke-width="1.5"/>
+    <polygon points="-22,-44 -14,-44 -12,-18 -34,-18" fill="#FFFDF9" fill-opacity="0.38"/>
+    <!-- Blank vintage perfume label (no text) -->
+    <rect x="-19" y="-4" width="38" height="32" rx="3" fill="#FFFDF9" stroke="#C9A24A" stroke-width="1.4"/>
+    <rect x="-15" y="0" width="30" height="24" rx="1.5" fill="none" stroke="#8C8279" stroke-opacity="0.4" stroke-width="1"/>
+    <path d="M-8,12 Q0,6 8,12 Q0,18 -8,12 Z" fill="#7A2140" fill-opacity="0.7"/>
+  </g>
+
+  <!-- Small glass test vials in wooden stand -->
+  <g transform="translate(204 220)">
+    <!-- Vial 1 (rose essence) -->
+    <rect x="-24" y="-48" width="12" height="66" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="-22" y="-12" width="8" height="28" rx="4" fill="#E8A3B5" fill-opacity="0.85"/>
+    <rect x="-23" y="-54" width="10" height="7" rx="2" fill="#C9A24A"/>
+    <!-- Vial 2 (gold essence) -->
+    <rect x="-6" y="-56" width="12" height="74" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="-4" y="-22" width="8" height="38" rx="4" fill="#C9A24A" fill-opacity="0.85"/>
+    <rect x="-5" y="-62" width="10" height="7" rx="2" fill="#241C1A"/>
+    <!-- Vial 3 (wine essence) -->
+    <rect x="12" y="-44" width="12" height="62" rx="6" fill="#BFD9EE" fill-opacity="0.42" stroke="#1F2A44" stroke-opacity="0.5" stroke-width="1.2"/>
+    <rect x="14" y="-6" width="8" height="22" rx="4" fill="#7A2140" fill-opacity="0.78"/>
+    <rect x="13" y="-50" width="10" height="7" rx="2" fill="#C9A24A"/>
+    <!-- Neat rack base -->
+    <rect x="-32" y="8" width="64" height="14" rx="4" fill="#8C8279" stroke="#241C1A" stroke-opacity="0.35" stroke-width="1.2"/>
+    <rect x="-32" y="-14" width="64" height="6" rx="2" fill="#8C8279" fill-opacity="0.72"/>
+  </g>
+
+  <!-- Glass pipette resting in foreground with golden essence drop -->
+  <g transform="translate(236 266) rotate(-11)">
+    <!-- Rubber bulb -->
+    <path d="M-56,0 C-56,-9 -38,-9 -32,-4 L-32,4 C-38,9 -56,9 -56,0 Z" fill="#241C1A"/>
+    <rect x="-34" y="-5" width="7" height="10" rx="2" fill="#8C8279"/>
+    <!-- Glass tube -->
+    <path d="M-27,-4 L34,-3 L48,0 L34,3 L-27,4 Z" fill="#BFD9EE" fill-opacity="0.52" stroke="#1F2A44" stroke-opacity="0.55" stroke-width="1.2"/>
+    <line x1="-22" y1="-1.5" x2="28" y2="-1" stroke="#FFFDF9" stroke-width="1.4" stroke-linecap="round"/>
+    <!-- Liquid inside tip -->
+    <path d="M16,-2 L34,-2 L46,0 L34,2 L16,2 Z" fill="#C9A24A"/>
+    <!-- Falling golden drop -->
+    <path d="M55,2 C55,2 60,10 55,13 C50,10 55,2 55,2 Z" fill="#E2661F"/>
+  </g>
+</svg>

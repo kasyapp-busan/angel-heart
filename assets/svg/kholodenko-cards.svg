@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF5EE"/>
+      <stop offset="100%" stop-color="#F6D9E1"/>
+    </linearGradient>
+    <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FAF5EE"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#FAF5EE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft full-bleed background -->
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M46,188 C28,116 90,34 192,30 C296,26 368,86 356,174 C344,254 252,276 154,264 C84,256 58,236 46,188 Z" fill="#FFFDF9" fill-opacity="0.55"/>
+  <circle cx="332" cy="64" r="36" fill="#E8A3B5" fill-opacity="0.22"/>
+  <circle cx="62" cy="72" r="22" fill="#BFD9EE" fill-opacity="0.32"/>
+
+  <!-- Psychologist's desk surface -->
+  <path d="M0,218 Q200,206 400,218 L400,300 L0,300 Z" fill="url(#desk)"/>
+  <path d="M0,218 Q200,206 400,218" fill="none" stroke="#C9A24A" stroke-opacity="0.38" stroke-width="1.5"/>
+  <ellipse cx="168" cy="248" rx="92" ry="15" fill="#8C8279" fill-opacity="0.14"/>
+  <ellipse cx="316" cy="242" rx="44" ry="10" fill="#8C8279" fill-opacity="0.16"/>
+  <ellipse cx="268" cy="264" rx="48" ry="8" fill="#8C8279" fill-opacity="0.12"/>
+
+  <!-- Fanned hand of 5 metaphorical association cards -->
+  <!-- Card 1: Moon -->
+  <g transform="translate(158 178) rotate(-32)">
+    <rect x="-32" y="-108" width="64" height="94" rx="8" fill="url(#cardGlow)" stroke="#C9A24A" stroke-width="1.8"/>
+    <rect x="-25" y="-100" width="50" height="72" rx="5" fill="#1F2A44"/>
+    <path d="M4,-84 A16,16 0 1,0 14,-56 A12,12 0 1,1 4,-84 Z" fill="#C9A24A"/>
+    <circle cx="12" cy="-84" r="2.2" fill="#FFFDF9"/>
+    <circle cx="-13" cy="-50" r="1.6" fill="#BFD9EE"/>
+    <line x1="-14" y1="-21" x2="14" y2="-21" stroke="#8C8279" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 2: Key -->
+  <g transform="translate(162 176) rotate(-16)">
+    <rect x="-32" y="-110" width="64" height="94" rx="8" fill="url(#cardGlow)" stroke="#C9A24A" stroke-width="1.8"/>
+    <rect x="-25" y="-102" width="50" height="72" rx="5" fill="#F6D9E1"/>
+    <circle cx="0" cy="-80" r="9.5" fill="none" stroke="#7A2140" stroke-width="2.6"/>
+    <circle cx="0" cy="-80" r="3.2" fill="#C9A24A"/>
+    <path d="M0,-70.5 L0,-44 M0,-54 L8,-54 M0,-47 L6,-47" fill="none" stroke="#7A2140" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="-14" y1="-23" x2="14" y2="-23" stroke="#8C8279" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 3: Door -->
+  <g transform="translate(168 174) rotate(0)">
+    <rect x="-32" y="-112" width="64" height="94" rx="8" fill="url(#cardGlow)" stroke="#C9A24A" stroke-width="1.8"/>
+    <rect x="-25" y="-104" width="50" height="72" rx="5" fill="#BFD9EE"/>
+    <path d="M-13,-36 L-13,-72 A13,13 0 0,1 13,-72 L13,-36 Z" fill="#1F2A44"/>
+    <path d="M-8,-36 L-8,-71 A8,8 0 0,1 8,-71 L8,-36 Z" fill="#FAF5EE" fill-opacity="0.18"/>
+    <circle cx="7" cy="-58" r="2.3" fill="#C9A24A"/>
+    <path d="M-18,-36 L18,-36" stroke="#241C1A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="-14" y1="-25" x2="14" y2="-25" stroke="#8C8279" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 4: Heart -->
+  <g transform="translate(174 176) rotate(16)">
+    <rect x="-32" y="-110" width="64" height="94" rx="8" fill="url(#cardGlow)" stroke="#C9A24A" stroke-width="1.8"/>
+    <rect x="-25" y="-102" width="50" height="72" rx="5" fill="#FAF5EE"/>
+    <circle cx="0" cy="-66" r="20" fill="#F6D9E1" fill-opacity="0.65"/>
+    <path d="M0,-50 C-16,-60 -19,-75 -9,-80 C-3,-83 0,-77 0,-73 C0,-77 3,-83 9,-80 C19,-75 16,-60 0,-50 Z" fill="#7A2140"/>
+    <path d="M-6,-74 C-9,-73 -10,-69 -8,-65" fill="none" stroke="#E8A3B5" stroke-width="1.8" stroke-linecap="round"/>
+    <line x1="-14" y1="-23" x2="14" y2="-23" stroke="#8C8279" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Card 5: Wave -->
+  <g transform="translate(178 180) rotate(32)">
+    <rect x="-32" y="-108" width="64" height="94" rx="8" fill="url(#cardGlow)" stroke="#C9A24A" stroke-width="1.8"/>
+    <rect x="-25" y="-100" width="50" height="72" rx="5" fill="#BFD9EE"/>
+    <path d="M-25,-64 Q-12,-76 0,-64 T25,-64 L25,-28 L-25,-28 Z" fill="#1F2A44" fill-opacity="0.82"/>
+    <path d="M-25,-52 Q-12,-62 0,-52 T25,-52" fill="none" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-25,-42 Q-12,-50 0,-42 T25,-42" fill="none" stroke="#BFD9EE" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="-11" cy="-84" r="6" fill="#C9A24A" fill-opacity="0.75"/>
+    <line x1="-14" y1="-21" x2="14" y2="-21" stroke="#8C8279" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Elegant hand holding the cards with cuff and ring -->
+  <g>
+    <!-- Sleeve cuff -->
+    <path d="M62,272 L116,220 L152,250 L114,300 L62,300 Z" fill="#1F2A44"/>
+    <path d="M111,225 L146,254" stroke="#C9A24A" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="122" cy="248" r="3" fill="#C9A24A"/>
+
+    <!-- Palm & graceful fingers -->
+    <path d="M118,224 C132,204 148,184 168,178 C184,173 202,175 208,183 C212,188 205,195 196,196 C206,198 214,203 211,210 C208,216 196,217 188,216 C196,220 202,226 196,232 C188,238 166,246 146,252 Z" fill="#FAF5EE" stroke="#241C1A" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Subtle blush shading on palm -->
+    <path d="M132,232 C148,228 172,222 188,216 C178,229 162,240 144,246 Z" fill="#E8A3B5" fill-opacity="0.32"/>
+
+    <!-- Thumb resting neatly over front of cards -->
+    <path d="M142,202 C154,186 174,170 190,168 C198,167 202,173 197,180 C188,191 174,200 158,210" fill="#FAF5EE" stroke="#241C1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Manicured wine nails -->
+    <ellipse cx="195" cy="172" rx="4.2" ry="2.4" transform="rotate(-18 195 172)" fill="#7A2140"/>
+    <ellipse cx="206" cy="184" rx="3.8" ry="2.2" transform="rotate(8 206 184)" fill="#7A2140"/>
+    <ellipse cx="208" cy="206" rx="3.6" ry="2.1" transform="rotate(14 208 206)" fill="#7A2140"/>
+
+    <!-- Gold ring with wine gem -->
+    <ellipse cx="182" cy="197" rx="3.4" ry="7.2" transform="rotate(12 182 197)" fill="none" stroke="#C9A24A" stroke-width="2.6"/>
+    <circle cx="184" cy="195" r="3.4" fill="#7A2140" stroke="#C9A24A" stroke-width="1.2"/>
+    <circle cx="183" cy="194" r="1.1" fill="#FFFDF9"/>
+  </g>
+
+  <!-- Cup of tea on saucer (right midground) -->
+  <g transform="translate(316 218)">
+    <!-- Steam curls -->
+    <path d="M-8,-36 C-12,-46 -3,-52 -7,-63" fill="none" stroke="#8C8279" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M4,-39 C0,-50 10,-57 5,-69" fill="none" stroke="#C9A24A" stroke-opacity="0.6" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Saucer -->
+    <ellipse cx="0" cy="20" rx="36" ry="9" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.4"/>
+    <ellipse cx="0" cy="19" rx="22" ry="5" fill="#F6D9E1" fill-opacity="0.45"/>
+    <!-- Handle -->
+    <path d="M22,-14 C35,-14 36,6 20,9" fill="none" stroke="#FFFDF9" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M22,-14 C35,-14 36,6 20,9" fill="none" stroke="#C9A24A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Cup body -->
+    <path d="M-24,-19 L24,-19 C23,5 15,18 0,18 C-15,18 -23,5 -24,-19 Z" fill="#FFFDF9" stroke="#8C8279" stroke-width="1.4"/>
+    <path d="M-20,-6 C-16,9 -8,15 0,15 C8,15 16,9 20,-6" fill="#F6D9E1" fill-opacity="0.28"/>
+    <!-- Tea inside -->
+    <ellipse cx="0" cy="-19" rx="24" ry="6.2" fill="#FFFDF9" stroke="#C9A24A" stroke-width="1.6"/>
+    <ellipse cx="0" cy="-18.5" rx="20" ry="4.5" fill="#E2661F" fill-opacity="0.72"/>
+    <ellipse cx="-4" cy="-19.5" rx="8" ry="1.6" fill="#C9A24A" fill-opacity="0.55"/>
+    <!-- Gold motif on cup -->
+    <path d="M-12,-4 Q0,2 12,-4" fill="none" stroke="#C9A24A" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Reading glasses (foreground right-center) -->
+  <g transform="translate(262 256) rotate(-7)">
+    <!-- Temple arms -->
+    <path d="M-42,-4 L-26,-26 C-24,-29 -19,-28 -16,-25" fill="none" stroke="#C9A24A" stroke-width="2" stroke-linecap="round"/>
+    <path d="M40,-4 L28,-25 C26,-28 31,-29 34,-26" fill="none" stroke="#C9A24A" stroke-width="2" stroke-linecap="round"/>
+    <!-- Lenses -->
+    <ellipse cx="-22" cy="0" rx="18" ry="13" fill="#BFD9EE" fill-opacity="0.38" stroke="#C9A24A" stroke-width="2.2"/>
+    <ellipse cx="22" cy="0" rx="18" ry="13" fill="#BFD9EE" fill-opacity="0.38" stroke="#C9A24A" stroke-width="2.2"/>
+    <!-- Bridge -->
+    <path d="M-4,-1 Q0,-7 4,-1" fill="none" stroke="#C9A24A" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Subtle ivory lens glare -->
+    <path d="M-31,-4 L-22,-9" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
+    <path d="M13,-4 L22,-9" stroke="#FFFDF9" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8"/>
+  </g>
+
+  <!-- Ambient gold sparkles -->
+  <path d="M74,104 L76,110 L82,112 L76,114 L74,120 L72,114 L66,112 L72,110 Z" fill="#C9A24A" fill-opacity="0.8"/>
+  <path d="M276,84 L277.5,88.5 L282,90 L277.5,91.5 L276,96 L274.5,91.5 L270,90 L274.5,88.5 Z" fill="#C9A24A" fill-opacity="0.7"/>
+  <circle cx="294" cy="112" r="2.2" fill="#E8A3B5"/>
+</svg>
