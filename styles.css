@@ -731,3 +731,9 @@ body.calm-meters .meter.danger .m-label { color: var(--muted); }
 .c-runner { width: 112px; z-index: 2; }
 .c-done { z-index: 3; }
 .bubble .src::before { content: none; }
+/* title card: script, title and subtitle flow in one block so long titles never overlap */
+.tf-text { position: absolute; left: 12px; right: 12px; top: 56px; display: flex; flex-direction: column; gap: 6px; }
+.tf-text .tf-script, .tf-text .tf-title, .tf-text .tf-sub { position: static; }
+.tf-title { overflow-wrap: break-word; hyphens: auto; }
+.tf-title.long { font-size: 29px; }
+.tf-title.xlong { font-size: 25px; }

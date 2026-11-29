@@ -333,7 +333,7 @@
       el.scene.classList.add('titling');
       el.ov.className = `ov thumb${ep.red ? ' red' : ''}`;
       el.ov.innerHTML = `<div class="thumb-frame"><span class="tf-brand">GREY WIESE ${ep.flag || '🇫🇷'}</span>
-          <span class="tf-script">Сердце Ангела</span><h2 class="tf-title">${esc(ep.title)}</h2>${ep.sub ? `<span class="tf-sub">${esc(ep.sub)}</span>` : ''}
+          <div class="tf-text"><span class="tf-script">Сердце Ангела</span><h2 class="tf-title${ep.title.length > 22 ? ' xlong' : ep.title.length > 14 ? ' long' : ''}">${esc(ep.title)}</h2>${ep.sub ? `<span class="tf-sub">${esc(ep.sub)}</span>` : ''}</div>
           ${cover ? `<img class="tf-real" src="${cover}" alt="Настоящая обложка: ${esc(ep.title)}" hidden>` : ''}</div>
         <div class="thumb-meta"><b>${esc(ep.n)}</b> · ${esc(ep.date)}${ep.len ? ` · ${esc(ep.len)}` : ''}</div>`;
       el.ov.hidden = false;
