@@ -1,5 +1,5 @@
 /* Offline cache for «Сердце ангела». Bump VERSION when files change. */
-const VERSION = 'angel-v3-4';
+const VERSION = 'angel-v4-0';
 const FILES = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/icon-180.png',

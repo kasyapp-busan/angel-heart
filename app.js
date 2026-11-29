@@ -25,7 +25,7 @@
     {
       id: 'sofa', d: 818, ep: 'Серия 1 · 18 августа', who: 'sergei', art: 'svg/sofa-blindfold.svg', artPos: '50% 30%',
       title: 'Не поворачивайся',
-      text: 'Тебя выводят с закрытыми глазами. За спиной большой диван, на нём кто-то очень старается дышать мужественно. Серёжа держит паузу, как ведущий федерального канала.',
+      text: 'Глаза закрыты. За спиной — диван с женихами. Серёжа держит паузу.',
       quote: { t: 'Ну, наконец-то, мы начинаем наше реалити-шоу по поиску жениха для Игоря Синяка.', by: 'Серёжа', src: 'Серия 1, 0:00' },
       left: { label: 'Повернуться сразу', fx: { h: 6, n: -6, v: -2 },
         say: [['igor', 'Девочки, я даже Birkin ждать не умею. А тут живые мужчины на диване!'], ['kholodenko', 'Импульсивность — это не диагноз. Это заявка на сезон.']] },
@@ -36,7 +36,7 @@
     {
       id: 'casting', d: 828, ep: 'Кастинг · конец августа', who: 'sergei', art: 'igor-angel-judge.jpg', artPos: '50% 12%', lusya: true,
       title: 'Около тысячи анкет',
-      text: 'Кастинг объявили почти между делом, из бассейна под Монако, и ждали пару анкет. Пришло около тысячи. Иоанн разбирает почту, Холоденко читает письма, на столе разложены распечатанные фото.',
+      text: 'Ждали пару анкет — пришло около тысячи. Как будешь выбирать?',
       quote: { t: 'Это жизнь. Игорь действительно ищет себе жениха.', by: 'Серёжа', src: '«Размер имеет значение?», Grey Wiese, октябрь' },
       left: { label: 'Выбирать по фото', fx: { h: 4, v: 4, n: -4, l: 2 },
         say: [['igor', 'Я визуал. Сначала глаза, потом душа, потом — умеет ли носить пакеты.'], ['kholodenko', 'По фото видно только освещение. Но и освещение о многом говорит, котики.']] },
@@ -47,7 +47,7 @@
     {
       id: 'oleg', d: 830, ep: 'Серия 2 · 30 августа', who: 'sergei', art: 'svg/bouquet-park.svg',
       title: 'Олег из Польши',
-      text: 'Первое настоящее свидание, парк в 19-м округе Парижа. Олег родом из Беларуси, живёт в Польше и работает рекрутером по всей Европе. Пришёл с цветами и подарками и честно говорит, что хочет стабильную семью.',
+      text: 'Парк, 19-й округ. Олег — рекрутер из Польши, с цветами и мечтой о стабильной семье.',
       left: { label: 'Розу Олегу', rose: 'oleg', fx: { h: 8, v: -4, l: -4 },
         say: [['sergei', 'Олег, выдохни. Собеседование пройдено, тебя зовут на второй этап.'], ['kholodenko', 'Рекрутер, который сам ищет семью. Записываю: редкий случай мотивации без бонусов.']] },
       right: { label: 'Мило, но без розы', fx: { h: -6, v: 4, l: 2 },
@@ -57,7 +57,7 @@
     {
       id: 'park', d: 912, ep: 'Сентябрь · Булонский лес', who: 'sergei', art: 'svg/plastic-chairs.svg', fallback: 'svg/bouquet-park.svg',
       title: 'Пластиковый столик у озера',
-      text: 'Новое свидание, и снова парк. Булонский лес, озеро, пластиковый столик. Максим, молодой диджей, обещает вечером поставить тебе свой сет. Ты в подиумной сумке. Сумка в шоке.',
+      text: 'Булонский лес, пластиковый столик. Максим, молодой диджей, обещает свой сет. Сумка в шоке.',
       quote: { t: 'если вот сейчас опять будет парк, думаю, ну это уже ни в какие рамки, ни в какие ворота не лезет', by: 'ведущие в начале 8 серии', src: 'Серия 8, 0:26' },
       left: { label: 'Красиво уйти', fx: { h: -6, v: 6, l: 4, n: -2 },
         say: [['igor', 'Девочки, парк — ладно. Но пластиковый стул под сумкой, которой нет в бутиках? Серёж, я ухожу.'], ['kholodenko', 'Граница — это тоже любовь. К себе и к сумке.']] },
@@ -68,7 +68,7 @@
     {
       id: 'scandal', d: 915, ep: 'Экстренный выпуск · 15 сентября', who: 'sergei', art: 'svg/phone-screenshots.svg',
       title: 'Скриншоты от бывшей',
-      text: 'После свидания тебе пишет бывшая девушка Максима: едва уйдя со встречи с тобой, он предлагал ей виртуальное 18+. Скриншоты прилагаются. Фанаты уже придумали ему кличку: «тойтерьер».',
+      text: 'Бывшая Максима шлёт скриншоты: сразу после тебя он предлагал ей виртуальное 18+. Фанаты: «тойтерьер».',
       quote: { t: 'для меня самый красивый типаж парней — это парни Golden Retriever Boys.', by: 'Игорь', src: 'нарезка в разборе Лили Аспин' },
       left: { label: 'Экстренный выпуск', drop: 'maksim', fx: { v: 10, n: -10, h: -4 },
         say: [['igor', 'Всё. Точка. Мне нужен golden retriever, а не тойтерьер. Включайте камеру.'], ['kholodenko', 'Эмоциональной доступности тут нет. Скриншоты есть.']] },
@@ -79,7 +79,7 @@
     {
       id: 'berlin', d: 920, ep: 'Берлин · 20 сентября', who: 'sergei', art: 'svg/stage-bull.svg',
       title: 'Le Show в Admiralspalast',
-      text: 'Концерт Серёжи в Берлине, все билеты проданы. Тебе пора на сцену. За кулисами два варианта: механический бык или живая распаковка на две тысячи зрителей. Серёжа уже держит коробку.',
+      text: 'Концерт Серёжи в Берлине, sold out. За кулисами выбор: механический бык или распаковка на сцене.',
       quote: { t: 'Ребят, вам понравился концерт в Берлине? 🥺', by: 'Игорь', src: 'Telegram «Синяк тут», 21 сентября' },
       left: { label: 'На быка', fx: { v: 8, n: -8, l: -8 },
         say: [['igor', 'Если падать, то в образе. Девочки, снимайте горизонтально!'], ['sergei', 'Ребята, сегодня праздник! Быка не жалко, корсет — немножко.']] },
@@ -90,7 +90,7 @@
     {
       id: 'nikita', d: 928, ep: 'Серия 8 · 28 сентября', who: 'sergei', art: 'svg/perfume-portrait.svg',
       title: 'Никита и парфюм',
-      text: 'Берлин, Кройцберг, и наконец не парк! Никите 32, он художник из Витебска и десять лет живёт в Польше. Сорвался за два дня, ехал поездом и автобусом и подарил тебе твой графический портрет. Дальше вы вместе делаете парфюм.',
+      text: 'Берлин, и наконец не парк! Никита, художник из Витебска, дарит тебе твой портрет.',
       quote: { t: 'Я не пью алкоголь. Почему вы всё время приносите шампанское? Можно кофе?', by: 'Игорь (в расшифровке без имён)', src: 'Серия 8, 3:52' },
       left: { label: 'Держать дистанцию', fx: { h: -8, n: 6, v: -4 },
         say: [['igor', 'Портрет классный, правда. Но я пока присмотрюсь, Серёж, мне хватило прошлого раза.'], ['kholodenko', 'Защитная реакция на подарок ручной работы. Как кандидат философских наук — понимаю. Как женщина — нет.']] },
@@ -101,7 +101,7 @@
     {
       id: 'ep9', d: 1004, ep: 'Серия 9 · 4 октября', who: 'kholodenko', art: 'svg/kholodenko-cards.svg',
       title: 'Что происходит без камер?',
-      text: 'Ещё с сентября участники обижаются: в эфир попадают оценки психолога и астролога, выпуски снимали с публикации и перемонтировали. Теперь Холоденко раскладывает метафорические карты прямо на монтажном столе: «Что вы на самом деле прячете от камеры?»',
+      text: 'Участники обижаются на психолога. Холоденко раскладывает карты прямо на монтаже: «Что вы прячете от камеры?»',
       quote: { t: 'Ну дуже увлекательный выпуск.', by: 'психолог за кадром', src: 'Серия 8, 70:01' },
       left: { label: 'Вырезать всех экспертов', fx: { n: 8, v: -8 },
         say: [['igor', 'Всё. Без экспертов. Я сам себе психолог, астролог и стилист.'], ['kholodenko', 'Котик, вырезать можно меня. Вытеснение вырезать нельзя.']] },
@@ -112,7 +112,7 @@
     {
       id: 'bumchik', d: 1009, ep: 'Серия 10 · 9 октября', who: 'sergei', art: 'svg/vhs-2015.svg',
       title: 'От треша до любви',
-      text: 'Серёжа видит кандидата за пять минут до тебя, и про этого ему сказали только: «какой-то тиктокер». Дверь открывается, а там Паша Бумчик, трешблогер. Собчак собиралась быть экспертом этой серии, но не совпали по графику.',
+      text: 'Про кандидата Серёже сказали только: «какой-то тиктокер». Дверь открывается — а там Паша Бумчик, трешблогер.',
       left: { label: 'Розу ради контента', rose: 'bumchik', fx: { v: 10, n: -10, h: 2 },
         say: [['igor', 'От треша до любви — один шаг. Интересно, сколько это в каблуках.'], ['kholodenko', 'Боже. Камеру не выключайте. И меня тоже.']] },
       right: { label: 'Уйти в гримёрку', fx: { n: 6, v: -8, h: -4 },
@@ -122,7 +122,7 @@
     {
       id: 'chanel', d: 1019, ep: 'Серия 11 · 19 октября', who: 'sergei', art: 'svg/quilted-heart.svg',
       title: 'Любовь не купишь за Шанель',
-      text: 'Серёжа читает анкету вслух. Кандидат пишет, что он очень богатый и может купить себе сумку Chanel, и для убедительности прикладывает фото чека. Чек из аутлета.',
+      text: 'Серёжа читает анкету: кандидат очень богат, может купить сумку Chanel и прикладывает чек. Чек из аутлета.',
       quote: { t: 'Я брала Шанелевку, эрмесовку, понимаешь?', by: 'Игорь', src: '«Размер имеет значение?», 23:33' },
       left: { label: 'Пусть приезжает', fx: { h: 6, l: -6, v: -4 },
         say: [['sergei', 'Билет за свой счёт, отель за свой счёт. Новые правила!'], ['igor', 'И сумку пусть привезёт. Я посмотрю на шов.']] },
@@ -133,7 +133,7 @@
     {
       id: 'ermes', d: 1026, ep: 'Мем года · октябрь–ноябрь', who: 'vpsh', art: 'igor-hermes-box.jpg', artPos: '45% 30%',
       title: 'Баронесса-пулемётчица',
-      text: 'Нейросеть нарисовала тебя суровой дамой в пилотке. В TikTok этим фото разыгрывают бабушек («узнаёшь прабабушку-баронессу?»), фанаты основали Республику Биркин, НТВ показал сюжет в эфире. Интернет ждёт твоей реакции.',
+      text: 'Нейросеть нарисовала тебя дамой в пилотке. TikTok, Республика Биркин, сюжет на НТВ. Твой ход.',
       quote: { t: 'Взятие Эрмесовки, передышка между боями.', by: 'Игорь', src: 'Telegram «Синяк тут», 4 ноября' },
       left: { label: 'Возглавить Биркинию', fx: { v: 10, l: 6, n: -6 },
         say: [['igor', 'Биркинцы, по коням! Следующая высота — Шанелевка.'], ['sergei', 'Тогда я полковой запевала. Ancora!']] },
@@ -144,7 +144,7 @@
     {
       id: 'pravda', d: 1103, ep: '«Пора рассказать правду» · 3 ноября', who: 'sergei', art: 'igor-couture-lusya.jpg', artPos: '50% 35%',
       title: 'В пять часов по Парижу',
-      text: 'После чужого интервью интернет кипит, и Серёжа просит тебя стать интервьюером в его ответе. Свет выставлен, вопросы выписаны на листочке. На диване устроилась Люся — к середине записи она уснёт. Выход в 17:00 по Парижу.',
+      text: 'Серёжа зовёт тебя интервьюером в ответном видео. Вопросы на листочке, Люся на диване.',
       quote: { t: 'Да, я разлучница сегодня в роли интервьюера.', by: 'Игорь', src: '«Пора рассказать правду», 2:24' },
       left: { label: 'Сначала чай и плед', fx: { n: 8, h: 4, v: -6 },
         say: [['sergei', 'Только тихо. Люся засыпает. Она в этой истории самая мудрая.'], ['igor', 'Наливай чай, Серёж. После этого выпуска нам обоим нужен монастырь.']] },
@@ -155,7 +155,7 @@
     {
       id: 'reboot', d: 1105, ep: 'Анонс · 5 ноября', who: 'igor', art: 'svg/anketa-stack.svg',
       title: 'Мы перезагружаем его',
-      text: 'После Бумчика и «тойтерьера» шоу просит перемен, и ты объявляешь перезапуск. Серёжа зачитывает новые правила, Холоденко правит формулировки, Иоанн открывает новую почту.',
+      text: 'После Бумчика и «тойтерьера» ты объявляешь перезапуск шоу.',
       quote: { t: 'Мы перезагружаем его', by: 'Игорь', src: 'анонс 5 ноября, по Likeable' },
       left: { label: 'Строгий отбор', fx: { n: 8, h: 2, v: -8, l: -6 },
         say: [['sergei', '25+, стоит на ногах, сам оплачивает билет и отель. И сначала разговор, потом свидание.'], ['kholodenko', 'Сначала разговор, потом свидание. Котики, это уже не кастинг, это терапия.']] },
@@ -166,7 +166,7 @@
     {
       id: 'special', d: 1111, ep: 'Спецвыпуск · 11 ноября', who: 'sergei', art: 'svg/natal-chart.svg',
       title: 'Звёздные тайны баронессы',
-      text: 'Спецвыпуск. Натальная карта Баронессы занимает весь стол. Астролог проекта, как и в сентябре, ищет майских мужчин. Холоденко говорит, что идеальных женихов не бывает. Серёжа просто хочет успеть к 17:00.',
+      text: 'Спецвыпуск. Натальная карта на весь стол, астролог ищет майских мужчин.',
       quote: { t: 'если бы он родился в мае, идеально было бы, но он, к сожалению, июньский', by: 'астролог о кандидате ранних серий, по пересказу Лили Аспин', src: 'разбор шоу, сентябрь' },
       left: { label: 'Верить психологу', fx: { n: 6, h: -2, v: -4 },
         say: [['kholodenko', 'Наконец-то. Таро уберите, у меня свои карты.'], ['sergei', 'Ребята, только не деритесь, у нас всего две камеры.']] },
@@ -181,7 +181,7 @@
     {
       id: 'ioann', d: 916, ep: 'Telegram · 15 сентября', who: 'ioann', art: 'igor-pink-birkin.jpg', artPos: '55% 40%',
       title: 'Иоанн и пакеты',
-      text: 'Иоанн несёт пакеты Chanel в обеих руках, а в кармане вибрирует почта кастинга: сорок новых анкет. Рук у Иоанна две.',
+      text: 'Иоанн несёт пакеты Chanel, а почта кастинга присылает сорок анкет. Рук у Иоанна две.',
       quote: { t: 'Иоанн помогает мне носить пакеты Chanel 🤩', by: 'Игорь', src: 'Telegram, 15 сентября' },
       left: { label: 'Ещё один бутик', fx: { l: 10, n: -4, h: -2 },
         say: [['igor', 'Анкеты подождут. Мой размер в Европе кончается быстрее женихов.'], ['ioann', 'Понесу. Я всё понесу. Я и свадебный букет понесу.']] },
@@ -192,7 +192,7 @@
     {
       id: 'bts', d: 1003, ep: 'Неделя моды · 3 октября', who: 'igor', art: 'igor-paris-night.jpg', artPos: '50% 30%',
       title: 'Туалет с участником BTS',
-      text: 'Неделя моды в Париже, ужин в ресторане. Выходишь из туалета и понимаешь, кто только что мыл руки рядом с тобой. Телефон в руке, канал на 191 тысячу подписчиков ждёт.',
+      text: 'Неделя моды, ресторан. Выходишь из туалета и понимаешь, кто мыл руки рядом. Телефон в руке.',
       quote: { t: 'Хотите верьте, хотите нет, но я только что был в туалете ресторана с участником BTS', by: 'Игорь', src: 'Telegram, 3 октября' },
       left: { label: 'Написать в канал', fx: { v: 10, n: -4 },
         say: [['igor', 'ДЕВОЧКИ. Без подробностей. Скажу только: руки он моет тщательно.'], ['kholodenko', 'Это называется парасоциальная близость. С раковиной.']] },
@@ -203,7 +203,7 @@
     {
       id: 'soldout', d: 1005, ep: 'La Nuit Paris · 5 октября', who: 'igor', art: 'igor-glam-critic.jpg', artPos: '50% 25%',
       title: 'SOLD OUT',
-      text: 'Первое клубное выступление в Париже, ты выходишь как Angel. Билеты распроданы. Серёжа снимает влог из зала, а ты в гримёрке стараешься не заплакать раньше выхода.',
+      text: 'Первое клубное шоу в Париже, билеты распроданы. Главное — не заплакать раньше выхода.',
       quote: { t: 'Я не верю, что это со мной происходит. SOLD OUT на моё клубное выступление.', by: 'Игорь', src: 'Telegram, 6 октября' },
       left: { label: 'Total Control на полную', fx: { v: 8, n: -6, l: 4 },
         say: [['igor', 'Девочки, я сейчас реально разревусь. Поправьте мне ресницы и включайте Total Control!'], ['sergei', 'Я снимаю! Всё снимаю! Это в главный влог месяца!']] },
@@ -214,7 +214,7 @@
     {
       id: 'mama', d: 1001, ep: 'У Кеши · 1 октября', who: 'kesha', art: 'svg/pirozhki.svg', fallback: 'igor-laugh.jpg',
       title: 'Пирожки от мамы Любы',
-      text: 'В Париж приехала мама. Кеша и мама Люба лепят пирожки на камеру, а у тебя вечером ужин в модном ресторане. Мама молча ставит тарелку.',
+      text: 'Мама Люба и Кеша лепят пирожки на камеру. А у тебя вечером ресторан.',
       left: { label: 'Пирожки вместо ресторана', fx: { n: 6, h: 4, l: -8 },
         say: [['kesha', 'Баронесса съела три. На камеру — один.'], ['kholodenko', 'Мама — первая и главная метафорическая карта.']] },
       right: { label: 'Мам, у меня съёмка', fx: { l: 6, v: 4, n: -6 },
@@ -224,7 +224,7 @@
     {
       id: 'burger', d: 1112, ep: 'У Кеши · 11 ноября', who: 'kesha', art: 'svg/burger.svg', fallback: 'igor-laugh.jpg',
       title: 'Бургеры в тесте',
-      text: 'Кеша испёк бургеры в тесте. Камера крупно берёт твоё лицо, Кеша смотрит с надеждой, на кухне пахнет подгоревшим тестом.',
+      text: 'Кеша испёк бургеры в тесте и смотрит с надеждой. Камера крупно берёт твоё лицо.',
       quote: { t: 'ГОТОВИМ БУРГЕРЫ В ТЕСТЕ🍔 СПОЙЛЕР: Баронесса не оценила🤣', by: 'название ролика Кеши', src: 'YouTube, 11 ноября' },
       left: { label: 'Честно: не оценила', fx: { v: 8, h: -4 },
         say: [['igor', 'Кеша, я тебя люблю. Тесто — нет. Баронесса сказала.'], ['kesha', 'Записываю в книгу жалоб баронессы. Это уже второй том.']] },
@@ -235,7 +235,7 @@
     {
       id: 'vertu', d: 1104, ep: 'Telegram · 4 ноября', who: 'igor', art: 'svg/vertu-phone.svg', fallback: 'igor-glam-critic.jpg',
       title: 'Отправлено с VERTU',
-      text: 'Пока интернет обсуждает чужой развод, ты решаешь просто спросить подписчиков, как у них дела. С телефона, который стоит как однушка.',
+      text: 'Интернет обсуждает чужой развод. Ты спрашиваешь подписчиков, как дела, — с телефона ценой в однушку.',
       quote: { t: 'Чем занимаетесь? Как дела? / Отправлено с VERTU.', by: 'Игорь', src: 'Telegram, 4 ноября' },
       left: { label: 'Отправить', fx: { v: 8, l: 6, n: -4 },
         say: [['igor', 'Сапфировое стекло, кожаная спинка. Вопрос из чистой заботы.'], ['kholodenko', 'Забота с подписью VERTU — всё равно забота.']] },
@@ -246,7 +246,7 @@
     {
       id: 'sizeEU', d: 1113, ep: 'Telegram · 13 ноября', who: 'sergei', art: 'igor-blue-birkin.jpg', artPos: '40% 40%', lusya: true,
       title: 'Солд-аут моего размера',
-      text: 'Те самые. Ты их очень хочешь, но твоего размера нет нигде в Европе. Серёжа протягивает голубую Birkin и говорит, что это «тоже хорошо».',
+      text: 'Те самые — но твоего размера нет во всей Европе. Серёжа протягивает голубую Birkin: «тоже хорошо».',
       quote: { t: 'Я УМИРАЮ КАК ХОЧУ ИХ НО ОНИ СОЛД АУТ В ЕВРОПЕ МОЕГО РАЗМЕРА …. 😭', by: 'Игорь', src: 'Telegram, 13 ноября' },
       left: { label: 'Серёжа, ищи по всей Европе', fx: { l: 8, n: -8 },
         say: [['sergei', 'Германия, Монако, Молдова. Подниму всех знакомых. Даже маминых.'], ['igor', 'СЕРЁЖА. Я УМИРАЮ. Подними и папиных.']] },
@@ -257,7 +257,7 @@
     {
       id: 'work', d: 1117, ep: 'Telegram · 17 ноября', who: 'igor', art: 'svg/clock-paris.svg',
       title: 'Новогодние поздравления',
-      text: 'Весь день записываешь новогодние видеопоздравления для компаний, одна из них очень крупная. Серёжа зовёт ужинать. Осталось ещё «одно маленькое».',
+      text: 'Весь день — новогодние поздравления для компаний. Серёжа зовёт ужинать. Осталось «одно маленькое».',
       quote: { t: 'Обожаю свою жизнь и работу!', by: 'Игорь', src: 'Telegram, 17 ноября' },
       left: { label: 'Одно бесплатно — Серёже', fx: { h: 6, n: 4, l: -8 },
         say: [['igor', 'Серёж, с Новым годом. Ты мой главный жених сезона, только Наташе не говори.'], ['sergei', 'Я плачу. Не снимайте. Нет, снимайте.']] },
@@ -268,7 +268,7 @@
     {
       id: 'advice', d: 1118, ep: 'Telegram · 18 ноября', who: 'kholodenko', art: 'svg/valerian.svg',
       title: 'Вопрос подписчицы',
-      text: 'Подписчица спрашивает: её парень пишет комментарии другим девушкам, что делать? Холоденко предлагает три сессии, дневник эмоций и метафорические карты. У тебя ответ короче.',
+      text: 'Подписчица: парень комментирует других девушек. Холоденко предлагает три сессии. А ты?',
       quote: { t: 'Если ваш парень пишет комментарии кому-то другому, то шлите н***й такого парня', by: 'Игорь', src: 'Telegram, 18 ноября (без звёздочек)' },
       left: { label: 'Дать слово психологу', fx: { n: 6, h: 2, v: -6 },
         say: [['kholodenko', 'Начнём с вопроса: что вы чувствуете, когда он ставит сердечко чужой сторис?'], ['igor', 'Она чувствует, что пора слать. Наташ, я переведу.']] },
@@ -290,7 +290,7 @@
     {
       id: 'dance', d: 1116, ep: 'Тренд · 16 ноября', who: 'sergei', art: 'igor-besties.jpg', artPos: '55% 35%', lusya: true,
       title: 'Ангелы Victoria’s Secret',
-      text: 'Серёжа зовёт снять танцевальный ролик. В комментариях вас уже сравнивают с ангелами Victoria’s Secret. Нужен ещё дубль.',
+      text: 'Серёжа зовёт снять танец. В комментариях вас уже сравнивают с ангелами Victoria’s Secret.',
       left: { label: 'Ещё дубль!', fx: { v: 8, n: -6, h: 2 },
         say: [['sergei', 'Плечи — раз, крылья — два! Мы снова живы, это праздник!'], ['igor', 'Крылья у меня свои. Я ангел по сценарию.']] },
       right: { label: 'Колени против', fx: { n: 4, v: -6 },
@@ -300,7 +300,7 @@
     {
       id: 'unbox', d: 1127, ep: 'Grey Wiese · 27 ноября', who: 'sergei', art: 'igor-unboxing-duo.jpg', artPos: '50% 40%', lusya: true,
       title: 'Распаковка пошла не по плану',
-      text: 'Гора коробок: шляпы, шубы, корсет из перьев, ароматы. Серёжа режет ленточку, ты открываешь коробку, а внутри совсем не то, чего вы ждали.',
+      text: 'Гора коробок: шляпы, шубы, корсет из перьев. Серёжа режет ленточку — а внутри не то.',
       left: { label: 'Примерить на камеру', fx: { v: 6, l: 6, n: -4 },
         say: [['igor', 'Корсет из перьев к ужину — это база.'], ['sergei', 'Всё не по плану? Значит, всё по плану.']] },
       right: { label: 'Отдать Серёже', fx: { h: 6, l: -8, v: -2 },
@@ -428,6 +428,31 @@
     wave: '<svg viewBox="0 0 100 130"><rect width="100" height="130" fill="#BFD9EE"/><circle cx="72" cy="34" r="12" fill="#E2661F"/><path d="M0 76q12-12 25 0t25 0 25 0 25 0v54H0z" fill="#1F2A44"/><path d="M0 92q12-10 25 0t25 0 25 0 25 0" fill="none" stroke="#FFFDF9" stroke-width="2.4"/><path d="M40 70l10-24 10 24z" fill="#FFFDF9"/></svg>',
   };
 
+  /* ---------- tutorial: one idea per card ---------- */
+  const TUT = [
+    { id: 't-swipe', tut: true, hand: true, art: 'svg/sofa-blindfold.svg', artPos: '50% 30%', ep: 'Как играть · 1/7',
+      title: 'Смахни карточку', text: '',
+      left: { label: 'Влево', fx: {} }, right: { label: 'Вправо', fx: {} } },
+    { id: 't-meters', tut: true, focus: 'meters', art: 'svg/quilted-heart.svg', ep: 'Как играть · 2/7',
+      title: 'Каждый выбор качает шкалы', text: '',
+      left: { label: 'Больше драмы', fx: { v: 20, n: -20 } }, right: { label: 'Больше покоя', fx: { v: -20, n: 20 } } },
+    { id: 't-edge', tut: true, focus: 'meters', demo: 'edge', art: 'svg/valerian.svg', ep: 'Как играть · 3/7',
+      title: 'Нервы на нуле!', text: 'Пустая или полная шкала — конец сезона. Спасай.',
+      left: { label: 'Подышать', fx: { n: 42 } }, right: { label: 'Валерьянку', fx: { n: 42 } } },
+    { id: 't-sergei', tut: true, lusya: true, lusyaSpot: 0, who: 'sergei', art: 'igor-unboxing-duo.jpg', artPos: '30% 30%', ep: 'Как играть · 4/7',
+      title: 'Серёжа ведёт шоу', text: 'А его собака Люся спит в кадре. Найди её.',
+      left: { label: 'Дальше', fx: {} }, right: { label: 'Дальше', fx: {} } },
+    { id: 't-mak', tut: true, focus: 'mak', who: 'kholodenko', art: 'svg/kholodenko-cards.svg', ep: 'Как играть · 5/7',
+      title: 'Карты Холоденко', text: 'Нажми на карты наверху — увидишь, что изменится.',
+      left: { label: 'Драма', fx: { h: 8, n: -8 } }, right: { label: 'Покой', fx: { v: -8, n: 8 } } },
+    { id: 't-rose', tut: true, focus: 'roses', art: 'svg/rose-final.svg', ep: 'Как играть · 6/7',
+      title: 'Розы — кандидатам', text: '',
+      left: { label: 'Без розы', fx: {} }, right: { label: 'Дать розу', rose: 'tut', fx: { h: 8 } } },
+    { id: 't-real', tut: true, art: 'svg/clock-paris.svg', ep: 'Как играть · 7/7',
+      title: '📎 = было на самом деле', text: 'Реплики героев — фанатская фантазия.',
+      left: { label: 'Начать сезон', fx: {} }, right: { label: 'Начать сезон', fx: {} } },
+  ];
+
   /* ---------- state / storage ---------- */
   const saved = load();
   let state = null;
@@ -446,11 +471,11 @@
   /* ---------- dom ---------- */
   const $ = (id) => document.getElementById(id);
   const el = {
-    card: $('card'), art: $('art-img'), ep: $('ep-chip'), body: $('card-body'), controls: $('controls'),
+    app: $('app'), card: $('card'), art: $('art-img'), ep: $('ep-chip'), body: $('card-body'), controls: $('controls'),
     swipe: $('swipe-label'), lusya: $('lusya-btn'), roseCount: $('rose-count'), roseChip: $('rose-chip'),
     intro: $('intro'), introCount: $('intro-count'), mak: $('mak'), makPic: $('mak-pic'), makQ: $('mak-q'),
     ending: $('ending'), toast: $('toast'), sound: $('sound-btn'), soundUse: $('sound-use'), coll: $('coll'),
-    live: $('live'),
+    live: $('live'), progress: $('progress-text'), skip: $('skip-btn'), makBtn: $('mak-btn'), makCount: $('mak-count'),
   };
   const meterEls = {};
   document.querySelectorAll('.meter').forEach((m) => {
@@ -500,14 +525,43 @@
     return SPINE.concat(side).sort((a, b) => a.d - b.d).concat([FINALE]);
   }
 
-  function newSeason() {
-    state = {
-      deck: buildDeck(), i: 0, m: { h: 50, v: 50, n: 50, l: 50 }, roses: [], flags: {}, mak: 3, makDeck: shuffle(MAK.slice()),
-      revealed: false, phase: 'q', lusyaFound: 0, lusyaSeen: 0,
+  function freshState(deck, tutorial) {
+    return {
+      deck, i: 0, m: { h: 50, v: 50, n: 50, l: 50 }, roses: [], flags: {}, mak: 3, makDeck: shuffle(MAK.slice()),
+      revealed: false, phase: 'q', lusyaFound: 0, lusyaSeen: 0, tutorial,
     };
+  }
+  function newSeason() {
+    state = freshState(buildDeck(), false);
     renderMeters();
     renderRoses();
     showCard();
+  }
+  function startTutorial() {
+    state = freshState(TUT, true);
+    renderMeters();
+    renderRoses();
+    showCard();
+  }
+  function endTutorial() {
+    saved.tutDone = true;
+    persist();
+    el.app.dataset.focus = '';
+    el.app.classList.remove('tut');
+    newSeason();
+  }
+
+  function renderTop() {
+    const t = state.tutorial;
+    const total = state.deck.length - (t ? 0 : 1);
+    el.app.classList.toggle('tut', t);
+    el.app.dataset.focus = t ? current().focus || '' : '';
+    el.skip.hidden = !t;
+    el.progress.textContent = t ? '' : state.phase === 'finale' ? 'Финал' : `${Math.min(state.i + 1, total)} из ${total}`;
+    el.makCount.textContent = String(state.mak);
+    const canMak = state.mak > 0 && !state.revealed && state.phase === 'q';
+    el.makBtn.disabled = !canMak;
+    el.makBtn.setAttribute('aria-label', `Метафорическая карта Холоденко, осталось ${state.mak}`);
   }
 
   /* ---------- meters ---------- */
@@ -518,6 +572,13 @@
       me.fill.setAttribute('y', String(24 - (24 * v) / 100));
       me.root.classList.toggle('danger', v <= 15 || v >= 85);
       me.root.setAttribute('aria-label', `${KNAME[k]}: ${v <= 15 ? 'почти пусто' : v >= 85 ? 'почти через край' : 'в норме'}`);
+      if (changed && changed[k] && state.phase !== 'idle') {
+        const f = document.createElement('span');
+        f.className = `float ${changed[k] > 0 ? 'up' : 'down'}${Math.abs(changed[k]) >= 10 ? ' big' : ''}`;
+        f.textContent = changed[k] > 0 ? '▲' : '▼';
+        me.root.appendChild(f);
+        setTimeout(() => f.remove(), 1300);
+      }
       if (changed && changed[k]) {
         me.root.classList.remove('up', 'down');
         void me.root.offsetWidth;
@@ -564,10 +625,12 @@
     placeLusya(c);
 
     const w = WHO[c.who];
-    let html = `<div class="who">${avatar(c.who)}<div><div class="who-name">${esc(w.name)}</div><div class="who-role">${esc(w.role)}</div></div></div>`;
-    html += `<h2 class="card-title">${esc(c.title)}</h2><p class="card-text">${esc(c.text)}</p>`;
-    if (c.quote) html += quoteBox(c.quote);
+    let html = w ? `<div class="who">${avatar(c.who, true)}<span class="who-name">${esc(w.name)}</span></div>` : '';
+    html += `<h2 class="card-title">${esc(c.title)}</h2>` + (c.text ? `<p class="card-text">${esc(c.text)}</p>` : '');
     if (state.phase === 'finale') html += finaleOptions();
+    el.card.querySelectorAll('.hand').forEach((h) => h.remove());
+    if (c.hand) { el.card.classList.add('nudge'); el.card.insertAdjacentHTML('beforeend', '<span class="hand" aria-hidden="true">👆</span>'); }
+    if (c.demo === 'edge') { state.m.n = 8; setTimeout(() => renderMeters({ n: -1 }), 350); }
     el.body.innerHTML = html;
     el.body.scrollTop = 0;
     announce(`${c.ep}. ${c.title}`);
@@ -579,6 +642,7 @@
       renderChoiceControls();
     }
     previewDots(null);
+    renderTop();
     watchScroll();
   }
 
@@ -615,18 +679,12 @@
 
   function renderChoiceControls() {
     const c = current();
-    const total = state.deck.length - 1;
     const tag = (o) => (o.rose ? ' rose-choice' : '') + (o.drop && state.roses.includes(o.drop) ? ' drop-choice' : '');
+    const mark = (o) => (o.rose ? '<span class="tag">🌹 роза</span>' : o.drop && state.roses.includes(o.drop) ? '<span class="tag warn">забрать розу</span>' : '');
     el.controls.innerHTML = `
       <div class="choice-row">
-        <button type="button" class="choice${tag(c.left)}" id="ch-l"><span class="arrow">← влево</span>${esc(lbl(c.left))}${peek(c.left.fx)}</button>
-        <button type="button" class="choice r${tag(c.right)}" id="ch-r"><span class="arrow">вправо →</span>${esc(lbl(c.right))}${peek(c.right.fx)}</button>
-      </div>
-      <div class="aux-row">
-        <button type="button" class="mak-btn" id="mak-btn" ${state.mak && !state.revealed ? '' : 'disabled'} aria-label="Метафорическая карта Холоденко, осталось ${state.mak}">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg>Карта Холоденко · ${state.mak}
-        </button>
-        <span class="hint">${state.i + 1}/${total}</span>
+        <button type="button" class="choice l${tag(c.left)}" id="ch-l"><span class="lbl"><span class="arr" aria-hidden="true">←</span>${esc(lbl(c.left))}</span>${mark(c.left)}${peek(c.left.fx)}</button>
+        <button type="button" class="choice r${tag(c.right)}" id="ch-r"><span class="lbl">${esc(lbl(c.right))}<span class="arr" aria-hidden="true">→</span></span>${mark(c.right)}${peek(c.right.fx)}</button>
       </div>`;
     $('ch-l').addEventListener('click', () => choose('left'));
     $('ch-r').addEventListener('click', () => choose('right'));
@@ -637,7 +695,7 @@
       b.addEventListener('pointerenter', on); b.addEventListener('pointerleave', off);
       b.addEventListener('focus', on); b.addEventListener('blur', off);
     });
-    $('mak-btn').addEventListener('click', useMak);
+    renderTop();
   }
 
   /* ---------- Люся ---------- */
@@ -647,7 +705,7 @@
     if (!c.lusya) return;
     state.lusyaSeen++;
     const spots = [['auto', '12px', '12px', 'auto'], ['auto', 'auto', '12px', '12px'], ['54px', '12px', 'auto', 'auto']];
-    const [t, r, b, l] = spots[Math.floor(Math.random() * spots.length)];
+    const [t, r, b, l] = spots[c.lusyaSpot != null ? c.lusyaSpot : Math.floor(Math.random() * spots.length)];
     Object.assign(el.lusya.style, { top: t, right: r, bottom: b, left: l });
     el.lusya.hidden = false;
   }
@@ -656,7 +714,7 @@
     if (el.lusya.classList.contains('found') || state.phase !== 'q') return;
     el.lusya.classList.add('found');
     state.lusyaFound++;
-    saved.lusya++;
+    if (!state.tutorial) saved.lusya++;
     persist();
     const calm = state.m.n < 90;
     if (calm) bump({ n: 3 });
@@ -681,13 +739,23 @@
     state.phase = 'r';
     const c = current();
     const opt = c[side];
-    el.card.classList.remove('enter', 'dragging');
+    el.card.classList.remove('enter', 'dragging', 'nudge');
     el.card.style.transform = '';
     void el.card.offsetWidth;
     el.card.classList.add(side === 'left' ? 'fly-left' : 'fly-right');
     el.swipe.style.opacity = '0';
     tone('swipe');
     previewDots(null);
+    if (c.tut) {
+      window.setTimeout(() => {
+        bump(opt.fx);
+        if (opt.rose) { state.roses.push(opt.rose); flyRose(); setTimeout(() => renderRoses(true), 650); tone('rose'); }
+        state.i++;
+        if (state.i >= state.deck.length) endTutorial();
+        else showCard();
+      }, 300);
+      return;
+    }
     window.setTimeout(() => react(c, opt), 300);
   }
 
@@ -700,7 +768,8 @@
     let roseNote = '';
     if (opt.rose && !state.roses.includes(opt.rose)) {
       state.roses.push(opt.rose);
-      renderRoses(true);
+      flyRose();
+      setTimeout(() => renderRoses(true), 650);
       tone('rose');
       roseNote = ' · 🌹 роза';
     }
@@ -717,15 +786,14 @@
     el.card.classList.add('enter');
     el.lusya.hidden = true;
 
-    let html = `<p class="kicker picked">Ты выбрал: ${esc(chosenLabel)}${esc(roseNote)}</p>`;
-    html += '<div class="bubbles">' + opt.say.map(([who, t]) => {
+    let html = `<p class="picked">${esc(chosenLabel)}${esc(roseNote)}</p>`;
+    const line = opt.say[opt.say.length > 1 && state.i % 2 ? 1 : 0];
+    html += '<div class="bubbles">' + [line].map(([who, t]) => {
       const w = WHO[who];
       return `<div class="bubble${who === 'kholodenko' ? ' k' : ''}">${avatar(who, true)}<div class="txt"><b>${esc(w.name)}</b>${esc(t)}</div></div>`;
     }).join('') + '</div>';
-    html += '<p class="fantasy-note">реплики выше — фанатская фантазия</p>';
-    html += '<div class="deltas">' + K.filter((k) => opt.fx[k]).map((k) =>
-      `<span class="delta ${opt.fx[k] > 0 ? 'up' : 'down'}">${ico(k)} ${KNAME[k]} ${opt.fx[k] > 0 ? '↑' : '↓'}</span>`).join('') + '</div>';
-    html += `<details class="truth"${saved.truthOpen === false ? '' : ' open'}><summary><span>📎 Как было на самом деле</span></summary><p>${esc(c.truth)}</p></details>`;
+    html += '<p class="fantasy-note">реплика — фан-фантазия</p>';
+    html += `<details class="truth"${saved.truthOpen ? ' open' : ''}><summary><span>📎 Как было на самом деле</span></summary>${c.quote ? quoteBox(c.quote) : ''}<p>${esc(c.truth)}</p></details>`;
     el.body.innerHTML = html;
     el.body.scrollTop = 0;
     const det = el.body.querySelector('details');
@@ -734,10 +802,11 @@
 
     const collapse = collapsed();
     const last = state.i + 1 === state.deck.length - 1;
+    renderTop();
     el.controls.innerHTML = `<button type="button" class="btn primary" id="next-btn">${collapse ? 'Чем кончился сезон…' : last ? 'К финальной розе 🌹' : 'Дальше'}</button>`;
     $('next-btn').addEventListener('click', next);
     $('next-btn').focus({ preventScroll: true });
-    announce(`${opt.say.map(([w, t]) => WHO[w].name + ': ' + t).join(' ')}`);
+    announce(`${WHO[line[0]].name}: ${line[1]}`);
   }
 
   /* when two meters break on the same card, the bigger overshoot wins; ties go to an uncollected ending */
@@ -762,6 +831,12 @@
     showCard();
   }
 
+  function flyRose() {
+    const r = document.createElement('span');
+    r.className = 'rose-fly'; r.textContent = '🌹'; r.setAttribute('aria-hidden', 'true');
+    el.roseChip.appendChild(r);
+    setTimeout(() => r.remove(), 1000);
+  }
   function renderRoses(pulse) {
     el.roseCount.textContent = String(state.roses.length);
     el.roseChip.setAttribute('aria-label', `Роз у кандидатов: ${state.roses.length}`);
@@ -780,10 +855,12 @@
     el.mak.hidden = false;
     tone('mak');
     renderChoiceControls();
+    renderTop();
     $('mak-close').focus();
   }
   function closeMak() { el.mak.hidden = true; const b = $('ch-l'); if (b) b.focus({ preventScroll: true }); }
   $('mak-close').addEventListener('click', closeMak);
+  el.makBtn.addEventListener('click', useMak);
 
   /* ---------- endings ---------- */
   function finish(id) {
@@ -801,17 +878,12 @@
     $('end-story').textContent = e.story;
     $('end-bubbles').innerHTML =
       `<div class="bubbles"><div class="bubble k">${avatar('kholodenko', true)}<div class="txt"><b>Наталья Холоденко</b>${esc(e.kh)}</div></div></div>` +
-      '<p class="fantasy-note">реплика выше — фанатская фантазия</p>' + quoteBox(e.quote);
+      '<p class="fantasy-note">реплика — фан-фантазия</p>' + quoteBox(e.quote);
     const total = state.deck.length - 1;
     const played = Math.min(state.i + 1, total);
-    $('end-ledger').innerHTML = [
-      ['Карточек сезона', `${played} из ${total}`],
-      ['Розы у кандидатов', state.roses.length ? state.roses.map((r) => SUITORS[r].name).join(', ') : 'ни одной'],
-      ['Карт Холоденко использовано', `${3 - state.mak} из 3`],
-      ['Люся найдена', state.lusyaSeen ? `${state.lusyaFound} из ${state.lusyaSeen}` : 'спала за кадром'],
-      ['Концовок собрано', `${saved.endings.length} из ${ENDING_ORDER.length}`],
-    ].map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-    $('end-collection').innerHTML = ENDING_ORDER.map((k) => slot(k, k === id && isNew)).join('');
+    const stat = (v, l) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    $('end-stats').innerHTML = stat(`${played}/${total}`, 'карточек') + stat(String(state.roses.length), plural(state.roses.length, 'роза', 'розы', 'роз')) +
+      stat(`${saved.endings.length}/${ENDING_ORDER.length}`, 'концовок');
     el.ending.hidden = false;
     el.ending.querySelector('.sheet').scrollTop = 0;
     $('copy-status').textContent = '';
@@ -851,7 +923,7 @@
         if (Math.abs(ddy) > 10 && Math.abs(ddy) > Math.abs(ddx)) { vert = true; id = null; return; }
         if (Math.abs(ddx) < 10) return;
         drag = true;
-        el.card.classList.remove('enter');
+        el.card.classList.remove('enter', 'nudge');
         el.card.classList.add('dragging');
         try { el.card.setPointerCapture(id); } catch { /* synthetic */ }
       }
@@ -943,17 +1015,19 @@
     else fallback();
   }
 
-  $('start-btn').addEventListener('click', () => { el.intro.hidden = true; tone('rose'); newSeason(); });
+  $('start-btn').addEventListener('click', () => { el.intro.hidden = true; tone('rose'); if (saved.tutDone) newSeason(); else startTutorial(); });
+  $('howto-btn').addEventListener('click', () => { el.intro.hidden = true; startTutorial(); });
+  el.skip.addEventListener('click', endTutorial);
   $('collection-btn').addEventListener('click', openCollection);
   $('end-coll-btn').addEventListener('click', openCollection);
   $('coll-close').addEventListener('click', () => { el.coll.hidden = true; });
-  $('again-btn').addEventListener('click', () => { el.ending.hidden = true; newSeason(); });
+  $('again-btn').addEventListener('click', () => { el.ending.hidden = true; el.introCount.textContent = String(saved.endings.length); newSeason(); });
   $('copy-btn').addEventListener('click', copyTitle);
 
   el.introCount.textContent = String(saved.endings.length);
   renderSound();
   // background deck so the card area is never empty behind the intro
-  state = { deck: buildDeck(), i: 0, m: { h: 50, v: 50, n: 50, l: 50 }, roses: [], flags: {}, mak: 3, makDeck: [], revealed: false, phase: 'idle', lusyaFound: 0, lusyaSeen: 0 };
+  state = { ...freshState(buildDeck(), false), phase: 'idle' };
   renderMeters();
   setArt(el.art, SPINE[0].art);
   el.ep.textContent = SPINE[0].ep;
@@ -963,7 +1037,7 @@
   }
 
   // test hook (harmless in production)
-  window.__angel = { get state() { return state; }, ENDINGS, SPINE, SIDE, ENDING_ORDER, resolveFinal, scaled };
+  window.__angel = { get state() { return state; }, TUT, ENDINGS, SPINE, SIDE, ENDING_ORDER, resolveFinal, scaled };
 })();
 
 /* Tablets: draw the phone-sized layout bigger instead of leaving a narrow column with empty space. */

@@ -18,12 +18,16 @@
 <body>
   <div class="app" id="app">
     <header class="topbar">
-      <div class="brand">
+      <div class="progress" id="progress">
         <svg class="brand-mark" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg>
-        <span class="brand-name">Сердце ангела</span>
+        <span id="progress-text"></span>
+        <button type="button" class="skip-btn" id="skip-btn" hidden>Пропустить</button>
       </div>
       <div class="top-actions">
-        <span class="rose-chip" id="rose-chip" aria-label="Роз выдано: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rose"/></svg><b id="rose-count">0</b></span>
+        <button type="button" class="pill-btn mak-btn" id="mak-btn" aria-label="Карта Холоденко">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cards"/></svg><b id="mak-count">3</b>
+        </button>
+        <span class="pill-btn rose-chip" id="rose-chip" aria-label="Роз выдано: 0"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rose"/></svg><b id="rose-count">0</b></span>
         <button type="button" class="icon-btn" id="sound-btn" aria-label="Включить звук" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><use id="sound-use" href="#i-sound-off"/></svg>
         </button>
@@ -53,21 +57,22 @@
 
     <footer class="controls" id="controls"></footer>
 
-    <!-- Intro -->
+    <!-- Title screen -->
     <section class="overlay intro" id="intro" aria-labelledby="intro-title">
-      <div class="sheet">
+      <div class="title-page">
+        <div class="title-art" aria-hidden="true"></div>
         <svg class="intro-mark" viewBox="0 0 48 32" aria-hidden="true"><use href="#i-wingheart"/></svg>
-        <p class="kicker">фан-игра · осень 2026</p>
+        <p class="kicker">фан-игра · Grey Wiese · осень 2026</p>
         <h1 id="intro-title">Сердце ангела</h1>
-        <p class="lead">Реалити на канале Grey Wiese, от первой серии до перезапуска. Ты — Ангел. Смахивай карточки влево и вправо, раздавай розы и держи в равновесии четыре шкалы.</p>
-        <ul class="howto">
-          <li><b>Сердце, Просмотры, Нервы, Люкс.</b> Если любая шкала упадёт до нуля или забьётся до краёв, сезон закроется досрочно.</li>
-          <li><b>Серёжа</b> ведёт шоу. <b>Наталья Холоденко</b>, психолог проекта, даст тебе 3 метафорические карты: каждая покажет, куда качнутся шкалы.</li>
-          <li><b>Люся</b>, собака Серёжи, иногда спит прямо в кадре. Найди её. А розы в финале работают только если сердце открыто.</li>
-          <li><span class="clip">📎</span> отмечает настоящие цитаты и факты с датой и источником. Всё остальное — фанатская фантазия в стиле героев.</li>
-        </ul>
-        <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
-        <button type="button" class="btn ghost" id="collection-btn">Концовки: <span id="intro-count">0</span> из 17</button>
+        <p class="lead">Найди Игорю жениха<br>и не сойди с ума.</p>
+        <div class="title-actions">
+          <button type="button" class="btn primary" id="start-btn">Начать сезон</button>
+          <div class="link-row">
+            <button type="button" class="link-btn" id="howto-btn">Как играть</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="link-btn" id="collection-btn">Концовки <span id="intro-count">0</span>/17</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -78,7 +83,7 @@
         <div class="mak-pic" id="mak-pic"></div>
         <h2 id="mak-title">Вопрос от Натальи</h2>
         <p class="mak-q" id="mak-q"></p>
-        <p class="mak-note">Теперь на кнопках видно, куда качнётся каждая шкала.</p>
+        <p class="mak-note">Теперь на кнопках видно, что изменится.</p>
         <button type="button" class="btn primary" id="mak-close">Спасибо, Наташа</button>
       </div>
     </section>
@@ -91,11 +96,12 @@
         <h2 id="end-title"></h2>
         <p class="end-story" id="end-story"></p>
         <div id="end-bubbles"></div>
-        <dl class="ledger" id="end-ledger"></dl>
-        <div class="collection" id="end-collection" aria-label="Коллекция концовок"></div>
+        <div class="stats" id="end-stats"></div>
         <button type="button" class="btn primary" id="again-btn">Новый сезон</button>
-        <button type="button" class="btn ghost" id="end-coll-btn">Все концовки</button>
-        <button type="button" class="btn ghost" id="copy-btn">Скопировать титул</button>
+        <div class="btn-row">
+          <button type="button" class="btn ghost" id="end-coll-btn">Все концовки</button>
+          <button type="button" class="btn ghost" id="copy-btn">Скопировать</button>
+        </div>
         <p class="copy-status" id="copy-status" role="status"></p>
       </div>
     </section>
